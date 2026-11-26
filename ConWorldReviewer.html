@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINALS REVIEWER — CONWORLD (Lesson 4: Global Demography &amp; Lesson 5: Sustainable Development)</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & EDITORIAL ACADEMIC PALETTE
+          Oceanic Teal (#0f766e), Sustainability Emerald (#059669), Slate-White
+       ========================================================================== */
+    :root {
+      --teal-950: #042f2e;
+      --teal-900: #134e4a;
+      --teal-800: #115e59;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --amber-700: #b45309;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --rose-700: #be123c;
+      --rose-100: #ffe4e6;
+
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+
+      --bg-page: #f4f7f8;
+      --bg-card: #ffffff;
+
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 118, 110, 0.09);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      --font-serif: 'Georgia', 'Times New Roman', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--slate-800);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP NAVIGATION BAR & MASTERY PROGRESS HEADER
+       ========================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--teal-950) 0%, var(--teal-800) 58%, var(--emerald-700) 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--emerald-500);
+    }
+
+    .header-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.95rem 1.25rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .course-identity h1 {
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .course-identity p {
+      font-size: 0.84rem;
+      color: var(--teal-100);
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 280px;
+    }
+
+    /* Global Search Input */
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 2.1rem 0.5rem 2.15rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: #ccfbf1;
+      opacity: 0.85;
+    }
+
+    .search-box input:focus {
+      background: #ffffff;
+      color: var(--slate-900);
+      border-color: #ffffff;
+    }
+
+    .search-box input:focus::placeholder {
+      color: var(--slate-500);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.78rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      opacity: 0.75;
+    }
+
+    /* Self-Test Mode Toggle Switch */
+    .selftest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(4, 47, 46, 0.55);
+      border: 1.5px solid rgba(204, 251, 241, 0.35);
+      padding: 0.44rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .selftest-pill:hover {
+      background: rgba(5, 150, 105, 0.35);
+    }
+
+    .toggle-track {
+      width: 38px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    .toggle-thumb {
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.25s;
+    }
+
+    #selfTestToggle {
+      display: none;
+    }
+
+    #selfTestToggle:checked + .toggle-track {
+      background: var(--amber-500);
+    }
+
+    #selfTestToggle:checked + .toggle-track .toggle-thumb {
+      transform: translateX(18px);
+    }
+
+    /* Overall Mastery Progress Indicator */
+    .mastery-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(4, 47, 46, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .mastery-meter {
+      width: 84px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mastery-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Tab Bar */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--teal-50);
+      border: 1.5px solid transparent;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--teal-900);
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(4, 47, 46, 0.3);
+    }
+
+    .tab-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      background: var(--teal-100);
+      color: var(--teal-900);
+    }
+
+    /* Self-Test Blur Behavior */
+    body.selftest-on .recall-blur {
+      filter: blur(5.5px);
+      background: var(--amber-50);
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.22s ease, background 0.22s ease;
+    }
+
+    body.selftest-on .recall-blur:hover,
+    body.selftest-on .recall-blur.revealed {
+      filter: none;
+      background: transparent;
+      user-select: auto;
+    }
+
+    .selftest-notice {
+      display: none;
+      background: var(--amber-100);
+      border: 1.5px solid var(--amber-500);
+      color: #78350f;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    body.selftest-on .selftest-notice {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       3. MAIN LAYOUT, EDITORIAL HEROES, CARDS & TABLES
+       ========================================================================== */
+    .main-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lesson-hero {
+      background: linear-gradient(135deg, #ffffff 0%, var(--teal-50) 65%, var(--emerald-50) 100%);
+      border: 1px solid var(--slate-200);
+      border-left: 6px solid var(--teal-700);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lesson-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-700);
+      background: var(--teal-100);
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .lesson-hero h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--slate-900);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .lesson-hero p {
+      color: var(--slate-600);
+      font-size: 0.96rem;
+      margin-top: 0.35rem;
+      max-width: 880px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 1.75rem 0 0.95rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--slate-200);
+    }
+
+    .section-heading h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--teal-900);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.accent-teal {
+      border-top: 4px solid var(--teal-700);
+    }
+
+    .card.accent-emerald {
+      border-top: 4px solid var(--emerald-600);
+    }
+
+    .card.accent-amber {
+      border-left: 5px solid var(--amber-500);
+      background: linear-gradient(to right, var(--amber-50), #ffffff);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-teal { background: var(--teal-100); color: var(--teal-900); }
+    .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-700); }
+    .badge-slate { background: var(--slate-100); color: var(--slate-700); }
+    .badge-rose { background: var(--rose-100); color: var(--rose-700); }
+
+    .stat-highlight {
+      display: inline-block;
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      color: var(--teal-900);
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .formula-box {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-300);
+      border-left: 4px solid var(--teal-700);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.95rem;
+      font-weight: 700;
+      color: var(--teal-950);
+      margin: 0.6rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-teal {
+      background: var(--teal-700);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-800);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-700);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--slate-300);
+      color: var(--slate-800);
+    }
+
+    .btn-outline:hover {
+      background: var(--teal-50);
+      border-color: var(--teal-700);
+      color: var(--teal-900);
+    }
+
+    .btn-outline.active-pill {
+      background: var(--teal-700);
+      color: #ffffff;
+      border-color: var(--teal-700);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.78rem;
+      font-size: 0.8rem;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 0.58rem 0.85rem;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .input-control:focus {
+      border-color: var(--teal-700);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      margin: 0.75rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: var(--teal-900);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.72rem 0.9rem;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.68rem 0.9rem;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--slate-50);
+    }
+
+    tr.tier-active td {
+      background: var(--emerald-100) !important;
+      font-weight: 600;
+      border-top: 2px solid var(--emerald-600);
+      border-bottom: 2px solid var(--emerald-600);
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE SVG DEMOGRAPHIC TRANSITION MODEL (DTM)
+       ========================================================================== */
+    .dtm-stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .dtm-svg-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .dtm-stage-col {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .dtm-detail-panel {
+      background: linear-gradient(135deg, var(--teal-50), #ffffff);
+      border: 1.5px solid var(--teal-700);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      margin-top: 1rem;
+    }
+
+    /* ==========================================================================
+       5. 17 UN SDGs COLOR-CODED INTERACTIVE GRID
+       ========================================================================== */
+    .sdg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .sdg-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-200);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .sdg-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sdg-card.mastered {
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
+    }
+
+    .sdg-banner {
+      padding: 0.85rem 1rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .sdg-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.95;
+    }
+
+    .sdg-body {
+      padding: 0.95rem 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       6. LINEAR VS CIRCULAR ECONOMY VISUALIZER
+       ========================================================================== */
+    .econ-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1.1rem;
+      background: var(--slate-50);
+      border: 1px dashed var(--slate-300);
+      border-radius: var(--radius-md);
+      margin: 0.85rem 0;
+    }
+
+    .econ-node {
+      background: #ffffff;
+      border: 2px solid var(--teal-700);
+      color: var(--teal-950);
+      font-weight: 800;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .econ-node.linear-end {
+      border-color: var(--rose-700);
+      background: var(--rose-100);
+      color: var(--rose-700);
+    }
+
+    .econ-node.circular-loop {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+    }
+
+    .econ-arrow {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--slate-500);
+    }
+
+    /* ==========================================================================
+       7. 3D FLIP FLASHCARDS (35 CARDS)
+       ========================================================================== */
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 1.2rem auto;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 280px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #ffffff;
+      border: 2.5px solid var(--teal-700);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, var(--emerald-50) 0%, #ffffff 100%);
+      border-color: var(--emerald-600);
+    }
+
+    /* ==========================================================================
+       8. PRACTICE EXAM (25 MULTIPLE-CHOICE QUESTIONS)
+       ========================================================================== */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      margin-top: 0.48rem;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--teal-700);
+      background: var(--teal-50);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-100);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .quiz-option.incorrect {
+      border-color: var(--rose-700);
+      background: var(--rose-100);
+      color: #881337;
+    }
+
+    /* Global Search Results Banner */
+    #globalSearchDrawer {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--teal-700);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .search-match-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .search-match-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 680px) {
+      .header-container { padding: 0.75rem 0.95rem 0.6rem; }
+      .main-wrap { padding: 1.15rem 0.95rem 3.5rem; }
+      .card { padding: 1.05rem; }
+      .lesson-hero { padding: 1.15rem; }
+      .flashcard { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky-header">
+    <div class="header-container">
+      <div class="header-top-row">
+        <div class="course-identity">
+          <h1>FINALS REVIEWER — CONWORLD</h1>
+          <p>Lesson 4: Global Demography &amp; Lesson 5: Sustainable Development</p>
+        </div>
+
+        <div class="header-controls">
+          <!-- Global Search Input -->
+          <div class="search-box">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="globalSearchInput" placeholder="Search concepts, stats, SDGs, companies..." aria-label="Search reviewer" />
+            <button class="search-clear" id="searchClearBtn" onclick="clearGlobalSearch()" title="Clear search">&times;</button>
+          </div>
+
+          <!-- Self-Test Mode Toggle Switch -->
+          <label class="selftest-pill" title="Blur key terms, formulas, statistics, and definitions to test active recall">
+            <input type="checkbox" id="selfTestToggle" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span>Self-Test Mode</span>
+          </label>
+
+          <!-- Overall Mastery Progress Indicator -->
+          <div class="mastery-bar-wrap" title="Synced across Flashcards (35), SDGs (17), and Practice Exam (25)">
+            <span><strong>Mastery:</strong> <span id="overallMasteryPct">0%</span></span>
+            <div class="mastery-meter">
+              <div class="mastery-meter-fill" id="overallMasteryFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Reviewer Sections">
+        <button class="tab-btn active" data-tab="tab-lesson4">
+          &#127758; Lesson 4: Global Demography <span class="tab-pill">DTM &amp; PSA 2023</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-lesson5">
+          &#127793; Lesson 5: Sustainable Development <span class="tab-pill" id="sdgTabBadge">0/17 SDGs</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-flashcards">
+          &#127183; Flashcards <span class="tab-pill" id="fcTabBadge">0/35</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-exam">
+          &#127942; Practice Exam <span class="tab-pill" id="examTabBadge">0/25</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       ======================================================================== -->
+  <main class="main-wrap">
+    <!-- Self-Test Mode Banner -->
+    <div class="selftest-notice">
+      <span>&#128065; <strong>Self-Test Mode Active:</strong> Key terms, formulas, statistics, and definitions are blurred. Click or hover over any blurred block to reveal it.</span>
+      <button class="btn btn-outline btn-sm" onclick="turnOffSelfTest()">Reveal All</button>
+    </div>
+
+    <!-- Global Search Drawer -->
+    <div id="globalSearchDrawer"></div>
+
+    <!-- ======================================================================
+         TAB 1: LESSON 4 — GLOBAL DEMOGRAPHY
+         ====================================================================== -->
+    <section id="tab-lesson4" class="tab-panel active">
+      <div class="lesson-hero">
+        <span class="lesson-kicker">The Contemporary World • Lesson 4</span>
+        <h2>Global Demography: Population Dynamics, Transition &amp; Socioeconomic Reality</h2>
+        <p class="recall-blur">
+          <strong>Demography:</strong> The statistical study of human populations—specifically their <strong>size, growth, distribution, and characteristics</strong>. It examines why populations grow or decline, why people migrate, how population growth affects employment, education, housing, food, and healthcare, and why wealth vs. poverty varies across countries.
+        </p>
+      </div>
+
+      <!-- SECTION 1: CORE DEMOGRAPHIC CONCEPTS + LIVE POPULATION DENSITY CALCULATOR -->
+      <div class="section-heading">
+        <h3>1. Core Demographic Concepts, Formulas &amp; Philippine Statistics</h3>
+        <span class="badge badge-teal">6 Core Indicators</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- 1. Population -->
+        <div class="card accent-teal searchable-item">
+          <div class="card-header">
+            <div class="card-title">1. Population</div>
+            <span class="badge badge-teal">Headcount</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-600); margin-bottom: 0.65rem;">
+            Total number of people living in a particular geographical area at a given time.
+          </p>
+          <ul class="recall-blur" style="font-size: 0.88rem; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.32rem;">
+            <li><strong>Global Population:</strong> <span class="stat-highlight">~8.32 billion people</span></li>
+            <li><strong>National Population (Philippines):</strong> <span class="stat-highlight">~117,980,028 people</span></li>
+            <li><strong>Urban Population (PH):</strong> <span class="stat-highlight">~62.22 million</span> (cities/urbanized areas)</li>
+            <li><strong>Rural Population (PH):</strong> <span class="stat-highlight">~50.51 million</span> (countryside, farming/fishing communities)</li>
+          </ul>
+        </div>
+
+        <!-- 2. Population Density -->
+        <div class="card accent-teal searchable-item">
+          <div class="card-header">
+            <div class="card-title">2. Population Density</div>
+            <span class="badge badge-teal">Spatial Concentration</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-600);">
+            Number of people living in a specific unit of land area (<strong>people per sq. km</strong>).
+          </p>
+          <div class="formula-box recall-blur">Formula: Total Population &divide; Land Area</div>
+          <p class="recall-blur" style="font-size: 0.87rem; color: var(--slate-700);">
+            <strong>Sample Calculation:</strong> 100,000 residents &divide; 20 sq. km = <span class="stat-highlight">5,000 people/sq. km</span><br />
+            <strong>Impact:</strong> Urban centers (e.g., Manila) have much higher density than rural towns. High density supports businesses and public transit, but strains housing, roads, water supply, and sanitation.
+          </p>
+        </div>
+
+        <!-- 3. Fertility Rate -->
+        <div class="card accent-teal searchable-item">
+          <div class="card-header">
+            <div class="card-title">3. Fertility Rate</div>
+            <span class="badge badge-teal">Birth Measurement</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-600); margin-bottom: 0.65rem;">
+            Statistical measure of the number of children born to women in a specific population.
+          </p>
+          <div class="formula-box recall-blur">Measured primarily through Total Fertility Rate (TFR) and General Fertility Rate (GFR).</div>
+        </div>
+
+        <!-- 4. Total Fertility Rate (TFR) -->
+        <div class="card accent-emerald searchable-item">
+          <div class="card-header">
+            <div class="card-title">4. Total Fertility Rate (TFR)</div>
+            <span class="badge badge-emerald">Ages 15–49</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-600); margin-bottom: 0.65rem;">
+            Average number of children a woman would have over her lifetime if she lived through her childbearing years (<strong>ages 15–49</strong>) following current birth trends.
+          </p>
+          <ul class="recall-blur" style="font-size: 0.88rem; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.3rem;">
+            <li><strong>Current PH TFR:</strong> <span class="stat-highlight">1.7 children per woman</span></li>
+            <li><strong>Historical Decline:</strong> Down sharply from <strong>1.9 (2022)</strong>, <strong>2.7 (2017)</strong>, and <strong>4.1 (1993)</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- 5. General Fertility Rate (GFR) -->
+        <div class="card accent-emerald searchable-item">
+          <div class="card-header">
+            <div class="card-title">5. General Fertility Rate (GFR)</div>
+            <span class="badge badge-emerald">Ages 15–44</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-600); margin-bottom: 0.65rem;">
+            Total number of live births in a given year per <strong>1,000 women of childbearing age (ages 15–44)</strong>.
+          </p>
+          <ul class="recall-blur" style="font-size: 0.88rem; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.3rem;">
+            <li><strong>Current PH GFR:</strong> Dropped into double digits (<span class="stat-highlight">~50 to 60 births</span> per 1,000 women aged 15–44)</li>
+            <li><strong>Historical Comparison:</strong> Down from <strong>~119 births</strong> per 1,000 women in the early 2000s.</li>
+          </ul>
+        </div>
+
+        <!-- 6. Mortality Rate -->
+        <div class="card accent-emerald searchable-item">
+          <div class="card-header">
+            <div class="card-title">6. Mortality Rate</div>
+            <span class="badge badge-emerald">Per 1,000 People</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-600); margin-bottom: 0.65rem;">
+            Deaths within a population, commonly measured as the number of deaths per <strong>1,000 people in a year</strong>.
+          </p>
+          <div class="formula-box recall-blur">Current PH Mortality Rate: 6.2 deaths per 1,000 people</div>
+        </div>
+      </div>
+
+      <!-- Interactive Population Density Calculator Widget -->
+      <div class="card" style="border: 2px solid var(--teal-700); background: linear-gradient(to bottom, #ffffff, var(--teal-50));">
+        <div class="card-header">
+          <div class="card-title">&#129518; Interactive Population Density Calculator</div>
+          <span class="badge badge-teal">Live Formula Sandbox</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 0.75rem;">
+          Test the formula <strong>Population Density = Total Population &divide; Land Area</strong> using the reviewer sample problem or realistic urban vs. rural presets:
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem;">
+          <button class="btn btn-outline btn-sm" onclick="setDensityPreset(100000, 20, 'Reviewer Sample Problem')">Preset: Reviewer Sample (100,000 &divide; 20 sq. km)</button>
+          <button class="btn btn-outline btn-sm" onclick="setDensityPreset(1846513, 42.88, 'City of Manila Urban Context')">Preset: Dense Urban Center (Manila Context)</button>
+          <button class="btn btn-outline btn-sm" onclick="setDensityPreset(28500, 190, 'Rural Farming/Fishing Town')">Preset: Rural Town Context</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 0.5rem;">
+          <div>
+            <label for="popInput" style="font-size: 0.82rem; font-weight: 700; color: var(--slate-700);">Total Population (residents)</label>
+            <input type="number" id="popInput" class="input-control" value="100000" min="1" oninput="calculatePopDensity()" />
+          </div>
+          <div>
+            <label for="areaInput" style="font-size: 0.82rem; font-weight: 700; color: var(--slate-700);">Land Area (sq. km)</label>
+            <input type="number" id="areaInput" class="input-control" value="20" min="0.1" step="0.1" oninput="calculatePopDensity()" />
+          </div>
+          <div style="background: #ffffff; border: 1.5px solid var(--teal-700); border-radius: var(--radius-sm); padding: 0.65rem 0.9rem; display: flex; flex-direction: column; justify-content: center;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--teal-700); text-transform: uppercase;">Calculated Density</span>
+            <span id="densityResultVal" style="font-size: 1.35rem; font-weight: 900; color: var(--teal-950);">5,000 people/sq. km</span>
+          </div>
+        </div>
+        <div id="densityContextNote" style="font-size: 0.88rem; color: var(--slate-700);"></div>
+      </div>
+
+      <!-- SECTION 2: THE THEORY OF DEMOGRAPHIC TRANSITION (INTERACTIVE SVG CHART) -->
+      <div class="section-heading">
+        <h3>2. The Theory of Demographic Transition (Stages 1–5)</h3>
+        <span class="badge badge-emerald">Interactive DTM Model</span>
+      </div>
+
+      <div class="card searchable-item">
+        <p class="recall-blur" style="font-size: 0.95rem; color: var(--slate-700); margin-bottom: 0.9rem;">
+          <strong>Core Premise:</strong> A model explaining the transformation of a country's population over time as it develops economically—moving from <strong>high birth and death rates</strong> to <strong>low birth and death rates</strong>.
+        </p>
+
+        <!-- Stage Selector Buttons -->
+        <div class="dtm-stage-tabs" id="dtmButtonRow"></div>
+
+        <!-- Interactive SVG Demographic Transition Chart -->
+        <div class="dtm-svg-box">
+          <svg id="dtmSvg" viewBox="0 0 820 290" width="100%" style="min-width: 620px; display: block;" role="img" aria-label="Demographic Transition Model Stages 1 to 5 Chart">
+            <!-- Stage Background Zones -->
+            <rect id="dtm-bg-0" x="60" y="25" width="144" height="220" fill="#ccfbf1" fill-opacity="0.45" class="dtm-stage-col" onclick="selectDtmStage(0)"/>
+            <rect id="dtm-bg-1" x="204" y="25" width="144" height="220" fill="#f1f5f9" fill-opacity="0.35" class="dtm-stage-col" onclick="selectDtmStage(1)"/>
+            <rect id="dtm-bg-2" x="348" y="25" width="144" height="220" fill="#f1f5f9" fill-opacity="0.35" class="dtm-stage-col" onclick="selectDtmStage(2)"/>
+            <rect id="dtm-bg-3" x="492" y="25" width="144" height="220" fill="#f1f5f9" fill-opacity="0.35" class="dtm-stage-col" onclick="selectDtmStage(3)"/>
+            <rect id="dtm-bg-4" x="636" y="25" width="144" height="220" fill="#f1f5f9" fill-opacity="0.35" class="dtm-stage-col" onclick="selectDtmStage(4)"/>
+
+            <!-- Vertical Stage Dividers -->
+            <line x1="204" y1="25" x2="204" y2="245" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+            <line x1="348" y1="25" x2="348" y2="245" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+            <line x1="492" y1="25" x2="492" y2="245" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+            <line x1="636" y1="25" x2="636" y2="245" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+
+            <!-- Axes -->
+            <line x1="60" y1="25" x2="60" y2="245" stroke="#334155" stroke-width="2"/>
+            <line x1="60" y1="245" x2="780" y2="245" stroke="#334155" stroke-width="2"/>
+            <text x="18" y="140" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90, 18, 140)">Rate / Population</text>
+            <text x="48" y="42" font-size="11" font-weight="700" fill="#475569" text-anchor="end">High</text>
+            <text x="48" y="242" font-size="11" font-weight="700" fill="#475569" text-anchor="end">Low</text>
+
+            <!-- Stage X-Axis Labels -->
+            <text x="132" y="266" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle" style="cursor:pointer;" onclick="selectDtmStage(0)">Stage 1</text>
+            <text x="132" y="281" font-size="10" fill="#475569" text-anchor="middle">High Stationary</text>
+
+            <text x="276" y="266" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle" style="cursor:pointer;" onclick="selectDtmStage(1)">Stage 2</text>
+            <text x="276" y="281" font-size="10" fill="#475569" text-anchor="middle">Early Expanding</text>
+
+            <text x="420" y="266" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle" style="cursor:pointer;" onclick="selectDtmStage(2)">Stage 3</text>
+            <text x="420" y="281" font-size="10" fill="#475569" text-anchor="middle">Late Expanding</text>
+
+            <text x="564" y="266" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle" style="cursor:pointer;" onclick="selectDtmStage(3)">Stage 4</text>
+            <text x="564" y="281" font-size="10" fill="#475569" text-anchor="middle">Low Stationary</text>
+
+            <text x="708" y="266" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle" style="cursor:pointer;" onclick="selectDtmStage(4)">Stage 5</text>
+            <text x="708" y="281" font-size="10" fill="#475569" text-anchor="middle">Declining</text>
+
+            <!-- Total Population Curve (Emerald Area + Line) -->
+            <path d="M65,228 L204,224 C260,218 310,175 348,142 C400,98 455,68 492,58 C545,46 600,45 636,46 C685,48 735,62 775,76" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Birth Rate Curve (Teal Solid Line) -->
+            <path d="M65,55 L204,58 C255,60 305,65 348,80 C395,105 445,165 492,192 C540,198 590,192 636,198 C685,208 735,218 775,222" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Death Rate Curve (Amber/Crimson Dashed Line) -->
+            <path d="M65,64 C115,54 160,68 204,64 C248,118 295,168 348,186 C400,196 450,200 492,201 C545,202 595,201 636,199 C685,193 735,186 775,183" fill="none" stroke="#d97706" stroke-width="3.2" stroke-dasharray="7 4" stroke-linecap="round"/>
+
+            <!-- Legend -->
+            <rect x="75" y="10" width="520" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+            <line x1="88" y1="21" x2="112" y2="21" stroke="#0f766e" stroke-width="3.5"/>
+            <text x="118" y="25" font-size="11" font-weight="700" fill="#0f172a">Birth Rate</text>
+
+            <line x1="195" y1="21" x2="219" y2="21" stroke="#d97706" stroke-width="3.2" stroke-dasharray="5 3"/>
+            <text x="225" y="25" font-size="11" font-weight="700" fill="#0f172a">Death Rate</text>
+
+            <line x1="308" y1="21" x2="332" y2="21" stroke="#059669" stroke-width="3.5"/>
+            <text x="338" y="25" font-size="11" font-weight="700" fill="#0f172a">Total Population</text>
+          </svg>
+        </div>
+
+        <!-- Selected Stage Details -->
+        <div class="dtm-detail-panel" id="dtmDetailPanel"></div>
+      </div>
+
+      <!-- SECTION 3: MONTHLY FAMILY-INCOME CLASSIFICATION (PHILIPPINES — PSA 2023) -->
+      <div class="section-heading">
+        <h3>3. Monthly Family-Income Classification (Philippines — PSA 2023)</h3>
+        <span class="badge badge-amber">7 Income Tiers</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-amber searchable-item">
+          <div class="card-header">
+            <div class="card-title">Key Benchmark: Poverty Threshold (PSA 2023)</div>
+            <span class="badge badge-amber">Family of Five</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.94rem;">
+            <strong>Poverty Threshold:</strong> Estimated at <span class="stat-highlight">&#8369;13,873 per month</span> for a family of five in 2023 to meet minimum basic food and non-food needs nationally.
+          </p>
+        </div>
+
+        <div class="card accent-teal searchable-item">
+          <div class="card-header">
+            <div class="card-title">Income vs. Actual Wealth</div>
+            <span class="badge badge-teal">Financial Literacy</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.94rem;">
+            Occupation, clothing, cars, or visible spending do <strong>not</strong> automatically prove actual wealth—high earners can carry heavy debt, while modest spenders may hold valuable assets.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Philippine Monthly Family Income Classifier -->
+      <div class="card" style="border: 2px solid var(--emerald-600);">
+        <div class="card-header">
+          <div class="card-title">&#128176; Interactive Philippine Monthly Family Income Classifier</div>
+          <span class="badge badge-emerald">PSA 2023 Tier Checker</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem;">
+          <button class="btn btn-outline btn-sm" onclick="setIncomeSample(11500)">Sample: &#8369;11,500</button>
+          <button class="btn btn-outline btn-sm" onclick="setIncomeSample(13873)">Poverty Line: &#8369;13,873</button>
+          <button class="btn btn-outline btn-sm" onclick="setIncomeSample(42000)">Sample: &#8369;42,000</button>
+          <button class="btn btn-outline btn-sm" onclick="setIncomeSample(75000)">Sample: &#8369;75,000</button>
+          <button class="btn btn-outline btn-sm" onclick="setIncomeSample(130000)">Sample: &#8369;130,000</button>
+          <button class="btn btn-outline btn-sm" onclick="setIncomeSample(220000)">Sample: &#8369;220,000</button>
+          <button class="btn btn-outline btn-sm" onclick="setIncomeSample(320000)">Sample: &#8369;320,000</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 0.85rem;">
+          <div style="flex: 1; min-width: 220px; max-width: 340px;">
+            <label for="incomeInput" style="font-size: 0.82rem; font-weight: 700; color: var(--slate-700);">Enter Monthly Family Income (&#8369;):</label>
+            <input type="number" id="incomeInput" class="input-control" value="42000" min="0" step="500" oninput="classifyFamilyIncome()" />
+          </div>
+          <div id="incomeClassifierResult" style="flex: 2; min-width: 260px;"></div>
+        </div>
+
+        <!-- Full 7-Tier Table -->
+        <div class="table-wrap searchable-item">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 210px;">Income Group</th>
+                <th style="width: 215px;">Approximate Monthly Family Income</th>
+                <th>Household Characteristics &amp; Financial Reality</th>
+              </tr>
+            </thead>
+            <tbody id="incomeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 4: CONTEMPORARY ISSUES & POLICY IMPLICATIONS -->
+      <div class="section-heading">
+        <h3>4. Contemporary Issues &amp; Policy Implications in Global Demography</h3>
+        <span class="badge badge-teal">4 Issues &harr; 4 Policy Responses</span>
+      </div>
+
+      <div class="grid-2" id="issuesPoliciesGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: LESSON 5 — SUSTAINABLE DEVELOPMENT
+         ====================================================================== -->
+    <section id="tab-lesson5" class="tab-panel">
+      <div class="lesson-hero">
+        <span class="lesson-kicker">The Contemporary World • Lesson 5</span>
+        <h2>Sustainable Development: Global Goals, UN Agenda 2030 &amp; Emerging Trends</h2>
+        <p>Understanding the shift from short-term stability and the MDGs toward inclusive, environmentally grounded global sustainability by 2030.</p>
+      </div>
+
+      <!-- SECTION 1: STABILITY VS. SUSTAINABILITY & MDG-TO-SDG TRANSITION -->
+      <div class="section-heading">
+        <h3>1. Stability vs. Sustainability &amp; MDG-to-SDG Transition</h3>
+        <span class="badge badge-emerald">Core Frameworks</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-teal searchable-item">
+          <div class="card-header">
+            <div class="card-title">Stability vs. Sustainability</div>
+            <span class="badge badge-teal">Conceptual Contrast</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="background: var(--slate-50); border-left: 4px solid var(--slate-600); padding: 0.75rem 0.95rem; border-radius: 6px;">
+              <strong>Stability:</strong>
+              <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-700); margin-top: 0.2rem;">
+                In global development, keeping things as they are and avoiding changes that might cause economic, social, or political problems or conflicts.
+              </p>
+            </div>
+            <div style="background: var(--emerald-50); border-left: 4px solid var(--emerald-600); padding: 0.75rem 0.95rem; border-radius: 6px;">
+              <strong>Sustainability (Brundtland Definition):</strong>
+              <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-800); margin-top: 0.2rem;">
+                Meeting the needs of the present without compromising the ability of future generations to meet their own needs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card accent-emerald searchable-item">
+          <div class="card-header">
+            <div class="card-title">UN SDGs &amp; Transition from MDGs</div>
+            <span class="badge badge-emerald">2015–2030 Agenda</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.91rem; color: var(--slate-700); margin-bottom: 0.7rem;">
+            <strong>UN Sustainable Development Goals (SDGs):</strong> A set of <strong>17 global goals</strong> adopted in <strong>2015</strong> by all <strong>193 UN member states</strong> as part of the <strong>2030 Agenda for Sustainable Development (2015–2030)</strong>.
+          </p>
+          <div style="background: var(--teal-50); border: 1px solid var(--teal-100); border-radius: 8px; padding: 0.75rem 0.95rem; font-size: 0.9rem;">
+            <strong>Transition from MDGs to SDGs:</strong>
+            <p class="recall-blur" style="margin-top: 0.25rem; color: var(--slate-700);">
+              The <strong>Millennium Development Goals (MDGs, 2000–2015)</strong> focused narrowly on <em>poverty, education, and health</em>. The <strong>SDGs (2015–2030)</strong> expanded the agenda to be more <strong>inclusive, environmental, and universal</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: THE 17 UN SUSTAINABLE DEVELOPMENT GOALS (SDGs) -->
+      <div class="section-heading">
+        <h3>2. The 17 UN Sustainable Development Goals (SDGs)</h3>
+        <span class="badge badge-emerald" id="sdgMasteredCounter">0 of 17 Mastered</span>
+      </div>
+
+      <div class="card" style="padding: 1rem 1.25rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;" id="sdgPillarFilters">
+            <button class="btn btn-outline btn-sm active-pill" data-pillar="ALL" onclick="filterSdgs('ALL')">All 17 Goals</button>
+            <button class="btn btn-outline btn-sm" data-pillar="Social" onclick="filterSdgs('Social')">Social / People (1–6)</button>
+            <button class="btn btn-outline btn-sm" data-pillar="Economic" onclick="filterSdgs('Economic')">Economic / Prosperity (7–11)</button>
+            <button class="btn btn-outline btn-sm" data-pillar="Planet" onclick="filterSdgs('Planet')">Planet / Environment (12–15)</button>
+            <button class="btn btn-outline btn-sm" data-pillar="Peace" onclick="filterSdgs('Peace')">Peace &amp; Partnerships (16–17)</button>
+          </div>
+          <button class="btn btn-emerald btn-sm" onclick="toggleAllSdgsMastered()">&#10003; Toggle All Mastered</button>
+        </div>
+
+        <div class="sdg-grid" id="sdgGridContainer"></div>
+      </div>
+
+      <!-- SECTION 3: EMERGING TRENDS IN SUSTAINABLE DEVELOPMENT -->
+      <div class="section-heading">
+        <h3>3. Emerging Trends in Sustainable Development</h3>
+        <span class="badge badge-teal">Circular Economy • Green Finance • CSR</span>
+      </div>
+
+      <!-- Visual Interactive Toggle: Linear vs Circular Economy -->
+      <div class="card accent-emerald">
+        <div class="card-header">
+          <div class="card-title">&#9851; Interactive System Visualizer: Linear Economy vs. Circular Economy</div>
+          <div style="display: flex; gap: 0.45rem;">
+            <button class="btn btn-outline btn-sm" id="btnLinearMode" onclick="setEconomyMode('linear')">Linear Economy</button>
+            <button class="btn btn-emerald btn-sm" id="btnCircularMode" onclick="setEconomyMode('circular')">Circular Economy (Closed-Loop)</button>
+          </div>
+        </div>
+        <div id="economyVisualizerBox"></div>
+      </div>
+
+      <!-- 3 Emerging Trend Cards -->
+      <div class="grid-3" id="emergingTrendsGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: FLASHCARDS (35 3D FLIP CARDS)
+         ====================================================================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="lesson-hero">
+        <span class="lesson-kicker">Active Recall Deck • 35 Cards</span>
+        <h2>Interactive 3D Flip Flashcards</h2>
+        <p>Click the card or press <strong>Space</strong> to flip. Use <strong>Left / Right Arrow keys</strong> to move between cards, filter by category, and mark cards mastered to update your overall progress.</p>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; flex: 1;">
+            <label for="fcCategorySelect" style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700);">Category Filter:</label>
+            <select id="fcCategorySelect" class="input-control" style="max-width: 310px; padding: 0.45rem 0.75rem;" onchange="changeFcCategory(this.value)">
+              <option value="ALL">All Categories (35 Cards)</option>
+              <option value="Demographic Concepts & Stats">Demographic Concepts &amp; Stats</option>
+              <option value="Demographic Transition Model">Demographic Transition Model (Stages 1–5)</option>
+              <option value="PSA 2023 Income Classification">PSA 2023 Income Classification</option>
+              <option value="Issues & Policy Implications">Issues &amp; Policy Implications</option>
+              <option value="Sustainability & 17 UN SDGs">Sustainability &amp; 17 UN SDGs</option>
+              <option value="Emerging Trends & Companies">Emerging Trends &amp; Companies</option>
+            </select>
+          </div>
+
+          <div style="display: flex; gap: 0.45rem;">
+            <button class="btn btn-teal btn-sm" onclick="shuffleFlashcards()">&#128256; Shuffle</button>
+            <button class="btn btn-outline btn-sm" onclick="resetFlashcardMastery()">&#8634; Reset Mastered</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--teal-900);">
+          <span id="fcCounterText">Card 1 of 35</span> &nbsp;&bull;&nbsp; <span id="fcStatusText">0 of 35 Mastered</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl" onclick="flipFlashcard()">
+            <div class="flashcard-face" id="fcFrontFace"></div>
+            <div class="flashcard-face flashcard-back" id="fcBackFace"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-top: 0.85rem;">
+          <button class="btn btn-outline" onclick="prevFlashcard()">&larr; Previous</button>
+          <button class="btn btn-teal" onclick="flipFlashcard()">Flip Card (Space)</button>
+          <button class="btn btn-emerald" id="fcMasterBtn" onclick="toggleFlashcardMastered()">&#10003; Mark Card Mastered</button>
+          <button class="btn btn-outline" onclick="nextFlashcard()">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: PRACTICE EXAM (25 MULTIPLE-CHOICE QUESTIONS)
+         ====================================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="lesson-hero">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem;">
+          <div>
+            <span class="lesson-kicker">Comprehensive Assessment • 25 Items</span>
+            <h2>CONWORLD Practice Exam (Lessons 4 &amp; 5)</h2>
+            <p>Includes population density math, Philippine demographic statistics, DTM stages, PSA 2023 income brackets, UN SDGs, and emerging sustainability trends.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
+            <div style="background: var(--teal-900); color: #ffffff; padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 800; font-size: 0.9rem;">
+              Score: <span id="examScoreVal">0</span> / 25 (<span id="examAnsweredVal">0</span> answered)
+            </div>
+            <button class="btn btn-teal btn-sm" onclick="shuffleExam()">&#128256; Shuffle Questions</button>
+            <button class="btn btn-outline btn-sm" onclick="resetExam()">&#8634; Reset Exam</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examSummaryBox" class="card" style="display: none; border: 2px solid var(--emerald-600); background: var(--emerald-50); margin-bottom: 1.35rem;"></div>
+      <div id="examQuestionsGrid" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT: DATA STORES, INTERACTIVE WIDGETS, SEARCH, FLASHCARDS & EXAM
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. POPULATION DENSITY CALCULATOR
+       ------------------------------------------------------------------------ */
+    function setDensityPreset(pop, area, label) {
+      document.getElementById('popInput').value = pop;
+      document.getElementById('areaInput').value = area;
+      calculatePopDensity(label);
+    }
+
+    function calculatePopDensity(customLabel = '') {
+      const pop = parseFloat(document.getElementById('popInput').value);
+      const area = parseFloat(document.getElementById('areaInput').value);
+      const resEl = document.getElementById('densityResultVal');
+      const noteEl = document.getElementById('densityContextNote');
+
+      if (!pop || pop <= 0 || !area || area <= 0) {
+        resEl.textContent = 'Enter valid positive numbers';
+        noteEl.textContent = '';
+        return;
+      }
+
+      const density = pop / area;
+      const formatted = density.toLocaleString(undefined, { maximumFractionDigits: 1 });
+      resEl.textContent = `${formatted} people/sq. km`;
+
+      let impact = '';
+      if (density >= 3000) {
+        impact = 'High-density urban profile: Supports businesses and public transit, but strains housing, roads, water supply, and sanitation.';
+      } else if (density >= 500) {
+        impact = 'Moderate-density suburban/town profile: Balanced residential and commercial infrastructure demand.';
+      } else {
+        impact = 'Low-density rural profile: Dispersed communities (farming/fishing) with lower infrastructure congestion.';
+      }
+
+      noteEl.innerHTML = `${customLabel ? `<strong>${customLabel}:</strong> ` : ''}${pop.toLocaleString()} residents &divide; ${area.toLocaleString()} sq. km = <strong>${formatted} people/sq. km</strong>. <em>${impact}</em>`;
+    }
+
+    /* ------------------------------------------------------------------------
+       2. DEMOGRAPHIC TRANSITION MODEL (STAGES 1 TO 5)
+       ------------------------------------------------------------------------ */
+    const dtmStages = [
+      {
+        stage: 1,
+        name: 'Stage 1: High Stationary (Pre-Industrial)',
+        birth: 'High (Lack of family planning, high infant mortality, children seen as economic assets)',
+        death: 'High (Famine, poor sanitation, disease, lack of medicine)',
+        growth: 'Very low or stable — high births and high deaths roughly cancel each other out.'
+      },
+      {
+        stage: 2,
+        name: 'Stage 2: Early Expanding (Developing Economy)',
+        birth: 'Remains High (Cultural habits favoring large families change slowly)',
+        death: 'Drops Rapidly (Better food supply, public health, clean water, basic medicine)',
+        growth: 'Exponential increase — the gap between high births and falling deaths widens drastically.'
+      },
+      {
+        stage: 3,
+        name: 'Stage 3: Late Expanding (Industrializing Economy)',
+        birth: 'Falls Quickly (Urbanization, female education, contraceptives; children become financial costs rather than workers)',
+        death: 'Continues to decline slowly or levels off at a very low rate',
+        growth: 'Slowing down, though the total population is still expanding.'
+      },
+      {
+        stage: 4,
+        name: 'Stage 4: Low Stationary (Post-Industrial)',
+        birth: 'Low, fluctuating',
+        death: 'Low, stabilized by advanced medical care and lifestyle',
+        growth: 'Stable or slow growth, achieving a modern equilibrium.'
+      },
+      {
+        stage: 5,
+        name: 'Stage 5: Declining (Advanced Economy)',
+        birth: 'Drops below death rates (Very low fertility)',
+        death: 'Slightly rises or stays flat due to a large elderly population',
+        growth: 'Natural decrease — population shrinks unless sustained by immigration.'
+      }
+    ];
+
+    let activeDtmIdx = 0;
+
+    function selectDtmStage(idx) {
+      activeDtmIdx = idx;
+      const btnRow = document.getElementById('dtmButtonRow');
+      btnRow.innerHTML = dtmStages.map((s, i) => `
+        <button class="btn ${i === idx ? 'btn-teal' : 'btn-outline'} btn-sm" onclick="selectDtmStage(${i})">
+          Stage ${s.stage}: ${s.name.split(': ')[1].split(' (')[0]}
+        </button>
+      `).join('');
+
+      for (let i = 0; i < 5; i++) {
+        const rect = document.getElementById(`dtm-bg-${i}`);
+        if (rect) {
+          rect.setAttribute('fill', i === idx ? '#99f6e4' : '#f1f5f9');
+          rect.setAttribute('fill-opacity', i === idx ? '0.65' : '0.35');
+        }
+      }
+
+      const curr = dtmStages[idx];
+      document.getElementById('dtmDetailPanel').innerHTML = `
+        <div style="font-size: 1.12rem; font-weight: 800; color: var(--teal-950); margin-bottom: 0.6rem;">${curr.name}</div>
+        <div class="grid-3" style="margin-bottom: 0;">
+          <div style="background: #ffffff; border: 1px solid var(--slate-200); border-left: 4px solid var(--teal-700); padding: 0.7rem 0.85rem; border-radius: 8px;">
+            <strong style="color: var(--teal-800); font-size: 0.82rem; text-transform: uppercase;">Birth Rate</strong>
+            <p class="recall-blur" style="font-size: 0.9rem; margin-top: 0.2rem;">${curr.birth}</p>
+          </div>
+          <div style="background: #ffffff; border: 1px solid var(--slate-200); border-left: 4px solid var(--amber-500); padding: 0.7rem 0.85rem; border-radius: 8px;">
+            <strong style="color: var(--amber-700); font-size: 0.82rem; text-transform: uppercase;">Death Rate</strong>
+            <p class="recall-blur" style="font-size: 0.9rem; margin-top: 0.2rem;">${curr.death}</p>
+          </div>
+          <div style="background: #ffffff; border: 1px solid var(--slate-200); border-left: 4px solid var(--emerald-600); padding: 0.7rem 0.85rem; border-radius: 8px;">
+            <strong style="color: var(--emerald-700); font-size: 0.82rem; text-transform: uppercase;">Population Growth &amp; Drivers</strong>
+            <p class="recall-blur" style="font-size: 0.9rem; margin-top: 0.2rem;">${curr.growth}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       3. MONTHLY FAMILY-INCOME CLASSIFICATION (PHILIPPINES — PSA 2023)
+       ------------------------------------------------------------------------ */
+    const psaIncomeTiers = [
+      {
+        tier: 1,
+        group: '1. Poor',
+        rangeText: 'Below ₱13,873',
+        min: 0,
+        max: 13872.99,
+        reality: 'Lacks enough resources to consistently meet basic food and non-food needs (food, clothing, shelter, healthcare, education, transportation).'
+      },
+      {
+        tier: 2,
+        group: '2. Low income (but not poor)',
+        rangeText: '₱13,873 – ₱27,745',
+        min: 13873,
+        max: 27745.99,
+        reality: 'Can afford basic necessities, but struggles with unexpected expenses; has limited savings, little financial security, and restricted access to private healthcare/services.'
+      },
+      {
+        tier: 3,
+        group: '3. Lower-middle income',
+        rangeText: '₱27,746 – ₱55,491',
+        min: 27746,
+        max: 55491.99,
+        reality: 'Bridges low-income and average middle-income tiers; covers routine living costs with limited buffer against economic shocks.'
+      },
+      {
+        tier: 4,
+        group: '4. Middle income (Average)',
+        rangeText: '₱55,492 – ₱97,110',
+        min: 55492,
+        max: 97110.99,
+        reality: 'Generally covers household needs with some discretionary spending, though still vulnerable to inflation, job loss, debt, and emergencies.'
+      },
+      {
+        tier: 5,
+        group: '5. Upper-middle income',
+        rangeText: '₱97,111 – ₱166,475',
+        min: 97111,
+        max: 166475.99,
+        reality: 'Greater financial flexibility; can afford better housing, private education, reliable transport, insurance, investments, and regular savings (though high salary ≠ high wealth if heavily indebted).'
+      },
+      {
+        tier: 6,
+        group: '6. Upper income',
+        rangeText: '₱166,476 – ₱277,459',
+        min: 166476,
+        max: 277459.99,
+        reality: 'High earning capacity with strong ability to accumulate investments and absorb major expenses.'
+      },
+      {
+        tier: 7,
+        group: '7. Rich / Wealthy',
+        rangeText: '₱277,460 and above',
+        min: 277460,
+        max: Infinity,
+        reality: 'Substantially greater financial resources (high earnings, large savings, businesses, investment portfolios, real estate, inherited assets); easily withstands financial emergencies.'
+      }
+    ];
+
+    function setIncomeSample(val) {
+      document.getElementById('incomeInput').value = val;
+      classifyFamilyIncome();
+    }
+
+    function classifyFamilyIncome() {
+      const val = parseFloat(document.getElementById('incomeInput').value);
+      const resBox = document.getElementById('incomeClassifierResult');
+      const tbody = document.getElementById('incomeTableBody');
+
+      let matchedTier = null;
+      if (!Number.isNaN(val) && val >= 0) {
+        matchedTier = psaIncomeTiers.find(t => val >= t.min && val <= t.max) || psaIncomeTiers[0];
+      }
+
+      if (matchedTier) {
+        resBox.innerHTML = `
+          <div style="background: var(--emerald-50); border: 1.5px solid var(--emerald-600); border-radius: var(--radius-sm); padding: 0.65rem 0.95rem;">
+            <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--emerald-700);">Classification Result for &#8369;${val.toLocaleString()}/month</div>
+            <div style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">${matchedTier.group} (${matchedTier.rangeText})</div>
+            <div style="font-size: 0.86rem; color: var(--slate-700); margin-top: 0.2rem;">${matchedTier.reality}</div>
+          </div>
+        `;
+      } else {
+        resBox.innerHTML = `<div style="font-size: 0.88rem; color: var(--slate-500);">Enter a valid monthly income in &#8369; to see its PSA 2023 tier.</div>`;
+      }
+
+      tbody.innerHTML = psaIncomeTiers.map(t => `
+        <tr class="${matchedTier && matchedTier.tier === t.tier ? 'tier-active' : ''}">
+          <td><strong>${t.group}</strong></td>
+          <td><span class="stat-highlight">${t.rangeText}</span></td>
+          <td class="recall-blur">${t.reality}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       4. CONTEMPORARY ISSUES & POLICY IMPLICATIONS (4 PAIRED CARDS)
+       ------------------------------------------------------------------------ */
+    const issuesPoliciesData = [
+      {
+        num: 1,
+        issueTitle: '1. Urbanization',
+        issueDesc: 'Movement of people from rural to urban areas in search of better economic opportunities and living conditions. Rapid urbanization strains infrastructure, causing housing shortages, traffic congestion, and pollution.',
+        policyTitle: '1. Family Planning & Reproductive Health',
+        policyDesc: 'Managing population growth and improving maternal/child health via education, contraceptive availability, and healthcare services for informed family-size choices.'
+      },
+      {
+        num: 2,
+        issueTitle: '2. Aging Populations',
+        issueDesc: 'Driven by increased life expectancy and declining birth rates, creating a higher proportion of elderly citizens. Requires maintaining economic productivity through healthy aging, later retirement, and workforce integration of older adults.',
+        policyTitle: '2. Economic Development & Education',
+        policyDesc: 'Investing in education lowers fertility rates and improves economic outcomes; job creation, entrepreneurship support, and poverty reduction facilitate the transition to lower birth rates.'
+      },
+      {
+        num: 3,
+        issueTitle: '3. Migration',
+        issueDesc: 'Movement of people from one place to another to live, work, study, or seek safety. Developed nations with low population growth attract migrants from high-growth regions seeking better economic opportunities.',
+        policyTitle: '3. Social Security & Healthcare',
+        policyDesc: 'Ensuring elderly access to healthcare, social support, and financial security while promoting preventive care to reduce the economic burden of aging.'
+      },
+      {
+        num: 4,
+        issueTitle: '4. Environmental Sustainability',
+        issueDesc: 'Rapid population growth in developing regions increases resource demand, driving deforestation and environmental degradation.',
+        policyTitle: '4. Migration Management',
+        policyDesc: 'Facilitating migrant integration, protecting migrant rights, promoting social cohesion, and fostering international cooperation to address root causes of migration.'
+      }
+    ];
+
+    function renderIssuesPolicies() {
+      const grid = document.getElementById('issuesPoliciesGrid');
+      grid.innerHTML = issuesPoliciesData.map(item => `
+        <div class="card searchable-item" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div style="background: var(--amber-50); border-left: 4px solid var(--amber-500); padding: 0.75rem 0.9rem; border-radius: 8px;">
+            <span class="badge badge-amber" style="margin-bottom: 0.25rem;">Contemporary Issue #${item.num}</span>
+            <div style="font-weight: 800; color: var(--slate-900); font-size: 1rem;">${item.issueTitle}</div>
+            <p class="recall-blur" style="font-size: 0.89rem; color: var(--slate-700); margin-top: 0.25rem;">${item.issueDesc}</p>
+          </div>
+          <div style="background: var(--teal-50); border-left: 4px solid var(--teal-700); padding: 0.75rem 0.9rem; border-radius: 8px;">
+            <span class="badge badge-teal" style="margin-bottom: 0.25rem;">Policy Implication #${item.num}</span>
+            <div style="font-weight: 800; color: var(--teal-950); font-size: 1rem;">${item.policyTitle}</div>
+            <p class="recall-blur" style="font-size: 0.89rem; color: var(--slate-700); margin-top: 0.25rem;">${item.policyDesc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       5. LESSON 5: ALL 17 UN SUSTAINABLE DEVELOPMENT GOALS (OFFICIAL COLORS)
+       ------------------------------------------------------------------------ */
+    const unSdgsData = [
+      { num: 1, title: 'No Poverty', obj: 'End poverty for all people everywhere.', color: '#E5243B', pillar: 'Social' },
+      { num: 2, title: 'Zero Hunger', obj: 'End hunger, achieve food security, and promote sustainable agriculture.', color: '#DDA63A', pillar: 'Social' },
+      { num: 3, title: 'Good Health and Well-Being', obj: 'Ensure healthy lives and promote well-being for all ages.', color: '#4C9F38', pillar: 'Social' },
+      { num: 4, title: 'Quality Education', obj: 'Ensure inclusive and equitable quality education and promote lifelong learning opportunities.', color: '#C5192D', pillar: 'Social' },
+      { num: 5, title: 'Gender Equality', obj: 'Achieve gender equality and empower all women and girls.', color: '#FF3A21', pillar: 'Social' },
+      { num: 6, title: 'Clean Water and Sanitation', obj: 'Ensure availability and sustainable management of water and sanitation for all.', color: '#26BDE2', pillar: 'Social' },
+      { num: 7, title: 'Affordable and Clean Energy', obj: 'Ensure access to affordable, reliable, sustainable, and modern energy for all.', color: '#FCC30B', pillar: 'Economic' },
+      { num: 8, title: 'Decent Work and Economic Growth', obj: 'Promote sustained, inclusive, and sustainable economic growth and employment.', color: '#A21942', pillar: 'Economic' },
+      { num: 9, title: 'Industry, Innovation, and Infrastructure', obj: 'Build resilient infrastructure and promote sustainable industrialization.', color: '#FD6925', pillar: 'Economic' },
+      { num: 10, title: 'Reduced Inequalities', obj: 'Reduce inequality within and among countries.', color: '#DD1367', pillar: 'Economic' },
+      { num: 11, title: 'Sustainable Cities and Communities', obj: 'Make cities inclusive, safe, resilient, and sustainable.', color: '#FD9D24', pillar: 'Economic' },
+      { num: 12, title: 'Responsible Consumption and Production', obj: 'Ensure sustainable consumption and production patterns.', color: '#BF8B2E', pillar: 'Planet' },
+      { num: 13, title: 'Climate Action', obj: 'Take urgent action to combat climate change and its impacts.', color: '#3F7E44', pillar: 'Planet' },
+      { num: 14, title: 'Life Below Water', obj: 'Conserve and sustainably use the oceans, seas, and marine resources.', color: '#0A97D9', pillar: 'Planet' },
+      { num: 15, title: 'Life on Land', obj: 'Protect, restore, and promote sustainable use of terrestrial ecosystems and biodiversity.', color: '#56C02B', pillar: 'Planet' },
+      { num: 16, title: 'Peace, Justice, and Strong Institutions', obj: 'Promote peaceful and inclusive societies, provide access to justice for all, and build strong institutions.', color: '#00689D', pillar: 'Peace' },
+      { num: 17, title: 'Partnerships for the Goals', obj: 'Strengthen the means of implementation and revitalize the global partnership for sustainable development.', color: '#19486A', pillar: 'Peace' }
+    ];
+
+    let activeSdgPillar = 'ALL';
+    const masteredSdgs = new Set();
+
+    function filterSdgs(pillar) {
+      activeSdgPillar = pillar;
+      document.querySelectorAll('#sdgPillarFilters button').forEach(btn => {
+        btn.classList.toggle('active-pill', btn.dataset.pillar === pillar);
+      });
+      renderSdgs();
+    }
+
+    function renderSdgs() {
+      const container = document.getElementById('sdgGridContainer');
+      const filtered = activeSdgPillar === 'ALL'
+        ? unSdgsData
+        : unSdgsData.filter(g => g.pillar === activeSdgPillar);
+
+      container.innerHTML = filtered.map(g => {
+        const isDone = masteredSdgs.has(g.num);
+        return `
+          <div class="sdg-card searchable-item ${isDone ? 'mastered' : ''}">
+            <div class="sdg-banner" style="background-color: ${g.color};">
+              <div>
+                <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.92;">SDG ${g.num} • ${g.pillar}</div>
+                <div style="font-size: 1rem; font-weight: 800; line-height: 1.25; margin-top: 0.15rem;">${g.title}</div>
+              </div>
+              <div class="sdg-num">${g.num}</div>
+            </div>
+            <div class="sdg-body">
+              <p class="recall-blur" style="font-size: 0.89rem; color: var(--slate-700);">${g.obj}</p>
+              <button class="btn ${isDone ? 'btn-emerald' : 'btn-outline'} btn-sm" style="width: 100%;" onclick="toggleSdgMastered(${g.num})">
+                ${isDone ? '&#10003; Mastered' : 'Mark Mastered'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSdgMastered(num) {
+      if (masteredSdgs.has(num)) masteredSdgs.delete(num);
+      else masteredSdgs.add(num);
+      renderSdgs();
+      updateOverallMastery();
+    }
+
+    function toggleAllSdgsMastered() {
+      if (masteredSdgs.size === 17) masteredSdgs.clear();
+      else unSdgsData.forEach(g => masteredSdgs.add(g.num));
+      renderSdgs();
+      updateOverallMastery();
+    }
+
+    /* ------------------------------------------------------------------------
+       6. LESSON 5: LINEAR VS. CIRCULAR ECONOMY & 3 EMERGING TRENDS
+       ------------------------------------------------------------------------ */
+    function setEconomyMode(mode) {
+      const box = document.getElementById('economyVisualizerBox');
+      const btnLin = document.getElementById('btnLinearMode');
+      const btnCir = document.getElementById('btnCircularMode');
+
+      if (mode === 'linear') {
+        btnLin.className = 'btn btn-teal btn-sm';
+        btnCir.className = 'btn btn-outline btn-sm';
+        box.innerHTML = `
+          <div class="econ-flow">
+            <span class="econ-node">Make (Extract Resources)</span>
+            <span class="econ-arrow">&rarr;</span>
+            <span class="econ-node">Use (Consume Product)</span>
+            <span class="econ-arrow">&rarr;</span>
+            <span class="econ-node linear-end">Dispose (Landfill / Waste)</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--slate-700);">
+            <strong>Linear Economy (Traditional Model):</strong> Raw materials are extracted, manufactured into goods, used briefly, and discarded as waste—depleting finite resources and increasing pollution.
+          </p>
+        `;
+      } else {
+        btnLin.className = 'btn btn-outline btn-sm';
+        btnCir.className = 'btn btn-emerald btn-sm';
+        box.innerHTML = `
+          <div class="econ-flow">
+            <span class="econ-node circular-loop">Make</span>
+            <span class="econ-arrow">&rarr;</span>
+            <span class="econ-node circular-loop">Use</span>
+            <span class="econ-arrow">&rarr;</span>
+            <span class="econ-node circular-loop">Reuse</span>
+            <span class="econ-arrow">&rarr;</span>
+            <span class="econ-node circular-loop">Recycle</span>
+            <span class="econ-arrow">&rarr;</span>
+            <span class="econ-node circular-loop">Remake &#8634;</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--slate-700);">
+            <strong>Circular Economy (Closed-Loop System):</strong> Designed to eliminate waste and keep resources in use as long as possible by reusing, repairing, recycling, and regenerating materials.
+          </p>
+        `;
+      }
+    }
+
+    const emergingTrendsData = [
+      {
+        title: '1. Circular Economy',
+        tag: 'Closed-Loop System',
+        def: 'An economic system designed to eliminate waste and keep resources in use as long as possible by reusing, repairing, recycling, and regenerating materials. Replaces the linear economy (make &rarr; use &rarr; dispose) with a closed-loop system (make &rarr; use &rarr; reuse &rarr; recycle &rarr; remake).',
+        examples: [
+          '<strong>Adidas:</strong> Manufactures shoes using ocean plastic waste.',
+          "<strong>H&amp;M and Levi's:</strong> Place garment recycling bins in stores to collect old clothes, recycle fibers, or resell secondhand items."
+        ]
+      },
+      {
+        title: '2. Green Finance',
+        tag: 'Sustainable Capital',
+        def: 'Using money to support projects and businesses that help protect the environment. Involves banks, investors, and financial institutions funding environmentally sustainable activities.',
+        examples: [
+          'Financing the construction of <strong>wind farms</strong> or <strong>solar power plants</strong>.',
+          'Supporting <strong>electric vehicle (EV) infrastructure</strong> (production and charging stations).'
+        ]
+      },
+      {
+        title: '3. Corporate Social Responsibility / Sustainability (CSR)',
+        tag: 'Beyond Profit',
+        def: "A company's responsibility to do what is right for its employees, customers, communities, and the environment—looking beyond profit to consider societal impact.",
+        examples: [
+          '<strong>Jollibee Foods Corporation:</strong> Conducts community outreach and provides community assistance through CSR initiatives.',
+          '<strong>SM Foundation:</strong> Provides scholarships, medical missions, and community development programs.'
+        ]
+      }
+    ];
+
+    function renderEmergingTrends() {
+      const grid = document.getElementById('emergingTrendsGrid');
+      grid.innerHTML = emergingTrendsData.map(t => `
+        <div class="card accent-teal searchable-item">
+          <div class="card-header">
+            <div class="card-title">${t.title}</div>
+            <span class="badge badge-emerald">${t.tag}</span>
+          </div>
+          <p class="recall-blur" style="font-size: 0.9rem; color: var(--slate-700); margin-bottom: 0.75rem;">${t.def}</p>
+          <div style="background: var(--teal-50); border-radius: 8px; padding: 0.75rem 0.9rem;">
+            <strong style="font-size: 0.82rem; text-transform: uppercase; color: var(--teal-900);">Concrete Real-World Examples:</strong>
+            <ul class="recall-blur" style="font-size: 0.88rem; padding-left: 1.15rem; margin-top: 0.35rem; display: flex; flex-direction: column; gap: 0.35rem;">
+              ${t.examples.map(ex => `<li>${ex}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. 35 INTERACTIVE 3D FLIP FLASHCARDS
+       ------------------------------------------------------------------------ */
+    const allFlashcards = [
+      // Demographic Concepts & Stats (8)
+      { id: 1, cat: 'Demographic Concepts & Stats', q: 'Definition of Demography', a: 'The statistical study of human populations—specifically their size, growth, distribution, and characteristics (examining growth/decline, migration, and impacts on employment, education, housing, food, healthcare, and wealth vs. poverty).' },
+      { id: 2, cat: 'Demographic Concepts & Stats', q: 'Global Population & Philippine National Population', a: 'Global Population: ~8.32 billion people.<br/>Philippine National Population: ~117,980,028 people.' },
+      { id: 3, cat: 'Demographic Concepts & Stats', q: 'Philippine Urban vs. Rural Population', a: 'Urban Population (PH): ~62.22 million (cities/urbanized areas).<br/>Rural Population (PH): ~50.51 million (countryside, farming/fishing communities).' },
+      { id: 4, cat: 'Demographic Concepts & Stats', q: 'Population Density Formula & Sample Calculation', a: 'Formula: Total Population &divide; Land Area.<br/>Sample: 100,000 residents &divide; 20 sq. km = 5,000 people/sq. km.' },
+      { id: 5, cat: 'Demographic Concepts & Stats', q: 'Total Fertility Rate (TFR) Definition & Current PH Stat', a: 'Average number of children a woman would have over her lifetime through her childbearing years (ages 15–49). Current PH TFR: 1.7 children per woman (down from 1.9 in 2022, 2.7 in 2017, and 4.1 in 1993).' },
+      { id: 6, cat: 'Demographic Concepts & Stats', q: 'General Fertility Rate (GFR) Definition & Current PH Stat', a: 'Total live births in a given year per 1,000 women of childbearing age (ages 15–44). Current PH GFR: ~50 to 60 births per 1,000 women (down from ~119 in the early 2000s).' },
+      { id: 7, cat: 'Demographic Concepts & Stats', q: 'Mortality Rate Definition & Current PH Stat', a: 'Number of deaths per 1,000 people in a year.<br/>Current PH Mortality Rate: 6.2 deaths per 1,000 people.' },
+      { id: 8, cat: 'Demographic Concepts & Stats', q: 'Impact of High Population Density (e.g., Manila)', a: 'Supports businesses and public transit, but strains housing, roads, water supply, and sanitation.' },
+
+      // Demographic Transition Model (6)
+      { id: 9, cat: 'Demographic Transition Model', q: 'Core Premise of the Demographic Transition Model (DTM)', a: 'Explains the transformation of a country\'s population over time as it develops economically—moving from high birth and death rates to low birth and death rates.' },
+      { id: 10, cat: 'Demographic Transition Model', q: 'DTM Stage 1: High Stationary (Pre-Industrial)', a: 'Birth Rate: High (no family planning, high infant mortality, children as economic assets). Death Rate: High (famine, disease, poor sanitation). Growth: Very low or stable.' },
+      { id: 11, cat: 'Demographic Transition Model', q: 'DTM Stage 2: Early Expanding (Developing Economy)', a: 'Birth Rate: Remains High. Death Rate: Drops Rapidly (better food, clean water, basic medicine). Growth: Exponential increase.' },
+      { id: 12, cat: 'Demographic Transition Model', q: 'DTM Stage 3: Late Expanding (Industrializing Economy)', a: 'Birth Rate: Falls Quickly (urbanization, female education, contraceptives). Death Rate: Declines slowly/levels off. Growth: Slowing down, though total population still expands.' },
+      { id: 13, cat: 'Demographic Transition Model', q: 'DTM Stage 4: Low Stationary (Post-Industrial)', a: 'Birth Rate: Low, fluctuating. Death Rate: Low, stabilized by advanced medical care. Growth: Stable or slow growth (modern equilibrium).' },
+      { id: 14, cat: 'Demographic Transition Model', q: 'DTM Stage 5: Declining (Advanced Economy)', a: 'Birth Rate: Drops below death rates (very low fertility). Death Rate: Slightly rises or stays flat due to large elderly population. Growth: Natural decrease (shrinks unless sustained by immigration).' },
+
+      // PSA 2023 Income Classification (6)
+      { id: 15, cat: 'PSA 2023 Income Classification', q: 'PSA 2023 Philippine Poverty Threshold', a: 'Estimated at ₱13,873 per month for a family of five in 2023 to meet minimum basic food and non-food needs nationally.' },
+      { id: 16, cat: 'PSA 2023 Income Classification', q: 'Income vs. Actual Wealth Principle', a: 'Occupation, clothing, cars, or visible spending do NOT automatically prove actual wealth—high earners can carry heavy debt, while modest spenders may hold valuable assets.' },
+      { id: 17, cat: 'PSA 2023 Income Classification', q: 'PSA Tiers 1 & 2: Poor vs. Low Income (but not poor)', a: '1. Poor: Below ₱13,873/mo.<br/>2. Low income (but not poor): ₱13,873 – ₱27,745/mo (affords basic needs but struggles with unexpected expenses).' },
+      { id: 18, cat: 'PSA 2023 Income Classification', q: 'PSA Tiers 3 & 4: Lower-Middle vs. Middle Income (Average)', a: '3. Lower-middle income: ₱27,746 – ₱55,491/mo.<br/>4. Middle income (Average): ₱55,492 – ₱97,110/mo.' },
+      { id: 19, cat: 'PSA 2023 Income Classification', q: 'PSA Tiers 5 & 6: Upper-Middle vs. Upper Income', a: '5. Upper-middle income: ₱97,111 – ₱166,475/mo.<br/>6. Upper income: ₱166,476 – ₱277,459/mo.' },
+      { id: 20, cat: 'PSA 2023 Income Classification', q: 'PSA Tier 7: Rich / Wealthy', a: '₱277,460 and above per month (high earnings, large savings, businesses, investment portfolios, real estate, inherited assets).' },
+
+      // Issues & Policy Implications (4)
+      { id: 21, cat: 'Issues & Policy Implications', q: 'Issue: Urbanization vs. Policy: Family Planning & Reproductive Health', a: 'Urbanization strains housing, roads, water, and sanitation; Family Planning & Reproductive Health manages population growth and improves maternal/child health via education and contraceptives.' },
+      { id: 22, cat: 'Issues & Policy Implications', q: 'Issue: Aging Populations vs. Policy: Economic Development & Education', a: 'Aging Populations require healthy aging and later retirement; investing in education lowers fertility rates and poverty reduction facilitates demographic transition.' },
+      { id: 23, cat: 'Issues & Policy Implications', q: 'Issue: Migration vs. Policy: Social Security & Healthcare', a: 'Migration draws workers from high-growth regions to developed nations; Social Security & Healthcare ensures elderly access to healthcare, social support, and financial security.' },
+      { id: 24, cat: 'Issues & Policy Implications', q: 'Issue: Environmental Sustainability vs. Policy: Migration Management', a: 'Rapid population growth drives deforestation and resource depletion; Migration Management protects migrant rights, promotes social cohesion, and addresses root causes.' },
+
+      // Sustainability & 17 UN SDGs (7)
+      { id: 25, cat: 'Sustainability & 17 UN SDGs', q: 'Stability vs. Sustainability (Brundtland Definition)', a: 'Stability: Keeping things as they are to avoid economic, social, or political conflicts.<br/>Sustainability: Meeting the needs of the present without compromising the ability of future generations to meet their own needs.' },
+      { id: 26, cat: 'Sustainability & 17 UN SDGs', q: 'UN SDGs Adoption & MDG-to-SDG Transition', a: '17 global goals adopted in 2015 by all 193 UN member states (2030 Agenda: 2015–2030). Expanded from the MDGs (2000–2015: poverty, education, health) to be inclusive, environmental, and universal.' },
+      { id: 27, cat: 'Sustainability & 17 UN SDGs', q: 'SDGs 1 to 4 (Basic Social Foundations)', a: 'SDG 1: No Poverty | SDG 2: Zero Hunger | SDG 3: Good Health and Well-Being | SDG 4: Quality Education.' },
+      { id: 28, cat: 'Sustainability & 17 UN SDGs', q: 'SDGs 5 to 8 (Equality, Water, Energy & Work)', a: 'SDG 5: Gender Equality | SDG 6: Clean Water and Sanitation | SDG 7: Affordable and Clean Energy | SDG 8: Decent Work and Economic Growth.' },
+      { id: 29, cat: 'Sustainability & 17 UN SDGs', q: 'SDGs 9 to 12 (Infrastructure, Cities & Production)', a: 'SDG 9: Industry, Innovation, and Infrastructure | SDG 10: Reduced Inequalities | SDG 11: Sustainable Cities and Communities | SDG 12: Responsible Consumption and Production.' },
+      { id: 30, cat: 'Sustainability & 17 UN SDGs', q: 'SDGs 13 to 15 (Planetary & Biosphere Protection)', a: 'SDG 13: Climate Action | SDG 14: Life Below Water | SDG 15: Life on Land.' },
+      { id: 31, cat: 'Sustainability & 17 UN SDGs', q: 'SDGs 16 & 17 (Governance & Global Cooperation)', a: 'SDG 16: Peace, Justice, and Strong Institutions | SDG 17: Partnerships for the Goals.' },
+
+      // Emerging Trends & Companies (4)
+      { id: 32, cat: 'Emerging Trends & Companies', q: 'Circular Economy: Mechanism & Loop', a: 'Eliminates waste and keeps resources in use via reusing, repairing, recycling, and regenerating. Replaces Linear Economy (make &rarr; use &rarr; dispose) with Closed-Loop (make &rarr; use &rarr; reuse &rarr; recycle &rarr; remake).' },
+      { id: 33, cat: 'Emerging Trends & Companies', q: 'Circular Economy Real-World Company Examples', a: 'Adidas: Manufactures shoes using ocean plastic waste.<br/>H&M and Levi\'s: Place garment recycling bins in stores to collect old clothes, recycle fibers, or resell secondhand items.' },
+      { id: 34, cat: 'Emerging Trends & Companies', q: 'Green Finance: Definition & Examples', a: 'Using money to support environmentally sustainable projects (banks/investors). Examples: Financing wind farms, solar power plants, and electric vehicle (EV) production & charging stations.' },
+      { id: 35, cat: 'Emerging Trends & Companies', q: 'Corporate Social Responsibility (CSR) & Philippine Company Examples', a: 'Doing what is right for employees, customers, communities, and the environment beyond profit.<br/>Examples: Jollibee Foods Corporation (community outreach/assistance) and SM Foundation (scholarships, medical missions, community development).' }
+    ];
+
+    let fcDeck = [...allFlashcards];
+    let fcIndex = 0;
+    const masteredFlashcards = new Set();
+
+    function changeFcCategory(cat) {
+      fcDeck = cat === 'ALL' ? [...allFlashcards] : allFlashcards.filter(c => c.cat === cat);
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      const fcEl = document.getElementById('flashcardEl');
+      fcEl.classList.remove('flipped');
+
+      const isMastered = masteredFlashcards.has(card.id);
+      document.getElementById('fcCounterText').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fcStatusText').textContent = `${masteredFlashcards.size} of 35 Mastered`;
+      document.getElementById('fcMasterBtn').innerHTML = isMastered ? '&#10003; Mastered (Click to Unmark)' : '&#10003; Mark Card Mastered';
+
+      document.getElementById('fcFrontFace').innerHTML = `
+        <span class="badge badge-teal" style="margin-bottom: 0.8rem;">${card.cat}</span>
+        <div style="font-size: 1.25rem; font-weight: 800; color: var(--slate-900); line-height: 1.35;">${card.q}</div>
+        <span style="font-size: 0.8rem; color: var(--slate-500); margin-top: 1.1rem;">(Click card or press Space to reveal answer)</span>
+      `;
+
+      document.getElementById('fcBackFace').innerHTML = `
+        <span class="badge badge-emerald" style="margin-bottom: 0.75rem;">Answer &amp; Key Details</span>
+        <div style="font-size: 1.02rem; color: var(--slate-800); line-height: 1.6;">${card.a}</div>
+      `;
+    }
+
+    function flipFlashcard() {
+      document.getElementById('flashcardEl').classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      const id = fcDeck[fcIndex].id;
+      if (masteredFlashcards.has(id)) masteredFlashcards.delete(id);
+      else masteredFlashcards.add(id);
+      renderFlashcard();
+      updateOverallMastery();
+    }
+
+    function resetFlashcardMastery() {
+      masteredFlashcards.clear();
+      renderFlashcard();
+      updateOverallMastery();
+    }
+
+    // Keyboard shortcuts when Flashcards tab is active
+    document.addEventListener('keydown', function (e) {
+      const fcTabActive = document.getElementById('tab-flashcards').classList.contains('active');
+      const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+      if (!fcTabActive || isTyping) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        nextFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        prevFlashcard();
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       8. PRACTICE EXAM (25 MULTIPLE-CHOICE QUESTIONS)
+       ------------------------------------------------------------------------ */
+    const baseExamQuestions = [
+      {
+        cat: 'Demographic Concepts',
+        q: 'What is the statistical study of human populations—specifically examining their size, growth, distribution, and characteristics?',
+        opts: ['Anthropology', 'Demography', 'Cartography', 'Sociology'],
+        ans: 1,
+        exp: 'Demography is the statistical study of human populations—specifically their size, growth, distribution, and characteristics.'
+      },
+      {
+        cat: 'Population Statistics',
+        q: 'According to the reviewer, what are the approximate Global Population and Philippine National Population figures?',
+        opts: [
+          '~7.50 billion global; ~105,000,000 Philippines',
+          '~8.32 billion global; ~117,980,028 Philippines',
+          '~9.10 billion global; ~125,400,000 Philippines',
+          '~8.00 billion global; ~110,500,000 Philippines'
+        ],
+        ans: 1,
+        exp: 'The reviewer specifies a Global Population of ~8.32 billion people and a Philippine National Population of ~117,980,028 people.'
+      },
+      {
+        cat: 'Population Statistics',
+        q: 'In the Philippines, how do the Urban Population and Rural Population compare based on the reviewer?',
+        opts: [
+          'Urban: ~62.22 million; Rural: ~50.51 million',
+          'Urban: ~50.51 million; Rural: ~62.22 million',
+          'Urban: ~80.10 million; Rural: ~37.88 million',
+          'Urban: ~45.00 million; Rural: ~72.98 million'
+        ],
+        ans: 0,
+        exp: 'Urban Population (PH) is ~62.22 million (cities/urbanized areas), while Rural Population (PH) is ~50.51 million (countryside, farming/fishing communities).'
+      },
+      {
+        cat: 'Population Density Math',
+        q: 'Using the Population Density formula (Total Population ÷ Land Area), what is the density of a city with 100,000 residents across 20 sq. km?',
+        opts: ['2,000 people/sq. km', '5,000 people/sq. km', '500 people/sq. km', '20,000 people/sq. km'],
+        ans: 1,
+        exp: '100,000 residents ÷ 20 sq. km = 5,000 people/sq. km.'
+      },
+      {
+        cat: 'Fertility Rates',
+        q: 'What is the current Total Fertility Rate (TFR) in the Philippines, and what age bracket does TFR measure?',
+        opts: [
+          '2.7 children per woman (ages 15–44)',
+          '1.9 children per woman (ages 18–45)',
+          '1.7 children per woman (ages 15–49)',
+          '4.1 children per woman (ages 15–49)'
+        ],
+        ans: 2,
+        exp: 'Current PH TFR is 1.7 children per woman across childbearing years (ages 15–49), down from 1.9 (2022), 2.7 (2017), and 4.1 (1993).'
+      },
+      {
+        cat: 'Fertility & Mortality',
+        q: 'What is the current General Fertility Rate (GFR) and Mortality Rate in the Philippines?',
+        opts: [
+          'GFR: ~50 to 60 births per 1,000 women (ages 15–44); Mortality: 6.2 deaths per 1,000 people',
+          'GFR: ~119 births per 1,000 women (ages 15–49); Mortality: 12.4 deaths per 1,000 people',
+          'GFR: ~35 births per 1,000 women (ages 18–44); Mortality: 4.1 deaths per 1,000 people',
+          'GFR: ~85 births per 1,000 women (ages 15–44); Mortality: 8.9 deaths per 1,000 people'
+        ],
+        ans: 0,
+        exp: 'Current PH GFR dropped into double digits (~50 to 60 births per 1,000 women aged 15–44), and the current PH Mortality Rate is 6.2 deaths per 1,000 people.'
+      },
+      {
+        cat: 'Demographic Transition Model',
+        q: 'In which stage of the Demographic Transition Model does the Death Rate drop rapidly (due to better food, clean water, and basic medicine) while the Birth Rate remains high, causing exponential population growth?',
+        opts: [
+          'Stage 1: High Stationary (Pre-Industrial)',
+          'Stage 2: Early Expanding (Developing Economy)',
+          'Stage 3: Late Expanding (Industrializing Economy)',
+          'Stage 4: Low Stationary (Post-Industrial)'
+        ],
+        ans: 1,
+        exp: 'Stage 2 (Early Expanding) features a rapidly falling death rate alongside a persistently high birth rate, producing exponential population growth.'
+      },
+      {
+        cat: 'Demographic Transition Model',
+        q: 'Why does the Birth Rate fall quickly during Stage 3 (Late Expanding / Industrializing Economy) of the DTM?',
+        opts: [
+          'Famine, poor sanitation, and lack of medicine',
+          'Urbanization, female education, contraceptives, and children becoming financial costs rather than workers',
+          'A sudden rise in the elderly population',
+          'Strict bans on immigration'
+        ],
+        ans: 1,
+        exp: 'In Stage 3, urbanization, female education, and contraceptives cause birth rates to fall quickly as children become financial costs rather than workers.'
+      },
+      {
+        cat: 'Demographic Transition Model',
+        q: 'What happens to population size in Stage 5: Declining (Advanced Economy)?',
+        opts: [
+          'It grows exponentially due to high birth rates',
+          'High births and high deaths cancel each other out',
+          'It experiences natural decrease (shrinks unless sustained by immigration) because birth rates drop below death rates',
+          'It doubles every 20 years'
+        ],
+        ans: 2,
+        exp: 'In Stage 5, birth rates fall below death rates (which slightly rise or stay flat due to an aging population), causing natural population decrease unless sustained by immigration.'
+      },
+      {
+        cat: 'PSA 2023 Income Classification',
+        q: 'According to PSA 2023, what is the estimated monthly Poverty Threshold for a family of five in the Philippines?',
+        opts: ['₱10,500', '₱13,873', '₱27,745', '₱55,492'],
+        ans: 1,
+        exp: 'The PSA 2023 Poverty Threshold is estimated at ₱13,873 per month for a family of five to meet minimum basic food and non-food needs nationally.'
+      },
+      {
+        cat: 'PSA 2023 Income Classification',
+        q: 'Under the PSA 2023 Philippine monthly family-income classification, which income group earns ₱27,746 – ₱55,491 per month?',
+        opts: [
+          'Low income (but not poor)',
+          'Lower-middle income',
+          'Middle income (Average)',
+          'Upper-middle income'
+        ],
+        ans: 1,
+        exp: 'Lower-middle income spans ₱27,746 – ₱55,491 per month, bridging low-income and average middle-income tiers.'
+      },
+      {
+        cat: 'PSA 2023 Income Classification',
+        q: 'Which PSA 2023 income tier corresponds to a monthly family income of ₱277,460 and above?',
+        opts: ['Upper-middle income', 'Upper income', 'Rich / Wealthy', 'Middle income (Average)'],
+        ans: 2,
+        exp: 'Rich / Wealthy households earn ₱277,460 and above per month and possess substantially greater financial resources and assets.'
+      },
+      {
+        cat: 'Income vs. Actual Wealth',
+        q: 'Which statement accurately reflects the reviewer’s principle on "Income vs. Actual Wealth"?',
+        opts: [
+          'High salaries and luxury cars always guarantee high net wealth',
+          'Occupation, clothing, cars, or visible spending do not automatically prove actual wealth—high earners can carry heavy debt, while modest spenders may hold valuable assets',
+          'Only families earning above ₱277,460 can ever hold real estate or savings',
+          'Visible spending is the sole indicator used by demographers to measure wealth'
+        ],
+        ans: 1,
+        exp: 'Visible spending does not automatically prove actual wealth because high earners may carry heavy debt while modest spenders may hold valuable assets.'
+      },
+      {
+        cat: 'Issues & Policy Implications',
+        q: 'Which contemporary demographic issue requires maintaining economic productivity through healthy aging, later retirement, and workforce integration of older adults?',
+        opts: ['Urbanization', 'Aging Populations', 'Migration', 'Environmental Sustainability'],
+        ans: 1,
+        exp: 'Aging Populations—driven by increased life expectancy and declining birth rates—require healthy aging, later retirement, and workforce integration of older adults.'
+      },
+      {
+        cat: 'Issues & Policy Implications',
+        q: 'Which policy implication focuses on facilitating migrant integration, protecting migrant rights, promoting social cohesion, and addressing root causes?',
+        opts: [
+          'Family Planning & Reproductive Health',
+          'Social Security & Healthcare',
+          'Migration Management',
+          'Economic Development & Education'
+        ],
+        ans: 2,
+        exp: 'Migration Management addresses migrant integration, rights protection, social cohesion, and international cooperation on root causes.'
+      },
+      {
+        cat: 'Stability vs. Sustainability',
+        q: 'How is "Sustainability" defined in Lesson 5?',
+        opts: [
+          'Keeping things as they are to avoid economic, social, or political conflicts',
+          'Meeting the needs of the present without compromising the ability of future generations to meet their own needs',
+          'Maximizing short-term industrial output regardless of resource depletion',
+          'Focusing exclusively on poverty reduction without environmental targets'
+        ],
+        ans: 1,
+        exp: 'Sustainability means meeting the needs of the present without compromising the ability of future generations to meet their own needs (whereas Stability is keeping things as they are).'
+      },
+      {
+        cat: 'MDG-to-SDG Transition',
+        q: 'How did the UN SDGs (2015–2030) differ from the earlier Millennium Development Goals (MDGs, 2000–2015)?',
+        opts: [
+          'MDGs had 17 goals while SDGs narrowed them down to 8 goals',
+          'MDGs focused narrowly on poverty, education, and health, whereas SDGs expanded the agenda to be more inclusive, environmental, and universal across all 193 UN member states',
+          'MDGs applied only to developed nations while SDGs apply only to developing nations',
+          'There was no difference between the MDGs and SDGs'
+        ],
+        ans: 1,
+        exp: 'The MDGs (2000–2015) focused narrowly on poverty, education, and health, while the 17 SDGs (2015–2030) expanded to be more inclusive, environmental, and universal.'
+      },
+      {
+        cat: 'UN Sustainable Development Goals',
+        q: 'Which UN Sustainable Development Goal aims to "Ensure availability and sustainable management of water and sanitation for all"?',
+        opts: ['SDG 4', 'SDG 6', 'SDG 11', 'SDG 14'],
+        ans: 1,
+        exp: 'SDG 6 is Clean Water and Sanitation.'
+      },
+      {
+        cat: 'UN Sustainable Development Goals',
+        q: 'What is the title and core objective of SDG 12?',
+        opts: [
+          'Climate Action — Take urgent action to combat climate change',
+          'Responsible Consumption and Production — Ensure sustainable consumption and production patterns',
+          'Sustainable Cities and Communities — Make cities safe and resilient',
+          'Life on Land — Protect terrestrial ecosystems'
+        ],
+        ans: 1,
+        exp: 'SDG 12 is Responsible Consumption and Production.'
+      },
+      {
+        cat: 'UN Sustainable Development Goals',
+        q: 'Which SDG focuses on conserving and sustainably using the oceans, seas, and marine resources?',
+        opts: ['SDG 6: Clean Water and Sanitation', 'SDG 13: Climate Action', 'SDG 14: Life Below Water', 'SDG 15: Life on Land'],
+        ans: 2,
+        exp: 'SDG 14 is Life Below Water.'
+      },
+      {
+        cat: 'UN Sustainable Development Goals',
+        q: 'Which SDG calls for strengthening the means of implementation and revitalizing the global partnership for sustainable development?',
+        opts: ['SDG 10: Reduced Inequalities', 'SDG 16: Peace, Justice, and Strong Institutions', 'SDG 17: Partnerships for the Goals', 'SDG 8: Decent Work and Economic Growth'],
+        ans: 2,
+        exp: 'SDG 17 is Partnerships for the Goals.'
+      },
+      {
+        cat: 'Emerging Trends: Circular Economy',
+        q: 'Which closed-loop sequence correctly represents the Circular Economy model?',
+        opts: [
+          'Make → Use → Dispose',
+          'Make → Use → Reuse → Recycle → Remake',
+          'Extract → Sell → Discard → Burn',
+          'Borrow → Spend → Save → Invest'
+        ],
+        ans: 1,
+        exp: 'The Circular Economy replaces the linear economy (make → use → dispose) with a closed-loop system: make → use → reuse → recycle → remake.'
+      },
+      {
+        cat: 'Emerging Trends: Companies',
+        q: 'Which company in the reviewer exemplifies the Circular Economy by manufacturing shoes using ocean plastic waste?',
+        opts: ['Jollibee Foods Corporation', 'SM Foundation', 'Adidas', 'H&M'],
+        ans: 2,
+        exp: 'Adidas manufactures shoes using ocean plastic waste (while H&M and Levi\'s place garment recycling bins in stores).'
+      },
+      {
+        cat: 'Emerging Trends: Green Finance',
+        q: 'Which of the following is a concrete real-world example of Green Finance?',
+        opts: [
+          'Placing secondhand clothing bins inside retail stores',
+          'Financing the construction of wind farms, solar power plants, and electric vehicle (EV) charging stations',
+          'Distributing college scholarships through a corporate foundation',
+          'Increasing single-use plastic production'
+        ],
+        ans: 1,
+        exp: 'Green Finance involves banks and investors funding environmentally sustainable projects such as wind farms, solar power plants, and EV infrastructure.'
+      },
+      {
+        cat: 'Emerging Trends: CSR',
+        q: 'How do Jollibee Foods Corporation and SM Foundation demonstrate Corporate Social Responsibility (CSR) in the reviewer?',
+        opts: [
+          'By manufacturing shoes from ocean plastic',
+          'By funding wind farms and EV charging grids',
+          'Jollibee conducts community outreach/assistance; SM Foundation provides scholarships, medical missions, and community development programs',
+          'By replacing all restaurants with solar farms'
+        ],
+        ans: 2,
+        exp: 'Both Jollibee Foods Corporation (community outreach and assistance) and SM Foundation (scholarships, medical missions, community development) illustrate CSR.'
+      }
+    ];
+
+    let activeExam = [...baseExamQuestions];
+    let userExamAnswers = new Array(activeExam.length).fill(null);
+
+    function renderExam() {
+      const grid = document.getElementById('examQuestionsGrid');
+      grid.innerHTML = activeExam.map((item, qIdx) => {
+        const chosen = userExamAnswers[qIdx];
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'quiz-option';
+          if (chosen !== null) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === chosen) cls += ' incorrect';
+          }
+          return `
+            <button class="${cls}" ${chosen !== null ? 'disabled' : ''} onclick="selectExamAnswer(${qIdx}, ${oIdx})">
+              <strong>${String.fromCharCode(65 + oIdx)}.</strong>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const expHtml = chosen !== null ? `
+          <div style="margin-top: 0.65rem; padding: 0.65rem 0.85rem; background: var(--slate-50); border-left: 4px solid ${chosen === item.ans ? 'var(--emerald-600)' : 'var(--rose-700)'}; border-radius: 6px; font-size: 0.86rem;">
+            <strong>${chosen === item.ans ? '&#10003; Correct!' : '&#10007; Incorrect.'}</strong> ${item.exp}
+          </div>
+        ` : '';
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <span class="badge badge-teal">Question ${qIdx + 1} of ${activeExam.length}</span>
+              <span class="badge badge-slate">${item.cat}</span>
+            </div>
+            <div style="font-weight: 700; color: var(--slate-900); margin-bottom: 0.45rem;">${item.q}</div>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateExamStats();
+    }
+
+    function selectExamAnswer(qIdx, oIdx) {
+      if (userExamAnswers[qIdx] !== null) return;
+      userExamAnswers[qIdx] = oIdx;
+      renderExam();
+      updateOverallMastery();
+    }
+
+    function updateExamStats() {
+      const answered = userExamAnswers.filter(a => a !== null).length;
+      const score = userExamAnswers.reduce((acc, a, i) => acc + (a === activeExam[i].ans ? 1 : 0), 0);
+
+      document.getElementById('examScoreVal').textContent = score;
+      document.getElementById('examAnsweredVal').textContent = answered;
+      document.getElementById('examTabBadge').textContent = `${score}/${activeExam.length}`;
+
+      const summaryBox = document.getElementById('examSummaryBox');
+      if (answered === activeExam.length) {
+        const pct = Math.round((score / activeExam.length) * 100);
+        let tierMsg = 'Outstanding Mastery! You are thoroughly prepared for the CONWORLD Finals.';
+        if (pct < 60) tierMsg = 'Keep Reviewing! Use Self-Test Mode and the 35 Flashcards to strengthen weak areas.';
+        else if (pct < 85) tierMsg = 'Solid Performance! Review any missed items above to reach 100%.';
+
+        summaryBox.style.display = 'block';
+        summaryBox.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem;">
+            <div>
+              <h3 style="color: var(--teal-950); font-size: 1.2rem;">Exam Completed — Final Score: ${score} / ${activeExam.length} (${pct}%)</h3>
+              <p style="font-size: 0.92rem; color: var(--slate-700); margin-top: 0.25rem;">${tierMsg}</p>
+            </div>
+            <button class="btn btn-emerald" onclick="shuffleExam()">Retake &amp; Shuffle Exam</button>
+          </div>
+        `;
+      } else {
+        summaryBox.style.display = 'none';
+      }
+    }
+
+    function shuffleExam() {
+      activeExam = [...baseExamQuestions];
+      for (let i = activeExam.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeExam[i], activeExam[j]] = [activeExam[j], activeExam[i]];
+      }
+      userExamAnswers = new Array(activeExam.length).fill(null);
+      renderExam();
+      updateOverallMastery();
+    }
+
+    function resetExam() {
+      activeExam = [...baseExamQuestions];
+      userExamAnswers = new Array(activeExam.length).fill(null);
+      renderExam();
+      updateOverallMastery();
+    }
+
+    /* ------------------------------------------------------------------------
+       9. OVERALL MASTERY PROGRESS SYNC, NAVIGATION, SELF-TEST & GLOBAL SEARCH
+       ------------------------------------------------------------------------ */
+    function updateOverallMastery() {
+      // Total points = 35 flashcards + 17 SDGs + 25 correct exam answers = 77
+      const fcPoints = masteredFlashcards.size;
+      const sdgPoints = masteredSdgs.size;
+      const examPoints = userExamAnswers.reduce((acc, a, i) => acc + (a === activeExam[i].ans ? 1 : 0), 0);
+
+      const totalEarned = fcPoints + sdgPoints + examPoints;
+      const totalPossible = 35 + 17 + 25;
+      const pct = Math.round((totalEarned / totalPossible) * 100);
+
+      document.getElementById('overallMasteryPct').textContent = `${pct}%`;
+      document.getElementById('overallMasteryFill').style.width = `${pct}%`;
+      document.getElementById('sdgTabBadge').textContent = `${sdgPoints}/17 SDGs`;
+      document.getElementById('sdgMasteredCounter').textContent = `${sdgPoints} of 17 Mastered`;
+      document.getElementById('fcTabBadge').textContent = `${fcPoints}/35`;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Self-Test Mode Toggle
+    const selfTestToggle = document.getElementById('selfTestToggle');
+    selfTestToggle.addEventListener('change', function () {
+      document.body.classList.toggle('selftest-on', this.checked);
+      if (!this.checked) {
+        document.querySelectorAll('.recall-blur.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    function turnOffSelfTest() {
+      selfTestToggle.checked = false;
+      document.body.classList.remove('selftest-on');
+      document.querySelectorAll('.recall-blur.revealed').forEach(el => el.classList.remove('revealed'));
+    }
+
+    document.addEventListener('click', function (e) {
+      const target = e.target.closest('.recall-blur');
+      if (target && document.body.classList.contains('selftest-on')) {
+        target.classList.toggle('revealed');
+      }
+    });
+
+    // Global Search Filter across cards, tables, and SDGs
+    const globalSearchInput = document.getElementById('globalSearchInput');
+    const searchClearBtn = document.getElementById('searchClearBtn');
+
+    globalSearchInput.addEventListener('input', function () {
+      const raw = this.value;
+      const q = raw.trim().toLowerCase();
+      const drawer = document.getElementById('globalSearchDrawer');
+      searchClearBtn.style.display = q ? 'block' : 'none';
+
+      // Filter visible searchable cards/items in Lesson 4 & Lesson 5
+      document.querySelectorAll('.searchable-item').forEach(el => {
+        if (!q) {
+          el.style.display = '';
+        } else {
+          const match = el.textContent.toLowerCase().includes(q);
+          el.style.display = match ? '' : 'none';
+        }
+      });
+
+      if (!q) {
+        drawer.style.display = 'none';
+        return;
+      }
+
+      const tabMap = {
+        'tab-lesson4': 'Lesson 4: Global Demography',
+        'tab-lesson5': 'Lesson 5: Sustainable Development',
+        'tab-flashcards': 'Flashcards (35 Cards)',
+        'tab-exam': 'Practice Exam (25 Questions)'
+      };
+
+      const matches = [];
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        const txt = panel.textContent;
+        const pos = txt.toLowerCase().indexOf(q);
+        if (pos !== -1) {
+          const snippet = txt.slice(Math.max(0, pos - 40), Math.min(txt.length, pos + q.length + 60)).replace(/\s+/g, ' ').trim();
+          matches.push({ id: panel.id, label: tabMap[panel.id], snippet });
+        }
+      });
+
+      drawer.style.display = 'block';
+      if (matches.length === 0) {
+        drawer.innerHTML = `<div style="font-size: 0.9rem; color: var(--slate-600);">No matching cards, tables, or SDGs found for "<strong>${raw}</strong>". <button class="btn btn-outline btn-sm" style="margin-left:0.5rem;" onclick="clearGlobalSearch()">Reset Filter</button></div>`;
+      } else {
+        drawer.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <strong style="font-size: 0.9rem; color: var(--teal-900);">Search Filter Active for "${raw}" (${matches.length} section${matches.length > 1 ? 's' : ''} matched):</strong>
+            <button class="btn btn-outline btn-sm" onclick="clearGlobalSearch()">Clear Search</button>
+          </div>
+          ${matches.map(m => `
+            <div class="search-match-row">
+              <div style="font-size: 0.85rem;">
+                <span class="badge badge-teal">${m.label}</span>
+                <span style="color: var(--slate-600); margin-left: 0.4rem;">&hellip;${m.snippet}&hellip;</span>
+              </div>
+              <button class="btn btn-teal btn-sm" onclick="switchTab('${m.id}')">Go to Tab</button>
+            </div>
+          `).join('')}
+        `;
+      }
+    });
+
+    function clearGlobalSearch() {
+      globalSearchInput.value = '';
+      searchClearBtn.style.display = 'none';
+      document.getElementById('globalSearchDrawer').style.display = 'none';
+      document.querySelectorAll('.searchable-item').forEach(el => {
+        el.style.display = '';
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       10. INITIALIZE ALL COMPONENTS ON LOAD
+       ------------------------------------------------------------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      calculatePopDensity('Reviewer Sample Problem');
+      selectDtmStage(0);
+      classifyFamilyIncome();
+      renderIssuesPolicies();
+      renderSdgs();
+      setEconomyMode('circular');
+      renderEmergingTrends();
+      renderFlashcard();
+      renderExam();
+      updateOverallMastery();
+    });
+  </script>
+</body>
+</html>

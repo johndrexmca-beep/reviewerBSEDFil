@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINALS REVIEWER — KONKOM (Kontekstwalisadong Komunikasyon sa Filipino)</title>
+  <style>
+    /* ==========================================================================
+       1. DISENYO AT KULAY (Deep Navy / Indigo + Warm Gold / Amber Accents)
+          Ganap na offline-ready at walang panlabas na library.
+       ========================================================================== */
+    :root {
+      --navy-950: #09132b;
+      --navy-900: #0f2147;
+      --navy-800: #18326b;
+      --indigo-700: #253b80;
+      --indigo-100: #e8edfa;
+
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-300: #fbbf24;
+      --gold-100: #fef3c7;
+      --gold-50: #fffbeb;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+
+      --rose-700: #be123c;
+      --rose-100: #ffe4e6;
+
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-muted: #f8fafc;
+
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      --border-light: #dde3f0;
+      --border-strong: #cbd5e1;
+
+      --shadow-sm: 0 2px 8px rgba(15, 33, 71, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 33, 71, 0.10);
+      --shadow-lg: 0 14px 36px rgba(15, 33, 71, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. HEADER, SELF-TEST TOGGLE & GLOBAL SEARCH BAR
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--indigo-700) 100%);
+      color: #ffffff;
+      padding: 1.45rem 1.25rem 1.35rem;
+      border-bottom: 4px solid var(--gold-400);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold-300);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .header-title h1 {
+      font-size: clamp(1.35rem, 2.7vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+    }
+
+    .header-title p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    .header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 230px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 0.56rem 0.9rem 0.56rem 2.25rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-wrap input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .search-wrap input:focus {
+      background: #ffffff;
+      color: var(--navy-900);
+      border-color: var(--gold-400);
+    }
+
+    .search-wrap input:focus::placeholder {
+      color: var(--text-light);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    /* Self-Test Toggle Switch */
+    .selftest-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(15, 33, 71, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fef3c7;
+      transition: all 0.2s;
+    }
+
+    .selftest-control:hover {
+      background: rgba(217, 119, 6, 0.25);
+    }
+
+    .switch-track {
+      width: 40px;
+      height: 22px;
+      background: #475569;
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.25s;
+    }
+
+    input#selfTestCheckbox {
+      display: none;
+    }
+
+    input#selfTestCheckbox:checked + .switch-track {
+      background: var(--gold-400);
+    }
+
+    input#selfTestCheckbox:checked + .switch-track .switch-thumb {
+      transform: translateX(18px);
+    }
+
+    /* Self-Test Hidden Definition Styling */
+    body.self-test-active .def-hideable {
+      position: relative;
+      filter: blur(5.5px);
+      background: var(--gold-50);
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.25s ease;
+    }
+
+    body.self-test-active .def-hideable:hover,
+    body.self-test-active .def-hideable.peeked {
+      filter: none;
+      user-select: auto;
+    }
+
+    .selftest-banner {
+      display: none;
+      background: var(--gold-100);
+      border: 1.5px solid var(--gold-500);
+      color: #78350f;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    body.self-test-active .selftest-banner {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       3. STICKY TAB NAVIGATION
+       ========================================================================== */
+    .nav-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-bar {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.58rem 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: var(--indigo-100);
+      color: var(--navy-900);
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+      box-shadow: 0 3px 10px rgba(15, 33, 71, 0.24);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--gold-400);
+      color: var(--navy-950);
+    }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      background: var(--indigo-100);
+      color: var(--navy-800);
+    }
+
+    /* ==========================================================================
+       4. LAYOUT, CARDS, BADGES, TABLES & BUTTONS
+       ========================================================================== */
+    .main-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.5rem 1.15rem 4rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.26s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+      border: 1px solid var(--border-light);
+      border-left: 6px solid var(--gold-500);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.55rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-hero h2 {
+      font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+      color: var(--navy-900);
+      font-weight: 800;
+    }
+
+    .section-hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .card-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-navy { background: var(--indigo-100); color: var(--navy-800); }
+    .tag-gold { background: var(--gold-100); color: var(--gold-600); }
+    .tag-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .tag-rose { background: var(--rose-100); color: var(--rose-700); }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-top: 0.6rem;
+    }
+
+    .chip {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+      color: var(--navy-900);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    .chip.gold {
+      background: var(--gold-50);
+      border-color: var(--gold-400);
+      color: #78350f;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--indigo-700);
+    }
+
+    .btn-gold {
+      background: var(--gold-500);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-600);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--navy-900);
+    }
+
+    .btn-outline:hover {
+      background: var(--indigo-100);
+      border-color: var(--navy-800);
+    }
+
+    .btn-outline.active-filter {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.78rem;
+      font-size: 0.81rem;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.56rem 0.85rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(24, 50, 107, 0.12);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: var(--navy-900);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.68rem 0.9rem;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.62rem 0.9rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .masked-cell {
+      background: var(--gold-100) !important;
+      color: transparent !important;
+      user-select: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .masked-cell::after {
+      content: "I-click upang makita";
+      color: var(--gold-600);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE ELEMENTO NG KOMUNIKASYON & PROKSEMIKA SIMULATOR
+       ========================================================================== */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .flow-step-btn {
+      text-align: left;
+      background: var(--bg-muted);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .flow-step-btn:hover {
+      border-color: var(--gold-500);
+      background: var(--gold-50);
+    }
+
+    .flow-step-btn.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--gold-400);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-step-btn.active .step-num {
+      background: var(--gold-400);
+      color: var(--navy-950);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--indigo-100);
+      color: var(--navy-900);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .flow-detail-box {
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      border: 1.5px solid var(--navy-800);
+      border-left: 6px solid var(--gold-500);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+    }
+
+    /* Proksemika Simulator */
+    .prox-box {
+      background: linear-gradient(to bottom, #ffffff, #fffbeb);
+      border: 2px solid var(--gold-500);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .prox-slider {
+      width: 100%;
+      accent-color: var(--navy-900);
+      height: 8px;
+      cursor: pointer;
+      margin: 0.8rem 0;
+    }
+
+    .prox-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .prox-zone-card {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      background: #ffffff;
+      opacity: 0.68;
+      transition: all 0.2s;
+    }
+
+    .prox-zone-card.active-zone {
+      opacity: 1;
+      border-color: var(--navy-900);
+      background: var(--gold-100);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       6. 3D FLIP FLASHCARDS
+       ========================================================================== */
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 650px;
+      margin: 1.15rem auto;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #ffffff;
+      border: 2.5px solid var(--navy-900);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border-color: var(--gold-500);
+    }
+
+    /* ==========================================================================
+       7. PAGSUSULIT (25-ITEM MULTIPLE CHOICE QUIZ)
+       ========================================================================== */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      margin-top: 0.48rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--text-main);
+      transition: all 0.16s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--navy-800);
+      background: var(--indigo-100);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-100);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .quiz-option.incorrect {
+      border-color: var(--rose-700);
+      background: var(--rose-100);
+      color: #881337;
+    }
+
+    /* Global Search Bar Results Box */
+    #globalSearchPanel {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--gold-500);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .search-hit {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-hit:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 1.05rem; }
+      .section-hero { padding: 1.1rem; }
+      .flashcard { min-height: 290px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER AT MGA KAGAMITAN SA PAG-AARAL (Search + Self-Test Toggle)
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-title">
+          <div class="course-pill">&#128218; Kontekstwalisadong Komunikasyon sa Filipino</div>
+          <h1>FINALS REVIEWER — KONKOM</h1>
+          <p>Komprehensibong Gabay sa Antas ng Wika at Mabisang Komunikasyon</p>
+        </div>
+
+        <div class="header-tools">
+          <div class="search-wrap">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="globalSearchInput" placeholder="Maghanap ng salita, kahulugan, o anyo..." aria-label="Maghanap sa reviewer" />
+          </div>
+
+          <label class="selftest-control" title="Itago o ipakita ang mga kahulugan habang nagbabasa">
+            <input type="checkbox" id="selfTestCheckbox" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span>Self-Test / Itago ang Kahulugan</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       4 NA PANGUNAHING TAB NAVIGATION
+       ======================================================================== -->
+  <nav class="nav-sticky" aria-label="Pangunahing Nabigasyon">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="tab-antas">&#128483; Antas ng Wika <span class="tab-badge">6 Antas</span></button>
+      <button class="tab-btn" data-tab="tab-komunikasyon">&#129309; Mabisang Komunikasyon <span class="tab-badge">5 Elemento &amp; 12 Di-Berbal</span></button>
+      <button class="tab-btn" data-tab="tab-flashcards">&#127183; Flashcards (3D Flip) <span class="tab-badge" id="fcMasterBadge">0 / 32 Kabisado</span></button>
+      <button class="tab-btn" data-tab="tab-quiz">&#127942; Pagsusulit (25 Tanong) <span class="tab-badge" id="quizTopBadge">0 / 25</span></button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       PANGUNAHING NILALAMAN
+       ======================================================================== -->
+  <main class="main-container">
+    <!-- Paunawa kapag naka-ON ang Self-Test -->
+    <div class="selftest-banner">
+      <span>&#128065; <strong>Naka-activate ang Self-Test Mode:</strong> Nakatago ang mga kahulugan. I-hover o i-click ang malabong teksto upang silipin ang sagot.</span>
+      <button class="btn btn-gold btn-sm" onclick="disableSelfTest()">Ipakita Lahat</button>
+    </div>
+
+    <!-- Resulta ng Global Search -->
+    <div id="globalSearchPanel"></div>
+
+    <!-- ======================================================================
+         TAB 1: ANTAS NG WIKA
+         ====================================================================== -->
+    <section id="tab-antas" class="tab-panel active">
+      <div class="section-hero">
+        <h2>Unang Bahagi: Ang Anim (6) na Antas ng Wika</h2>
+        <p>Nahahati ang wika sa <strong>Pormal</strong> (Pampanitikan, Pambansa, Teknikal) at <strong>Impormal</strong> (Lalawiganin, Kolokyal, Balbal) batay sa gamit, antas ng pormalidad, at pangkat ng nagsasalita.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- 1. ANTAS PAMPANITIKAN -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1. Antas Pampanitikan</div>
+            <span class="tag tag-navy">Pormal • Masining</span>
+          </div>
+          <p class="def-hideable">
+            Tumutukoy sa mga salitang ginagamit ng mga manunulat sa kanilang mga akdang pampanitikan. Ito ay mga salitang karaniwang <strong>matatayog, malalim, at masining</strong>.
+          </p>
+          <div style="margin-top: 0.75rem;">
+            <strong style="font-size: 0.86rem; color: var(--navy-800);">Mga Halimbawa (Idyoma at Tayutay):</strong>
+            <div class="chip-list">
+              <span class="chip gold" title="Patay na">pantay na ang paa</span>
+              <span class="chip gold" title="Matandang nag-aayos bata">nagmumurang kamatis</span>
+              <span class="chip gold" title="Maramdamin">balat-sibuyas</span>
+              <span class="chip gold" title="Matulungin / mapagbigay">bukas ang palad</span>
+              <span class="chip gold" title="Salawahan / dalawa ang iniibig">namamangka sa dalawang ilog</span>
+              <span class="chip gold" title="Matalik na kaibigan">kahiramang suklay</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ANTAS PAMBANSA -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Antas Pambansa</div>
+            <span class="tag tag-navy">Pormal • Opisyal</span>
+          </div>
+          <p class="def-hideable">
+            Tumutukoy sa salitang kilala o higit na ginagamit sa pook na <strong>sentro ng sibilisasyon</strong>. Ito rin ang wikang kadalasang ginagamit ng <strong>pamahalaan</strong> at itinuturo sa mga <strong>paaralan</strong>.
+          </p>
+          <div style="margin-top: 0.75rem;">
+            <strong style="font-size: 0.86rem; color: var(--navy-800);">Mga Katangian:</strong>
+            <div class="chip-list">
+              <span class="chip">Wikang Panturo</span>
+              <span class="chip">Opisyal na Dokumento</span>
+              <span class="chip">Pambansang Komunikasyon</span>
+              <span class="chip">Pamahalaan at Paaralan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ANTAS LALAWIGANIN + INTERACTIVE KAPAMPANGAN TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">3. Antas Lalawiganin (at Talasalitaang Kapampangan / Lokal)</div>
+          <span class="tag tag-gold">Impormal • Rehiyonal</span>
+        </div>
+        <p class="def-hideable">
+          Mga salitang ginagamit ng mga tao sa isang partikular na lugar o probinsya. Makikilala ito sa pagkakaroon ng ibang tono o punto (Halimbawa: <strong>"ga"</strong> ng mga taga-Batangas; <strong>"ay"</strong> sa Quezon; <strong>"ah"</strong> sa Bataan).
+        </p>
+
+        <div style="background: var(--bg-muted); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 0.9rem; margin-top: 0.9rem;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem;">
+            <strong style="color: var(--navy-900);">Interactive na Talahanayan: Kapampangan at Lokal na Paggamit (18 Salita)</strong>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <input type="text" id="kapampanganSearch" class="input-field" style="width: 220px; padding: 0.4rem 0.75rem; font-size: 0.85rem;" placeholder="Salain ang salita..." />
+              <button class="btn btn-gold btn-sm" id="toggleKapampanganMaskBtn" onclick="toggleKapampanganMask()">Itago ang Katumbas</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th>Salitang Tagalog / Orihinal</th>
+                  <th>Lalawiganin / Lokal (Kapampangan)</th>
+                </tr>
+              </thead>
+              <tbody id="kapampanganTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 4. WIKANG TEKNIKAL -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">4. Wikang Teknikal</div>
+            <span class="tag tag-navy">Pormal • Espesyalisado</span>
+          </div>
+          <p class="def-hideable">
+            Ang wika ng makabagong teknolohiya. Ito ay wikang ginagamit sa <strong>agham, teknolohiya, at matematika</strong>.
+          </p>
+          <div style="margin-top: 0.75rem;">
+            <strong style="font-size: 0.86rem; color: var(--navy-800);">Mga Halimbawa:</strong>
+            <div class="chip-list">
+              <span class="chip">Subscriber Information Module (SIM)</span>
+              <span class="chip">Central Processing Unit (CPU)</span>
+              <span class="chip">Information Technology</span>
+              <span class="chip">chemotherapy</span>
+              <span class="chip">CT scan</span>
+              <span class="chip">X-ray</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ANTAS KOLOKYAL -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">5. Antas Kolokyal</div>
+            <span class="tag tag-gold">Impormal • Pang-araw-araw</span>
+          </div>
+          <p class="def-hideable">
+            Mga pang-araw-araw na salita na ginagamit sa mga pagkakataong impormal. Ang pagpapaikli ng isa, dalawa, o higit pang salita ay mauuri sa antas nito.
+          </p>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.7rem;">
+            <strong style="font-size: 0.86rem; color: var(--navy-800);">Talahanayan ng Pagpapaikli (8 Salita):</strong>
+            <button class="btn btn-outline btn-sm" id="toggleKolokyalMaskBtn" onclick="toggleKolokyalMask()">Itago ang Kolokyal</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Orihinal</th>
+                  <th>Kolokyal</th>
+                </tr>
+              </thead>
+              <tbody id="kolokyalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. ANTAS BALBAL + INTERACTIVE FILTER PARA SA 7 PARAAN (A-G) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">6. Antas Balbal (Slang) — 7 Paraan ng Pagbuo (A hanggang G)</div>
+          <span class="tag tag-gold">Pinakadinamiko sa Lahat</span>
+        </div>
+        <p class="def-hideable">
+          Tinatawag na <strong>"slang"</strong> sa Ingles. Sa iba't ibang grupo nagmumula ang mga ito upang ang mga pangkat ay magkaroon ng sariling katawagan o code. Ito ay mababang antas ng wika subalit ito ang <strong>pinakadinamiko sa lahat</strong>.
+        </p>
+
+        <div style="margin: 0.9rem 0 0.6rem;">
+          <strong style="font-size: 0.86rem; color: var(--navy-800); display: block; margin-bottom: 0.45rem;">Pumili ng Paraan ng Pagbuo ng Balbal:</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;" id="balbalFilterBar">
+            <button class="btn btn-outline btn-sm active-filter" data-balbal="ALL" onclick="filterBalbal('ALL')">Lahat (A–G)</button>
+            <button class="btn btn-outline btn-sm" data-balbal="A" onclick="filterBalbal('A')">A. Katutubo/Lalawiganin</button>
+            <button class="btn btn-outline btn-sm" data-balbal="B" onclick="filterBalbal('B')">B. Wikang Banyaga</button>
+            <button class="btn btn-outline btn-sm" data-balbal="C" onclick="filterBalbal('C')">C. Bagong Kahulugan</button>
+            <button class="btn btn-outline btn-sm" data-balbal="D" onclick="filterBalbal('D')">D. Pagpapaikli/Reduksyon</button>
+            <button class="btn btn-outline btn-sm" data-balbal="E" onclick="filterBalbal('E')">E. Pagbabaligtad/Metatesis</button>
+            <button class="btn btn-outline btn-sm" data-balbal="F" onclick="filterBalbal('F')">F. Paghahalo ng Wika</button>
+            <button class="btn btn-outline btn-sm" data-balbal="G" onclick="filterBalbal('G')">G. Paggamit ng Bilang</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="balbalCardsContainer" style="margin-top: 0.85rem; margin-bottom: 0;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: MABISANG KOMUNIKASYON
+         ====================================================================== -->
+    <section id="tab-komunikasyon" class="tab-panel">
+      <div class="section-hero">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <h2>Ikalawang Bahagi: Mabisang Komunikasyon</h2>
+            <p class="def-hideable">
+              <strong>I. Ano ang Komunikasyon?</strong> Ang komunikasyon ay nagmula sa salitang Latin na <strong>"communiatus"</strong> na ang ibig sabihin ay <strong>"ibahagi"</strong>.
+            </p>
+          </div>
+          <span class="tag tag-gold" style="font-size: 0.85rem;">Latin: "communiatus" = Ibahagi</span>
+        </div>
+      </div>
+
+      <!-- II. INTERACTIVE NA DALOY NG 5 ELEMENTO NG KOMUNIKASYON -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">II. Interactive na Daloy ng 5 Elemento ng Komunikasyon</div>
+          <span class="tag tag-navy">I-click ang Bawat Hakbang</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+          Pindutin ang alinman sa limang elemento sa ibaba upang suriin ang detalye, kategorya, at papel nito sa proseso ng pagbabahagi ng mensahe:
+        </p>
+
+        <div class="flow-steps" id="elementoStepsBar"></div>
+        <div class="flow-detail-box" id="elementoDetailBox"></div>
+      </div>
+
+      <!-- III. URI NG KOMUNIKASYON: A. BERBAL AT B. DI-BERBAL -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">III-A. Berbal na Komunikasyon at 4 na Anyo Nito</div>
+          <span class="tag tag-navy">Salitang Simbolo</span>
+        </div>
+        <p class="def-hideable" style="margin-bottom: 0.85rem;">
+          Isang anyo ng paghahatid ng mensahe sa pamamagitan ng mga <strong>salitang simbolo</strong> na kumakatawan sa mga ideya at bagay-bagay.
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 0;">
+          <div class="flow-step-btn" style="cursor: default;">
+            <strong style="color: var(--navy-900);">1. Intrapersonal</strong>
+            <span class="def-hideable" style="font-size: 0.9rem; color: var(--text-muted);">Komunikasyong tumutukoy sa <strong>pakikipag-usap sa sarili</strong> (pag-iisip, pagninilay, pagpapasya).</span>
+          </div>
+          <div class="flow-step-btn" style="cursor: default;">
+            <strong style="color: var(--navy-900);">2. Interpersonal</strong>
+            <span class="def-hideable" style="font-size: 0.9rem; color: var(--text-muted);"><strong>Pag-uusap ng dalawa o higit pang tao</strong> ukol sa iba't ibang bagay sa mundo.</span>
+          </div>
+          <div class="flow-step-btn" style="cursor: default;">
+            <strong style="color: var(--navy-900);">3. Multi-kultural</strong>
+            <span class="def-hideable" style="font-size: 0.9rem; color: var(--text-muted);">Pag-uusap ng dalawa o higit pang tao na <strong>may kaugnayan sa kultura</strong>.</span>
+          </div>
+          <div class="flow-step-btn" style="cursor: default;">
+            <strong style="color: var(--navy-900);">4. Pangmadla</strong>
+            <span class="def-hideable" style="font-size: 0.9rem; color: var(--text-muted);"><strong>Pakikipag-usap ng isang tao sa pangkat ng mga tao</strong> (talumpati, panayam, seminar).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- III-B. DI-BERBAL NA KOMUNIKASYON (12 ANYO + PROKSEMIKA SIMULATOR) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">III-B. Di-Berbal na Komunikasyon — Kumpletong 12 Anyo</div>
+          <span class="tag tag-gold">Senyas, Kilos o Galaw</span>
+        </div>
+        <p class="def-hideable" style="margin-bottom: 0.9rem;">
+          Uri ng komunikasyon na ginagamitan ng mga <strong>senyas, kilos o galaw</strong> na nagbibigay ng mensahe kahit walang binibigkas na salita.
+        </p>
+
+        <div class="grid-3" id="diBerbalGrid" style="margin-bottom: 1rem;"></div>
+
+        <!-- INTERACTIVE PROKSEMIKA DISTANCE SIMULATOR (Edward T. Hall, 1963) -->
+        <div class="prox-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <div>
+              <span class="tag tag-navy" style="margin-bottom: 0.25rem;">Interactive Simulator • Edward T. Hall (1963)</span>
+              <h3 style="color: var(--navy-900); font-size: 1.15rem;">Proksemika (Proxemics): Tagasukat ng Distansya sa Pakikipag-usap</h3>
+            </div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--navy-900); background: #ffffff; padding: 0.35rem 0.85rem; border-radius: var(--radius-sm); border: 1.5px solid var(--gold-500);">
+              <span id="proxFeetVal">1.0</span> talampakan (ft)
+            </div>
+          </div>
+
+          <input type="range" id="proxSlider" class="prox-slider" min="0" max="15" step="0.5" value="1" oninput="updateProxemics(this.value)" aria-label="Distansya sa talampakan" />
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem;">
+            <button class="btn btn-outline btn-sm" onclick="setProxPreset(1.0)">Subukan: 1.0 ft (Intimate)</button>
+            <button class="btn btn-outline btn-sm" onclick="setProxPreset(2.5)">Subukan: 2.5 ft (Personal)</button>
+            <button class="btn btn-outline btn-sm" onclick="setProxPreset(8.0)">Subukan: 8.0 ft (Social)</button>
+            <button class="btn btn-outline btn-sm" onclick="setProxPreset(14.0)">Subukan: 14.0 ft (Public)</button>
+          </div>
+
+          <div id="proxActiveBanner" style="background: var(--navy-900); color: #ffffff; padding: 0.8rem 1rem; border-radius: var(--radius-sm); font-size: 0.94rem;"></div>
+
+          <div class="prox-zones">
+            <div class="prox-zone-card" id="zone-intimate">
+              <strong style="color: var(--navy-900);">1. Intimate</strong><br />
+              <span style="font-size: 0.84rem; font-weight: 700; color: var(--gold-600);">0 hanggang 1.5 talampakan</span><br />
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Malapit na ugnayan (pamilya, kasintahan, bulungan).</span>
+            </div>
+            <div class="prox-zone-card" id="zone-personal">
+              <strong style="color: var(--navy-900);">2. Personal</strong><br />
+              <span style="font-size: 0.84rem; font-weight: 700; color: var(--gold-600);">1.5 hanggang 4 talampakan</span><br />
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Impormal na pakikipag-usap sa kaibigan o kakilala.</span>
+            </div>
+            <div class="prox-zone-card" id="zone-social">
+              <strong style="color: var(--navy-900);">3. Social</strong><br />
+              <span style="font-size: 0.84rem; font-weight: 700; color: var(--gold-600);">4 hanggang 12 talampakan</span><br />
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Pormal na transaksyon, opisina, at propesyonal na usapan.</span>
+            </div>
+            <div class="prox-zone-card" id="zone-public">
+              <strong style="color: var(--navy-900);">4. Public</strong><br />
+              <span style="font-size: 0.84rem; font-weight: 700; color: var(--gold-600);">12 talampakan pataas</span><br />
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Talumpati, lektura sa klase, at pagharap sa madla.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: INTERACTIVE FLASHCARDS (32 CARDS WITH 3D FLIP)
+         ====================================================================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="section-hero">
+        <h2>Ikatlong Bahagi: Interactive Flashcards (32 Kard)</h2>
+        <p>Pindutin ang kard upang baligtarin (3D flip), salain ayon sa paksa, balasahin ang pagkakasunod-sunod, at markahan bilang <strong>"Kabisado Na"</strong>.</p>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; margin-bottom: 0.85rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;" id="fcFilterBar">
+            <button class="btn btn-outline btn-sm active-filter" data-fccat="Lahat" onclick="setFcCategory('Lahat')">Lahat (32)</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Antas ng Wika" onclick="setFcCategory('Antas ng Wika')">Antas ng Wika</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Talasalitaang Kapampangan/Lokal" onclick="setFcCategory('Talasalitaang Kapampangan/Lokal')">Talasalitaang Kapampangan/Lokal</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Paraan ng Balbal" onclick="setFcCategory('Paraan ng Balbal')">Paraan ng Balbal</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Elemento at Uri ng Komunikasyon" onclick="setFcCategory('Elemento at Uri ng Komunikasyon')">Elemento at Uri ng Komunikasyon</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Di-Berbal at Proksemika" onclick="setFcCategory('Di-Berbal at Proksemika')">Di-Berbal at Proksemika</button>
+          </div>
+
+          <div style="display: flex; gap: 0.45rem;">
+            <button class="btn btn-gold btn-sm" onclick="shuffleFlashcards()">&#128256; Balasahin</button>
+            <button class="btn btn-outline btn-sm" onclick="resetMasteredFlashcards()">&#8634; I-reset ang Kabisado</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--navy-800);">
+          <span id="fcPositionLabel">Kard 1 ng 32</span> &nbsp;&bull;&nbsp; <span id="fcCategoryLabel">Lahat</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-face" id="flashcardFront"></div>
+            <div class="flashcard-face flashcard-back" id="flashcardBack"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-top: 0.85rem;">
+          <button class="btn btn-outline" onclick="prevFlashcard()">&larr; Nakaraan</button>
+          <button class="btn btn-primary" onclick="document.getElementById('flashcardEl').classList.toggle('flipped')">Baligtarin ang Kard</button>
+          <button class="btn btn-gold" id="markMasteredBtn" onclick="toggleCurrentMastered()">&#10003; Kabisado Na</button>
+          <button class="btn btn-outline" onclick="nextFlashcard()">Susunod &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: PAGSUSULIT (25-ITEM PRACTICE QUIZ)
+         ====================================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-hero">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem;">
+          <div>
+            <h2>Ikaapat na Bahagi: Pagsusulit (25 Tanong)</h2>
+            <p>Subukin ang iyong kaalaman sa lahat ng aralin sa KONKOM. Makikita agad ang paliwanag sa bawat sagot.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+            <div style="background: var(--navy-900); color: #ffffff; padding: 0.52rem 1rem; border-radius: 999px; font-weight: 800; font-size: 0.94rem;">
+              Iskor: <span id="quizLiveScore">0</span> / 25 (<span id="quizAnsweredCount">0</span> nasagutan)
+            </div>
+            <button class="btn btn-gold" onclick="resetAndShuffleQuiz()">&#8634; Ulitin at Balasahin ang Pagsusulit</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizSummaryCard" class="card" style="display: none; border: 2px solid var(--gold-500); background: var(--gold-50);"></div>
+      <div id="quizListContainer" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT: LAHAT NG DATOS AT INTERACTIVE LOGIC (100% TAGALOG)
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. DATOS: KAPAMPANGAN AT LOKAL NA PAGGAMIT (18 PARES)
+       ------------------------------------------------------------------------ */
+    const kapampanganData = [
+      { orig: 'Miwangis', local: 'Milupa' },
+      { orig: 'Buri', local: 'Bisa' },
+      { orig: 'Busngi', local: 'Buklat' },
+      { orig: 'Kuldas', local: 'Tipa' },
+      { orig: 'mahawa', local: 'miyawa' },
+      { orig: 'mighanda', local: 'migtau' },
+      { orig: 'tuhug', local: 'acbac / tungi' },
+      { orig: 'pahabol', local: 'patagal' },
+      { orig: 'halata', local: 'ulata' },
+      { orig: 'hayan', local: 'o yan' },
+      { orig: 'mighintay', local: 'menenaya' },
+      { orig: 'ihaw', local: 'derang / nangnang' },
+      { orig: 'sahud', local: 'sweldu' },
+      { orig: "'di ba?", local: 'e wari? / e mo? / ne?' },
+      { orig: 'kahulugan', local: 'kabaldugan' },
+      { orig: 'dahil', local: 'uling' },
+      { orig: 'kahit', local: 'agyang' },
+      { orig: 'dahilan', local: 'sangkan' }
+    ];
+
+    let kapampanganMasked = false;
+
+    function renderKapampanganTable(filterText = '') {
+      const tbody = document.getElementById('kapampanganTableBody');
+      const query = filterText.trim().toLowerCase();
+      const filtered = kapampanganData.filter(
+        row => row.orig.toLowerCase().includes(query) || row.local.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color: var(--text-light);">Walang nahanap na salita para sa "${filterText}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((row, i) => `
+        <tr>
+          <td><strong>${i + 1}</strong></td>
+          <td><strong>${row.orig}</strong></td>
+          <td class="${kapampanganMasked ? 'masked-cell' : ''}" onclick="this.classList.remove('masked-cell')"><strong>${row.local}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('kapampanganSearch').addEventListener('input', function () {
+      renderKapampanganTable(this.value);
+    });
+
+    function toggleKapampanganMask() {
+      kapampanganMasked = !kapampanganMasked;
+      document.getElementById('toggleKapampanganMaskBtn').textContent = kapampanganMasked
+        ? 'Ipakita ang Katumbas'
+        : 'Itago ang Katumbas';
+      renderKapampanganTable(document.getElementById('kapampanganSearch').value);
+    }
+
+    /* ------------------------------------------------------------------------
+       2. DATOS: TALAHANAYAN NG ANTAS KOLOKYAL (8 PARES)
+       ------------------------------------------------------------------------ */
+    const kolokyalData = [
+      { orig: 'saan', col: "sa'n" },
+      { orig: 'kailan', col: 'kelan' },
+      { orig: 'tainga', col: 'tenga' },
+      { orig: 'paano', col: "pa'no" },
+      { orig: 'bakit', col: "ba't" },
+      { orig: 'mayroon', col: 'meron' },
+      { orig: 'Inay Ko', col: 'naku' },
+      { orig: 'sa akin', col: "sa 'kin" }
+    ];
+
+    let kolokyalMasked = false;
+
+    function renderKolokyalTable() {
+      const tbody = document.getElementById('kolokyalTableBody');
+      tbody.innerHTML = kolokyalData.map(row => `
+        <tr>
+          <td>${row.orig}</td>
+          <td class="${kolokyalMasked ? 'masked-cell' : ''}" onclick="this.classList.remove('masked-cell')"><strong>${row.col}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleKolokyalMask() {
+      kolokyalMasked = !kolokyalMasked;
+      document.getElementById('toggleKolokyalMaskBtn').textContent = kolokyalMasked
+        ? 'Ipakita ang Kolokyal'
+        : 'Itago ang Kolokyal';
+      renderKolokyalTable();
+    }
+
+    /* ------------------------------------------------------------------------
+       3. DATOS: 7 PARAAN NG PAGBUO NG BALBAL (A HANGGANG G)
+       ------------------------------------------------------------------------ */
+    const balbalMethods = [
+      {
+        code: 'A',
+        title: 'A. Paghango sa mga Salitang Katutubo / Lalawiganin',
+        desc: 'Pagkuha ng mga salita mula sa iba’t ibang katutubong wika o lalawigan at paggamit nito bilang balbal.',
+        words: ['gurang', 'bayot', 'buang', 'ngani', 'sibat', 'dako']
+      },
+      {
+        code: 'B',
+        title: 'B. Panghihiram sa Wikang Banyaga',
+        desc: 'Pagkuha o pag-aangkop ng mga salita mula sa banyagang wika (gaya ng Ingles o Espanyol).',
+        words: ['pikon', 'dedbol', 'tambay', 'kosa', 'syota', 'toma']
+      },
+      {
+        code: 'C',
+        title: 'C. Pagbibigay ng Bagong Kahulugan',
+        desc: 'Paggamit ng karaniwang salita ngunit binibigyan ng panibago at kakaibang kahulugan sa loob ng pangkat.',
+        words: ['hiyas', 'luto', 'ube', 'durog', 'bato', 'lagay', 'damo', 'toyo']
+      },
+      {
+        code: 'D',
+        title: 'D. Pagpapaikli o Reduksyon',
+        desc: 'Pagbabawas ng pantig o letra sa isang mahabang salita upang mapaikli ito.',
+        words: ['Munti', 'Promdi', 'utol / tol', 'wa', 'Pinoy', 'Kano', 'pre', 'Gora']
+      },
+      {
+        code: 'E',
+        title: 'E. Pagbabaligtad o Metatesis (4 na Sub-kategorya)',
+        desc: 'Paglilipat o pagbabaligtad ng ayos ng mga titik o pantig ng isang salita:',
+        subgroups: [
+          { label: '1. Buong Salita', items: ['erap (pare)', 'lodi (idol)', 'etneb (bente)', 'ebas (sabi)'] },
+          { label: '2. Papantig', items: ['oplan', 'astig', 'yorme', 'bokal', 'tipar', 'petmalu', 'yosi', 'nosi ba lasi'] },
+          { label: '3. Paggamit ng Akronim', items: ['gg', 'pg', 'hhww', 'ksp', 'idk', 'tl', 'bff', 'ldr'] },
+          { label: '4. Pagpapalit ng Pantig', items: ['jowa', 'accla', 'borlog', 'majonda'] }
+        ]
+      },
+      {
+        code: 'F',
+        title: 'F. Paghahalo ng Wika',
+        desc: 'Pagsasama ng dalawa o higit pang wika (tulad ng Tagalog at Ingles) sa iisang pahayag.',
+        words: ['Anong say mo?', 'pa-victim', 'binasted', 'share ko lang']
+      },
+      {
+        code: 'G',
+        title: 'G. Paggamit ng Bilang',
+        desc: 'Paggamit ng mga numero na may nakatagong kahulugan o katumbas na parirala.',
+        words: ['14344', '5254', '123', '50-50']
+      }
+    ];
+
+    function filterBalbal(code) {
+      document.querySelectorAll('#balbalFilterBar button').forEach(btn => {
+        btn.classList.toggle('active-filter', btn.dataset.balbal === code);
+      });
+
+      const container = document.getElementById('balbalCardsContainer');
+      const list = code === 'ALL' ? balbalMethods : balbalMethods.filter(m => m.code === code);
+
+      container.innerHTML = list.map(m => {
+        let contentHtml = '';
+        if (m.subgroups) {
+          contentHtml = m.subgroups.map(sg => `
+            <div style="margin-top: 0.6rem; padding: 0.55rem 0.7rem; background: var(--bg-muted); border-radius: 8px; border-left: 3.5px solid var(--gold-500);">
+              <strong style="font-size: 0.84rem; color: var(--navy-900);">${sg.label}:</strong>
+              <div class="chip-list" style="margin-top: 0.35rem;">
+                ${sg.items.map(w => `<span class="chip gold">${w}</span>`).join('')}
+              </div>
+            </div>
+          `).join('');
+        } else {
+          contentHtml = `
+            <div class="chip-list">
+              ${m.words.map(w => `<span class="chip gold">${w}</span>`).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <div style="border: 1.5px solid var(--border-light); border-radius: var(--radius-md); padding: 1rem; background: #ffffff;">
+            <div style="font-weight: 800; color: var(--navy-900); font-size: 0.98rem;">${m.title}</div>
+            <p class="def-hideable" style="font-size: 0.87rem; color: var(--text-muted); margin-top: 0.25rem;">${m.desc}</p>
+            ${contentHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       4. DATOS: 5 ELEMENTO NG KOMUNIKASYON (INTERACTIVE FLOW)
+       ------------------------------------------------------------------------ */
+    const elementoData = [
+      {
+        num: 1,
+        shortTitle: 'Nagpadala',
+        fullTitle: '1. Ang Nagpadala ng Mensahe (Sender / Encoder)',
+        detail: 'Tumutukoy sa <strong>tao o pangkat ng mga taong pinagmumulan ng mensahe</strong>. Siya o sila ang tumutukoy at bumubuo sa mensaheng pinapadala.'
+      },
+      {
+        num: 2,
+        shortTitle: 'Mensahe',
+        fullTitle: '2. Ang Mensahe (Message)',
+        detail: 'Ang impormasyon, ideya, o damdaming ipinahahatid. Nahahati ito sa dalawang aspeto:<br />&bull; <strong>(a) Mensaheng Pangnilalaman</strong> (aktuwal na ideya o impormasyong sinasabi)<br />&bull; <strong>(b) Mensaheng Relasyunal o Mensaheng Di-Berbal</strong> (pahiwatig ng damdamin o relasyon ng nag-uusap).'
+      },
+      {
+        num: 3,
+        shortTitle: 'Daluyan / Tsanel',
+        fullTitle: '3. Ang Daluyan o Tsanel ng Mensahe (Channel)',
+        detail: 'Ang daanan kung saan dumadaloy ang mensahe. May dalawang kategorya:<br />&bull; <strong>(a) Daluyang Sensori:</strong> Tuwirang paggamit ng paningin, pandinig, pang-amoy, panlasa, at pandama.<br />&bull; <strong>(b) Daluyang Institusyonal:</strong> Pakikipagtalastasan sa pamamagitan ng sulat, telegrama, at mga kagamitang elektroniko (telepono, e-mail, fax, cellular phone).'
+      },
+      {
+        num: 4,
+        shortTitle: 'Tagatanggap',
+        fullTitle: '4. Ang Tagatanggap ng Mensahe (Receiver / Decoder)',
+        detail: 'Siya ang <strong>magbibigay-pakahulugan o magde-decode</strong> sa mensaheng natanggap batay sa kanyang <em>layunin, kaalaman, kakayahan, pag-uugali, pananaw, at kredibilidad</em>.'
+      },
+      {
+        num: 5,
+        shortTitle: 'Tugon o Pidbak',
+        fullTitle: '5. Ang Tugon o Pidbak (Feedback)',
+        detail: 'Isang mahalagang paraan ng pagkontrol sa mga sagabal sa komunikasyon. Maaaring mauri sa tatlo:<br />&bull; <strong>(1) Tuwirang Tugon</strong> (agarang sagot sa harapan)<br />&bull; <strong>(2) Di-Tuwirang Tugon</strong> (ipinahihiwatig sa kilos o ekspresyon)<br />&bull; <strong>(3) Naantalang Tugon</strong> (tugon na naipapadala paglipas ng oras, gaya ng liham o text).'
+      }
+    ];
+
+    let activeElementoIdx = 0;
+
+    function renderElementos() {
+      const bar = document.getElementById('elementoStepsBar');
+      bar.innerHTML = elementoData.map((el, idx) => `
+        <button class="flow-step-btn ${idx === activeElementoIdx ? 'active' : ''}" onclick="selectElemento(${idx})">
+          <span class="step-num">${el.num}</span>
+          <strong style="font-size: 0.94rem;">${el.shortTitle}</strong>
+          <span style="font-size: 0.78rem; opacity: 0.85;">Hakbang ${el.num} ng 5</span>
+        </button>
+      `).join('');
+
+      const curr = elementoData[activeElementoIdx];
+      document.getElementById('elementoDetailBox').innerHTML = `
+        <div style="font-size: 1.1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.4rem;">${curr.fullTitle}</div>
+        <div class="def-hideable" style="font-size: 0.94rem; color: var(--text-main); line-height: 1.65;">${curr.detail}</div>
+      `;
+    }
+
+    function selectElemento(idx) {
+      activeElementoIdx = idx;
+      renderElementos();
+    }
+
+    /* ------------------------------------------------------------------------
+       5. DATOS: 12 ANYO NG DI-BERBAL NA KOMUNIKASYON
+       ------------------------------------------------------------------------ */
+    const diBerbalForms = [
+      { num: 1, title: 'Kinesika (Kinesics)', desc: 'Pag-aaral ng kilos at galaw ng katawan. Naipaparating ang mensahe sa pamamagitan ng pagkilos kahit walang binibigkas.' },
+      { num: 2, title: 'Ekspresyon ng Mukha (Pictics)', desc: 'Pag-aaral sa ekspresyon ng mukha upang maunawaan ang mensahe; nagpapakita ng emosyon.' },
+      { num: 3, title: 'Galaw ng mga Mata (Oculesics)', desc: 'Pag-aaral ng galaw ng mga mata na nagpapabatid ng damdamin at nararamdaman.' },
+      { num: 4, title: 'Vocalics', desc: 'Pag-aaral ng mga di-lingguwistikong tunog na may kaugnayan sa pagsasalita, kabilang ang tono, lakas, bilis o bagal.' },
+      { num: 5, title: 'Iconics', desc: 'Mga makikitang simbolo o icons sa paligid na may malinaw na mensahe.' },
+      { num: 6, title: 'Colorics', desc: 'Ang paggamit ng kulay na maaaring magpahiwatig ng damdamin o oryentasyon.' },
+      { num: 7, title: 'Objectics', desc: 'Paggamit ng mga bagay sa paghahatid ng mensahe (hal. bulaklak para sa pag-ibig, tsinelas para sa galit).' },
+      { num: 8, title: 'Olfactorics', desc: 'Nakatuon sa pang-amoy ng isang tao na may kaakibat na mensahe o kahulugan.' },
+      { num: 9, title: 'Pandama o Paghawak (Haptics)', desc: 'Pag-aaral sa mga paghawak o pandama na naghahatid ng mensahe.' },
+      { num: 10, title: 'Proksemika (Proxemics)', desc: 'Pag-aaral ng komunikatibong gamit ng espasyo (binuo ni Edward T. Hall, 1963). Tumutukoy sa layo ng kausap.' },
+      { num: 11, title: 'Chronemics', desc: 'Pagpapahalaga at paggamit ng oras na may kaakibat na mensahe.' },
+      { num: 12, title: 'Paralanguage', desc: 'Tumutukoy sa paraan ng pagbigkas sa isang salita, tulad ng kung paano binibigkas ang salitang "oo" upang magpakita ng pagsuko, pagsang-ayon, o galit.' }
+    ];
+
+    function renderDiBerbalGrid() {
+      const grid = document.getElementById('diBerbalGrid');
+      grid.innerHTML = diBerbalForms.map(item => `
+        <div style="border: 1.5px solid var(--border-light); border-top: 4px solid var(--navy-800); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; background: #ffffff;">
+          <div style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.3rem;">
+            <span class="tag tag-gold">#${item.num}</span>
+            <strong style="color: var(--navy-900); font-size: 0.96rem;">${item.title}</strong>
+          </div>
+          <p class="def-hideable" style="font-size: 0.87rem; color: var(--text-muted);">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       6. PROKSEMIKA DISTANCE SIMULATOR (EDWARD T. HALL, 1963)
+       ------------------------------------------------------------------------ */
+    function setProxPreset(ft) {
+      const slider = document.getElementById('proxSlider');
+      slider.value = ft;
+      updateProxemics(ft);
+    }
+
+    function updateProxemics(val) {
+      const ft = parseFloat(val);
+      document.getElementById('proxFeetVal').textContent = ft.toFixed(1);
+
+      ['intimate', 'personal', 'social', 'public'].forEach(z => {
+        document.getElementById(`zone-${z}`).classList.remove('active-zone');
+      });
+
+      let zoneId = 'public';
+      let title = 'Public Distance (12 talampakan pataas)';
+      let desc = 'Ginagamit sa pagtatalumpati, pagtuturo sa malaking bulwagan, o pampublikong pagtitipon.';
+
+      if (ft <= 1.5) {
+        zoneId = 'intimate';
+        title = 'Intimate Distance (0 hanggang 1.5 talampakan)';
+        desc = 'Pinakamalapit na espasyo; para sa pamilya, malapit na kaibigan, kasintahan, o pabulong na usapan.';
+      } else if (ft <= 4) {
+        zoneId = 'personal';
+        title = 'Personal Distance (1.5 hanggang 4 na talampakan)';
+        desc = 'Komportableng distansya sa kaswal na pakikipagkwentuhan sa mga kakilala at kaibigan.';
+      } else if (ft <= 12) {
+        zoneId = 'social';
+        title = 'Social Distance (4 hanggang 12 talampakan)';
+        desc = 'Distansyang ginagamit sa pormal na transaksyon, opisina, pulong, at propesyonal na ugnayan.';
+      }
+
+      document.getElementById(`zone-${zoneId}`).classList.add('active-zone');
+      document.getElementById('proxActiveBanner').innerHTML = `
+        <strong>Kasalukuyang Sona: ${title}</strong><br />
+        <span style="font-size: 0.88rem; color: #e2e8f0;">${desc}</span>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       7. 32 INTERACTIVE FLASHCARDS (3D FLIP)
+       ------------------------------------------------------------------------ */
+    const allFlashcards = [
+      // Antas ng Wika (6)
+      { id: 1, cat: 'Antas ng Wika', front: 'Antas Pampanitikan', back: 'Mga salitang ginagamit ng mga manunulat sa akdang pampanitikan; matatayog, malalim, at masining (hal. balat-sibuyas, pantay na ang paa, kahiramang suklay).' },
+      { id: 2, cat: 'Antas ng Wika', front: 'Antas Pambansa', back: 'Salitang kilala at ginagamit sa sentro ng sibilisasyon, pamahalaan, at itinuturo sa mga paaralan.' },
+      { id: 3, cat: 'Antas ng Wika', front: 'Antas Lalawiganin', back: 'Mga salitang ginagamit sa partikular na lugar o probinsya na may ibang tono o punto (hal. "ga" sa Batangas, "ay" sa Quezon, "ah" sa Bataan).' },
+      { id: 4, cat: 'Antas ng Wika', front: 'Wikang Teknikal', back: 'Wika ng makabagong teknolohiya na ginagamit sa agham, teknolohiya, at matematika (hal. SIM, CPU, IT, chemotherapy, CT scan, X-ray).' },
+      { id: 5, cat: 'Antas ng Wika', front: 'Antas Kolokyal', back: 'Pang-araw-araw na impormal na salita kung saan pinaiikli ang isa o higit pang salita (hal. sa\'n, kelan, tenga, pa\'no, ba\'t, meron, naku, sa \'kin).' },
+      { id: 6, cat: 'Antas ng Wika', front: 'Antas Balbal (Slang)', back: 'Sariling katawagan o code ng iba\'t ibang grupo; mababang antas ng wika ngunit pinakadinamiko sa lahat.' },
+
+      // Talasalitaang Kapampangan/Lokal (8)
+      { id: 7, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "kabaldugan"', back: 'Kahulugan' },
+      { id: 8, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "uling" at "sangkan"', back: '"uling" = dahil  |  "sangkan" = dahilan' },
+      { id: 9, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "menenaya"', back: 'Mighintay (naghintay / maghintay)' },
+      { id: 10, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "milupa" at "bisa"', back: '"milupa" = Miwangis  |  "bisa" = Buri' },
+      { id: 11, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "buklat" at "tipa"', back: '"buklat" = Busngi  |  "tipa" = Kuldas' },
+      { id: 12, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "miyawa" at "migtau"', back: '"miyawa" = mahawa  |  "migtau" = mighanda' },
+      { id: 13, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "derang / nangnang" at "agyang"', back: '"derang / nangnang" = ihaw  |  "agyang" = kahit' },
+      { id: 14, cat: 'Talasalitaang Kapampangan/Lokal', front: 'Katumbas sa Kapampangan/Lokal: "e wari? / e mo? / ne?"', back: '\'di ba?' },
+
+      // Paraan ng Balbal (6)
+      { id: 15, cat: 'Paraan ng Balbal', front: 'Balbal A: Paghango sa Katutubo/Lalawiganin', back: 'Mga halimbawa: gurang, bayot, buang, ngani, sibat, dako.' },
+      { id: 16, cat: 'Paraan ng Balbal', front: 'Balbal B: Panghihiram sa Wikang Banyaga', back: 'Mga halimbawa: pikon, dedbol, tambay, kosa, syota, toma.' },
+      { id: 17, cat: 'Paraan ng Balbal', front: 'Balbal C: Pagbibigay ng Bagong Kahulugan', back: 'Mga halimbawa: hiyas, luto, ube, durog, bato, lagay, damo, toyo.' },
+      { id: 18, cat: 'Paraan ng Balbal', front: 'Balbal D: Pagpapaikli o Reduksyon', back: 'Mga halimbawa: Munti, Promdi, utol/tol, wa, Pinoy, Kano, pre, Gora.' },
+      { id: 19, cat: 'Paraan ng Balbal', front: 'Balbal E: Pagbabaligtad o Metatesis (4 na Uri)', back: 'Buong Salita (erap, lodi, etneb, ebas), Papantig (oplan, astig, yorme, petmalu, yosi), Akronim (gg, pg, hhww, ksp, ldr), Pagpapalit ng Pantig (jowa, accla, borlog, majonda).' },
+      { id: 20, cat: 'Paraan ng Balbal', front: 'Balbal F & G: Paghahalo ng Wika at Paggamit ng Bilang', back: 'Paghahalo: Anong say mo?, pa-victim, binasted, share ko lang. Bilang: 14344, 5254, 123, 50-50.' },
+
+      // Elemento at Uri ng Komunikasyon (6)
+      { id: 21, cat: 'Elemento at Uri ng Komunikasyon', front: 'Etimolohiya ng salitang "Komunikasyon"', back: 'Nagmula sa salitang Latin na "communiatus" na ang ibig sabihin ay "ibahagi".' },
+      { id: 22, cat: 'Elemento at Uri ng Komunikasyon', front: 'Dalawang Aspeto ng Mensahe', back: '(a) Mensaheng Pangnilalaman at (b) Mensaheng Relasyunal o Mensaheng Di-Berbal.' },
+      { id: 23, cat: 'Elemento at Uri ng Komunikasyon', front: 'Daluyang Sensori vs. Daluyang Institusyonal', back: 'Sensori: paningin, pandinig, pang-amoy, panlasa, pandama. Institusyonal: sulat, telegrama, telepono, e-mail, fax, cellular phone.' },
+      { id: 24, cat: 'Elemento at Uri ng Komunikasyon', front: 'Tatlong Uri ng Tugon o Pidbak', back: '(1) Tuwirang tugon, (2) Di-tuwirang tugon, at (3) Naantalang tugon.' },
+      { id: 25, cat: 'Elemento at Uri ng Komunikasyon', front: 'Berbal na Komunikasyon', back: 'Paghahatid ng mensahe sa pamamagitan ng mga salitang simbolo na kumakatawan sa mga ideya at bagay-bagay.' },
+      { id: 26, cat: 'Elemento at Uri ng Komunikasyon', front: '4 na Anyo ng Berbal na Komunikasyon', back: 'Intrapersonal (sa sarili), Interpersonal (dalawa o higit pa), Multi-kultural (may kaugnayan sa kultura), Pangmadla (isang tao sa pangkat).' },
+
+      // Di-Berbal at Proksemika (6)
+      { id: 27, cat: 'Di-Berbal at Proksemika', front: 'Kinesika vs. Pictics vs. Oculesics', back: 'Kinesika: kilos at galaw ng katawan. Pictics: ekspresyon ng mukha. Oculesics: galaw ng mga mata.' },
+      { id: 28, cat: 'Di-Berbal at Proksemika', front: 'Vocalics vs. Paralanguage', back: 'Vocalics: di-lingguwistikong tunog (tono, lakas, bilis/bagal). Paralanguage: paraan ng pagbigkas sa isang salita (hal. pagbigkas ng "oo").' },
+      { id: 29, cat: 'Di-Berbal at Proksemika', front: 'Iconics vs. Colorics vs. Objectics', back: 'Iconics: simbolo/icons sa paligid. Colorics: paggamit ng kulay. Objectics: paggamit ng bagay (hal. bulaklak, tsinelas).' },
+      { id: 30, cat: 'Di-Berbal at Proksemika', front: 'Olfactorics vs. Haptics vs. Chronemics', back: 'Olfactorics: pang-amoy. Haptics: pandama o paghawak. Chronemics: pagpapahalaga at paggamit ng oras.' },
+      { id: 31, cat: 'Di-Berbal at Proksemika', front: 'Proksemika (Edward T. Hall, 1963)', back: 'Pag-aaral ng komunikatibong gamit ng espasyo o layo ng kausap.' },
+      { id: 32, cat: 'Di-Berbal at Proksemika', front: '4 na Distansya ng Proksemika', back: 'Intimate (0–1.5 ft), Personal (1.5–4 ft), Social (4–12 ft), at Public (12 ft pataas).' }
+    ];
+
+    let fcDeck = [...allFlashcards];
+    let fcIndex = 0;
+    let currentFcCat = 'Lahat';
+    const masteredIds = new Set();
+
+    function setFcCategory(cat) {
+      currentFcCat = cat;
+      document.querySelectorAll('#fcFilterBar button').forEach(btn => {
+        btn.classList.toggle('active-filter', btn.dataset.fccat === cat);
+      });
+      fcDeck = cat === 'Lahat' ? [...allFlashcards] : allFlashcards.filter(c => c.cat === cat);
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      const fcEl = document.getElementById('flashcardEl');
+      fcEl.classList.remove('flipped');
+
+      const isMastered = masteredIds.has(card.id);
+      document.getElementById('fcPositionLabel').textContent = `Kard ${fcIndex + 1} ng ${fcDeck.length}`;
+      document.getElementById('fcCategoryLabel').textContent = `${card.cat}${isMastered ? ' • Kabisado Na ✓' : ''}`;
+      document.getElementById('fcMasterBadge').textContent = `${masteredIds.size} / 32 Kabisado`;
+
+      const masterBtn = document.getElementById('markMasteredBtn');
+      masterBtn.textContent = isMastered ? '✓ Kabisado Na (Alisin)' : '✓ Kabisado Na';
+
+      document.getElementById('flashcardFront').innerHTML = `
+        <span class="tag tag-navy" style="margin-bottom: 0.75rem;">${card.cat}</span>
+        <div style="font-size: 1.25rem; font-weight: 800; color: var(--navy-900);">${card.front}</div>
+        <span style="font-size: 0.8rem; color: var(--text-light); margin-top: 1rem;">(I-click ang kard upang makita ang sagot)</span>
+      `;
+
+      document.getElementById('flashcardBack').innerHTML = `
+        <span class="tag tag-gold" style="margin-bottom: 0.65rem;">Kahulugan / Paliwanag</span>
+        <div style="font-size: 1.02rem; color: var(--text-main); line-height: 1.6;">${card.back}</div>
+      `;
+    }
+
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function toggleCurrentMastered() {
+      const id = fcDeck[fcIndex].id;
+      if (masteredIds.has(id)) masteredIds.delete(id);
+      else masteredIds.add(id);
+      renderFlashcard();
+    }
+
+    function resetMasteredFlashcards() {
+      masteredIds.clear();
+      renderFlashcard();
+    }
+
+    /* ------------------------------------------------------------------------
+       8. PAGSUSULIT: 25 MULTIPLE-CHOICE QUESTIONS SA WIKANG TAGALOG
+       ------------------------------------------------------------------------ */
+    const baseQuizQuestions = [
+      {
+        topic: 'Etimolohiya',
+        q: 'Saang salitang Latin nagmula ang salitang "komunikasyon" na nangangahulugang "ibahagi"?',
+        opts: ['Communicare', 'Communiatus', 'Communitas', 'Communis'],
+        ans: 1,
+        exp: 'Ayon sa talakayan, ang komunikasyon ay nagmula sa salitang Latin na "communiatus" na ang ibig sabihin ay "ibahagi".'
+      },
+      {
+        topic: 'Antas ng Wika',
+        q: 'Aling antas ng wika ang tinuturing na pinakamataas, matayog, malalim, at masining na ginagamit ng mga manunulat sa kanilang akda?',
+        opts: ['Antas Pambansa', 'Wikang Teknikal', 'Antas Pampanitikan', 'Antas Kolokyal'],
+        ans: 2,
+        exp: 'Ang Antas Pampanitikan ay gumagamit ng matatayog, malalim, at masining na mga salita at idyoma tulad ng "balat-sibuyas" at "kahiramang suklay".'
+      },
+      {
+        topic: 'Antas ng Wika',
+        q: 'Ano ang kahulugan ng idyomang pampanitikan na "pantay na ang paa"?',
+        opts: ['Pantay ang sukat ng sapatos', 'Patay na o pumanaw na', 'Mabilis tumakbo', 'Magkapareho ng edad'],
+        ans: 1,
+        exp: 'Ang "pantay na ang paa" ay isang pampanitikang pahayag na nangangahulugang patay na.'
+      },
+      {
+        topic: 'Antas ng Wika',
+        q: 'Alin sa mga sumusunod ang tumutukoy sa wikang kilala sa sentro ng sibilisasyon, ginagamit ng pamahalaan, at itinuturo sa mga paaralan?',
+        opts: ['Antas Lalawiganin', 'Antas Pambansa', 'Antas Balbal', 'Antas Kolokyal'],
+        ans: 1,
+        exp: 'Ang Antas Pambansa ang wikang ginagamit ng pamahalaan at itinuturo sa mga paaralan.'
+      },
+      {
+        topic: 'Antas Lalawiganin',
+        q: 'Sa anong lalawigan karaniwang maririnig ang puntong gumagamit ng katagang "ga" sa pakikipag-usap?',
+        opts: ['Quezon', 'Bataan', 'Batangas', 'Pampanga'],
+        ans: 2,
+        exp: 'Makikilala ang Antas Lalawiganin sa tono o punto tulad ng "ga" ng mga taga-Batangas, "ay" sa Quezon, at "ah" sa Bataan.'
+      },
+      {
+        topic: 'Kapampangan / Lokal',
+        q: 'Ano ang katumbas ng salitang Tagalog na "kahulugan" sa Kapampangan / lokal na paggamit?',
+        opts: ['sangkan', 'kabaldugan', 'menenaya', 'kabaliktaran'],
+        ans: 1,
+        exp: 'Sa talasalitaang Kapampangan/Lokal, ang "kahulugan" ay "kabaldugan".'
+      },
+      {
+        topic: 'Kapampangan / Lokal',
+        q: 'Ano ang pagkakaiba ng "uling" at "sangkan" sa talasalitaang Kapampangan/Lokal?',
+        opts: [
+          '"uling" ay dahilan; "sangkan" ay dahil',
+          '"uling" ay dahil; "sangkan" ay dahilan',
+          '"uling" ay kahit; "sangkan" ay halata',
+          '"uling" ay mighintay; "sangkan" ay mighanda'
+        ],
+        ans: 1,
+        exp: 'Batay sa talahanayan: dahil = uling, samantalang dahilan = sangkan.'
+      },
+      {
+        topic: 'Kapampangan / Lokal',
+        q: 'Aling salitang Kapampangan/lokal ang katumbas ng "mighintay"?',
+        opts: ['migtau', 'menenaya', 'miyawa', 'milupa'],
+        ans: 1,
+        exp: 'Ang "mighintay" ay "menenaya" sa lokal na gamit (samantalang ang "migtau" ay mighanda).'
+      },
+      {
+        topic: 'Wikang Teknikal',
+        q: 'Aling pangkat ng mga salita ang nabibilang sa Wikang Teknikal?',
+        opts: [
+          'erap, lodi, petmalu, yorme',
+          'SIM, CPU, Information Technology, chemotherapy, CT scan',
+          'sa\'n, kelan, tenga, meron',
+          'balat-sibuyas, bukas ang palad, kahiramang suklay'
+        ],
+        ans: 1,
+        exp: 'Ang Wikang Teknikal ay ginagamit sa agham, teknolohiya, at matematika gaya ng SIM, CPU, Information Technology, chemotherapy, CT scan, at X-ray.'
+      },
+      {
+        topic: 'Antas Kolokyal',
+        q: 'Alin sa mga sumusunod ang HINDI halimbawa ng Antas Kolokyal?',
+        opts: ["sa'n", 'kelan', 'meron', 'etneb'],
+        ans: 3,
+        exp: 'Ang "etneb" (bente) ay nabibilang sa Antas Balbal (Metatesis/Pagbabaligtad ng buong salita), hindi Kolokyal.'
+      },
+      {
+        topic: 'Paraan ng Balbal',
+        q: 'Aling paraan ng pagbuo ng salitang balbal ang ginamit sa mga salitang "Munti", "Promdi", "utol/tol", at "Pinoy"?',
+        opts: [
+          'Pagbabaligtad o Metatesis',
+          'Pagpapaikli o Reduksyon',
+          'Paghango sa Salitang Katutubo',
+          'Paghahalo ng Wika'
+        ],
+        ans: 1,
+        exp: 'Ang Pagpapaikli o Reduksyon ay pagbabawas ng bahagi ng salita gaya ng Munti (Muntinlupa), Promdi (from the province), at Pinoy (Pilipino).'
+      },
+      {
+        topic: 'Paraan ng Balbal',
+        q: 'Sa ilalim ng Metatesis (Pagbabaligtad), aling pangkat ang kinabibilangan ng "jowa, accla, borlog, majonda"?',
+        opts: ['Buong Salita', 'Papantig', 'Paggamit ng Akronim', 'Pagpapalit ng Pantig'],
+        ans: 3,
+        exp: 'Ang "jowa, accla, borlog, majonda" ay nasa ilalim ng Pagpapalit ng Pantig sa Metatesis.'
+      },
+      {
+        topic: 'Paraan ng Balbal',
+        q: 'Aling paraan ng pagbuo ng balbal ang ipinapakita ng "Anong say mo?", "pa-victim", at "share ko lang"?',
+        opts: ['Paggamit ng Bilang', 'Paghahalo ng Wika', 'Pagbibigay ng Bagong Kahulugan', 'Panghihiram sa Wikang Banyaga'],
+        ans: 1,
+        exp: 'Ang pagsasama ng Tagalog at Ingles sa mga pariralang ito ay tinatawag na Paghahalo ng Wika.'
+      },
+      {
+        topic: 'Elemento ng Komunikasyon',
+        q: 'Aling daluyan o tsanel ang tumutukoy sa tuwirang paggamit ng paningin, pandinig, pang-amoy, panlasa, at pandama?',
+        opts: ['Daluyang Institusyonal', 'Daluyang Sensori', 'Daluyang Elektroniko', 'Daluyang Relasyunal'],
+        ans: 1,
+        exp: 'Ang Daluyang Sensori ay gumagamit ng limang pandama (paningin, pandinig, pang-amoy, panlasa, pandama).'
+      },
+      {
+        topic: 'Elemento ng Komunikasyon',
+        q: 'Ang sulat, telegrama, telepono, e-mail, fax, at cellular phone ay nabibilang sa anong kategorya ng tsanel?',
+        opts: ['Daluyang Sensori', 'Daluyang Institusyonal', 'Mensaheng Pangnilalaman', 'Intrapersonal'],
+        ans: 1,
+        exp: 'Ang mga kasangkapan at elektronikong midyum ng pakikipagtalastasan ay tinatawag na Daluyang Institusyonal.'
+      },
+      {
+        topic: 'Elemento ng Komunikasyon',
+        q: 'Aling elemento ng komunikasyon ang nagsisilbing paraan ng pagkontrol sa mga sagabal at nahahati sa tuwiran, di-tuwiran, at naantala?',
+        opts: ['Ang Nagpadala', 'Ang Tagatanggap', 'Ang Tugon o Pidbak', 'Ang Tsanel'],
+        ans: 2,
+        exp: 'Ang Tugon o Pidbak ay may tatlong uri (tuwirang tugon, di-tuwirang tugon, at naantalang tugon) at kumokontrol sa sagabal sa komunikasyon.'
+      },
+      {
+        topic: 'Uri ng Komunikasyon',
+        q: 'Anong anyo ng berbal na komunikasyon ang tumutukoy sa pakikipag-usap ng isang tao sa kanyang sarili?',
+        opts: ['Interpersonal', 'Intrapersonal', 'Multi-kultural', 'Pangmadla'],
+        ans: 1,
+        exp: 'Ang Intrapersonal ay komunikasyong nagaganap sa loob ng sarili.'
+      },
+      {
+        topic: 'Di-Berbal na Komunikasyon',
+        q: 'Aling anyo ng di-berbal na komunikasyon ang nag-aaral sa ekspresyon ng mukha upang maunawaan ang emosyon?',
+        opts: ['Kinesics', 'Oculesics', 'Pictics', 'Haptics'],
+        ans: 2,
+        exp: 'Ang Ekspresyon ng Mukha ay tinatawag na Pictics; ang Kinesics ay kilos ng katawan, at ang Oculesics ay galaw ng mata.'
+      },
+      {
+        topic: 'Di-Berbal na Komunikasyon',
+        q: 'Aling anyo ng di-berbal na komunikasyon ang tumutukoy sa galaw ng mga mata na nagpapabatid ng damdamin?',
+        opts: ['Oculesics', 'Pictics', 'Vocalics', 'Iconics'],
+        ans: 0,
+        exp: 'Ang Oculesics ay pag-aaral ng galaw ng mga mata.'
+      },
+      {
+        topic: 'Di-Berbal na Komunikasyon',
+        q: 'Ang pagbibigay ng bulaklak para sa pag-ibig o paghawak ng tsinelas upang magpahiwatig ng galit ay halimbawa ng:',
+        opts: ['Iconics', 'Objectics', 'Colorics', 'Olfactorics'],
+        ans: 1,
+        exp: 'Ang Objectics ay paggamit ng mga bagay sa paghahatid ng mensahe (hal. bulaklak at tsinelas).'
+      },
+      {
+        topic: 'Di-Berbal na Komunikasyon',
+        q: 'Ano ang pagkakaiba ng Vocalics at Paralanguage batay sa reviewer?',
+        opts: [
+          'Vocalics ay galaw ng mata; Paralanguage ay galaw ng kamay',
+          'Vocalics ay di-lingguwistikong tunog (tono, lakas, bilis); Paralanguage ay paraan ng pagbigkas ng isang salita tulad ng "oo"',
+          'Vocalics ay paggamit ng oras; Paralanguage ay paggamit ng kulay',
+          'Magkapareho lamang sila at walang pagkakaiba'
+        ],
+        ans: 1,
+        exp: 'Ang Vocalics ay mga di-lingguwistikong tunog (tono, lakas, bilis/bagal), habang ang Paralanguage ay paraan ng pagbigkas sa isang salita gaya ng "oo" para magpakita ng pagsuko, pagsang-ayon, o galit.'
+      },
+      {
+        topic: 'Di-Berbal na Komunikasyon',
+        q: 'Aling anyo ng di-berbal na komunikasyon ang nakatuon sa pandama o paghawak na naghahatid ng mensahe?',
+        opts: ['Olfactorics', 'Haptics', 'Chronemics', 'Kinesics'],
+        ans: 1,
+        exp: 'Ang Haptics ay tumutukoy sa pandama o paghawak, samantalang ang Olfactorics ay nakatuon sa pang-amoy.'
+      },
+      {
+        topic: 'Proksemika (Edward T. Hall)',
+        q: 'Sino ang bumuo ng pag-aaral sa Proksemika (komunikatibong gamit ng espasyo) noong 1963?',
+        opts: ['Noam Chomsky', 'Edward T. Hall', 'Ferdinand de Saussure', 'Dell Hymes'],
+        ans: 1,
+        exp: 'Binuo ni Edward T. Hall noong 1963 ang Proksemika (Proxemics).'
+      },
+      {
+        topic: 'Proksemika (Edward T. Hall)',
+        q: 'Sa Proksemika ni Edward T. Hall, anong sona ng distansya ang sumasaklaw sa 0 hanggang 1.5 na talampakan?',
+        opts: ['Personal', 'Social', 'Intimate', 'Public'],
+        ans: 2,
+        exp: 'Ang Intimate distance ay 0 hanggang 1.5 na talampakan.'
+      },
+      {
+        topic: 'Proksemika (Edward T. Hall)',
+        q: 'Kung ang isang tagapagsalita ay nakikipag-usap sa layong 4 hanggang 12 talampakan, nasa anong distansya siya ng Proksemika?',
+        opts: ['Intimate', 'Personal', 'Social', 'Public'],
+        ans: 2,
+        exp: 'Ang 4 hanggang 12 talampakan ay Social distance (ang Personal ay 1.5–4 ft, at ang Public ay 12 ft pataas).'
+      }
+    ];
+
+    let activeQuizList = [...baseQuizQuestions];
+    let quizAnswers = new Array(activeQuizList.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quizListContainer');
+      container.innerHTML = activeQuizList.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const optionsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'quiz-option';
+          if (chosen !== null) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === chosen) cls += ' incorrect';
+          }
+          return `
+            <button class="${cls}" ${chosen !== null ? 'disabled' : ''} onclick="selectQuizOption(${qIdx}, ${oIdx})">
+              <strong>${String.fromCharCode(65 + oIdx)}.</strong>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = chosen !== null ? `
+          <div style="margin-top: 0.65rem; padding: 0.65rem 0.85rem; background: #f8fafc; border-left: 4px solid ${chosen === item.ans ? 'var(--emerald-600)' : 'var(--rose-700)'}; border-radius: 6px; font-size: 0.86rem;">
+            <strong>${chosen === item.ans ? '&#10003; Tama!' : '&#10007; Mali.'}</strong> ${item.exp}
+          </div>
+        ` : '';
+
+        return `
+          <div class="card" style="margin-bottom: 0;">
+            <div class="card-header">
+              <span class="tag tag-navy">Tanong ${qIdx + 1} ng ${activeQuizList.length}</span>
+              <span class="tag tag-gold">${item.topic}</span>
+            </div>
+            <div style="font-weight: 700; color: var(--navy-900); margin-bottom: 0.45rem;">${item.q}</div>
+            ${optionsHtml}
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizStats();
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizStats() {
+      const answered = quizAnswers.filter(a => a !== null).length;
+      const score = quizAnswers.reduce((acc, a, i) => acc + (a === activeQuizList[i].ans ? 1 : 0), 0);
+
+      document.getElementById('quizLiveScore').textContent = score;
+      document.getElementById('quizAnsweredCount').textContent = answered;
+      document.getElementById('quizTopBadge').textContent = `${score} / ${activeQuizList.length}`;
+
+      const summaryCard = document.getElementById('quizSummaryCard');
+      if (answered === activeQuizList.length) {
+        const pct = Math.round((score / activeQuizList.length) * 100);
+        let remark = 'Magaling! Handang-handa ka na sa Finals ng KONKOM!';
+        if (pct < 60) remark = 'Ipagpatuloy ang pagbabalik-aral gamit ang Flashcards at Self-Test mode!';
+        else if (pct < 85) remark = 'Mahusay! Balikan lamang ang ilang detalye upang makuha ang perpektong iskor.';
+
+        summaryCard.style.display = 'block';
+        summaryCard.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <div>
+              <h3 style="color: var(--navy-900);">Natapos Mo Na ang Pagsusulit! Kabuuang Iskor: ${score} / ${activeQuizList.length} (${pct}%)</h3>
+              <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.2rem;">${remark}</p>
+            </div>
+            <button class="btn btn-primary" onclick="resetAndShuffleQuiz()">Subukan Muli (Balasahin)</button>
+          </div>
+        `;
+      } else {
+        summaryCard.style.display = 'none';
+      }
+    }
+
+    function resetAndShuffleQuiz() {
+      activeQuizList = [...baseQuizQuestions];
+      for (let i = activeQuizList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeQuizList[i], activeQuizList[j]] = [activeQuizList[j], activeQuizList[i]];
+      }
+      quizAnswers = new Array(activeQuizList.length).fill(null);
+      renderQuiz();
+    }
+
+    /* ------------------------------------------------------------------------
+       9. TAB NAVIGATION, SELF-TEST MODE AT GLOBAL SEARCH
+       ------------------------------------------------------------------------ */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Self-Test Toggle Logic
+    const selfTestCb = document.getElementById('selfTestCheckbox');
+    selfTestCb.addEventListener('change', function () {
+      document.body.classList.toggle('self-test-active', this.checked);
+      if (!this.checked) {
+        document.querySelectorAll('.def-hideable.peeked').forEach(el => el.classList.remove('peeked'));
+      }
+    });
+
+    function disableSelfTest() {
+      selfTestCb.checked = false;
+      document.body.classList.remove('self-test-active');
+      document.querySelectorAll('.def-hideable.peeked').forEach(el => el.classList.remove('peeked'));
+    }
+
+    document.addEventListener('click', function (e) {
+      const target = e.target.closest('.def-hideable');
+      if (target && document.body.classList.contains('self-test-active')) {
+        target.classList.toggle('peeked');
+      }
+    });
+
+    // Global Search across Reviewer
+    document.getElementById('globalSearchInput').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      const panel = document.getElementById('globalSearchPanel');
+
+      if (!q) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      const tabLabels = {
+        'tab-antas': 'Tab 1: Antas ng Wika',
+        'tab-komunikasyon': 'Tab 2: Mabisang Komunikasyon',
+        'tab-flashcards': 'Tab 3: Flashcards (3D Flip)',
+        'tab-quiz': 'Tab 4: Pagsusulit (25 Tanong)'
+      };
+
+      const hits = [];
+      document.querySelectorAll('.tab-panel').forEach(sec => {
+        const text = sec.textContent;
+        const idx = text.toLowerCase().indexOf(q);
+        if (idx !== -1) {
+          const start = Math.max(0, idx - 45);
+          const end = Math.min(text.length, idx + q.length + 65);
+          const snippet = text.slice(start, end).replace(/\s+/g, ' ').trim();
+          hits.push({ tabId: sec.id, label: tabLabels[sec.id], snippet });
+        }
+      });
+
+      panel.style.display = 'block';
+      if (hits.length === 0) {
+        panel.innerHTML = `<div style="font-size: 0.9rem; color: var(--text-muted);">Walang nahanap na tugma para sa "<strong>${this.value}</strong>".</div>`;
+      } else {
+        panel.innerHTML = `
+          <div style="font-weight: 800; color: var(--navy-900); margin-bottom: 0.45rem; font-size: 0.92rem;">
+            Mga Resulta ng Paghahanap para sa "${this.value}":
+          </div>
+          ${hits.map(h => `
+            <div class="search-hit">
+              <div style="font-size: 0.86rem;">
+                <span class="tag tag-navy">${h.label}</span>
+                <span style="color: var(--text-muted); margin-left: 0.4rem;">&hellip;${h.snippet}&hellip;</span>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="switchTab('${h.tabId}')">Pumunta</button>
+            </div>
+          `).join('')}
+        `;
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       10. INISYALISASYON SA PAGBUKAS NG PAHINA
+       ------------------------------------------------------------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKapampanganTable();
+      renderKolokyalTable();
+      filterBalbal('ALL');
+      renderElementos();
+      renderDiBerbalGrid();
+      updateProxemics(1);
+      renderFlashcard();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINALS REVIEWER — NSTP LTS (Week 9: Nature &amp; Characteristics of Reading • Week 10: Difficulties in Reading)</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — EDITORIAL LITERACY & EDUCATION THEME
+          Warm ivory background (#faf8f5), crisp white cards (#ffffff),
+          deep indigo/slate primary (#1e1b4b / #3730a3), literacy teal (#0f766e),
+          warm amber/rose (#d97706 / #e11d48) for alerts & misconceptions.
+       ========================================================================== */
+    :root {
+      --bg-ivory: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #f4f1ea;
+      --border-subtle: #e2e8f0;
+      --border-warm: #e6dfd3;
+
+      --indigo-950: #1e1b4b;
+      --indigo-900: #24205c;
+      --indigo-800: #3730a3;
+      --indigo-700: #4338ca;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+
+      --teal-800: #115e59;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --amber-700: #b45309;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+
+      --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+
+      --shadow-sm: 0 2px 8px rgba(30, 27, 75, 0.05);
+      --shadow-md: 0 8px 24px rgba(30, 27, 75, 0.09);
+      --shadow-lg: 0 14px 36px rgba(30, 27, 75, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-ivory);
+      color: var(--slate-800);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP HEADER BAR (Title, Global Search, Self-Test, Mastery Bar)
+       ========================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--indigo-950) 0%, var(--indigo-800) 62%, var(--teal-700) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--amber-600);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.95rem 1.25rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .course-brand h1 {
+      font-size: clamp(1.12rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .course-brand p {
+      font-size: 0.83rem;
+      color: var(--indigo-100);
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    .header-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 280px;
+    }
+
+    /* Global Search */
+    .search-container {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 320px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 0.48rem 2rem 0.48rem 2.1rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-container input::placeholder {
+      color: #e0e7ff;
+      opacity: 0.85;
+    }
+
+    .search-container input:focus {
+      background: #ffffff;
+      color: var(--slate-900);
+      border-color: #ffffff;
+    }
+
+    .search-container input:focus::placeholder {
+      color: var(--slate-500);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.78rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      opacity: 0.8;
+    }
+
+    /* Self-Test Mode Switch */
+    .selftest-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.52rem;
+      background: rgba(30, 27, 75, 0.55);
+      border: 1.5px solid rgba(254, 243, 199, 0.35);
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .selftest-switch:hover {
+      background: rgba(217, 119, 6, 0.32);
+    }
+
+    .switch-track {
+      width: 36px;
+      height: 19px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    .switch-thumb {
+      width: 13px;
+      height: 13px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.25s;
+    }
+
+    #selfTestToggle {
+      display: none;
+    }
+
+    #selfTestToggle:checked + .switch-track {
+      background: var(--amber-600);
+    }
+
+    #selfTestToggle:checked + .switch-track .switch-thumb {
+      transform: translateX(17px);
+    }
+
+    /* Mastery Progress Box */
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(15, 118, 110, 0.42);
+      border: 1px solid rgba(204, 251, 241, 0.35);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .mastery-track {
+      width: 78px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mastery-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .reset-mini-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.18rem 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .reset-mini-btn:hover {
+      background: var(--rose-600);
+      border-color: var(--rose-600);
+    }
+
+    /* Main Tab Navigation */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--indigo-100);
+      border: 1.5px solid transparent;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-ivory);
+      color: var(--indigo-950);
+      border-color: var(--bg-ivory);
+      box-shadow: 0 3px 10px rgba(30, 27, 75, 0.28);
+    }
+
+    .tab-count {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      background: var(--indigo-100);
+      color: var(--indigo-950);
+    }
+
+    /* ==========================================================================
+       3. SELF-TEST BLUR & MYTH-BUSTER CHALLENGE STYLING
+       ========================================================================== */
+    body.selftest-active .recall-target {
+      filter: blur(5.5px);
+      background: var(--amber-50);
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.22s ease, background 0.22s ease;
+    }
+
+    body.selftest-active .recall-target:hover,
+    body.selftest-active .recall-target.peeked {
+      filter: none;
+      background: transparent;
+      user-select: auto;
+    }
+
+    .selftest-banner {
+      display: none;
+      background: var(--amber-100);
+      border: 1.5px solid var(--amber-600);
+      color: #78350f;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    body.selftest-active .selftest-banner {
+      display: flex;
+    }
+
+    /* Myth-Buster Challenge Hidden State */
+    .myth-hidden {
+      filter: blur(6px);
+      background: var(--teal-50);
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.22s ease;
+    }
+
+    .myth-hidden.revealed {
+      filter: none;
+      background: transparent;
+      user-select: auto;
+    }
+
+    /* ==========================================================================
+       4. MAIN LAYOUT, EDITORIAL CARDS, QUOTES & TABLES
+       ========================================================================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .editorial-hero {
+      background: linear-gradient(135deg, #ffffff 0%, var(--indigo-50) 62%, var(--teal-50) 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 6px solid var(--indigo-800);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--indigo-800);
+      background: var(--indigo-100);
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .editorial-hero h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--indigo-950);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .editorial-hero p {
+      color: var(--slate-600);
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+      max-width: 900px;
+    }
+
+    .section-divider {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 1.85rem 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-warm);
+    }
+
+    .section-divider h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--indigo-950);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.top-indigo { border-top: 4px solid var(--indigo-800); }
+    .card.top-teal { border-top: 4px solid var(--teal-700); }
+    .card.top-amber { border-top: 4px solid var(--amber-600); }
+    .card.top-rose { border-top: 4px solid var(--rose-600); }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--indigo-950);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-indigo { background: var(--indigo-100); color: var(--indigo-950); }
+    .badge-teal { background: var(--teal-100); color: var(--teal-800); }
+    .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-700); }
+    .badge-rose { background: var(--rose-100); color: var(--rose-700); }
+
+    .serif-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--teal-700);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      color: var(--slate-800);
+      margin: 0.65rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-indigo { background: var(--indigo-800); color: #ffffff; }
+    .btn-indigo:hover { background: var(--indigo-950); }
+
+    .btn-teal { background: var(--teal-700); color: #ffffff; }
+    .btn-teal:hover { background: var(--teal-800); }
+
+    .btn-amber { background: var(--amber-600); color: #ffffff; }
+    .btn-amber:hover { background: var(--amber-700); }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--slate-300);
+      color: var(--slate-800);
+    }
+
+    .btn-outline:hover {
+      background: var(--indigo-50);
+      border-color: var(--indigo-800);
+      color: var(--indigo-950);
+    }
+
+    .btn-outline.active-filter {
+      background: var(--indigo-800);
+      color: #ffffff;
+      border-color: var(--indigo-800);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.78rem;
+      font-size: 0.8rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: var(--indigo-950);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.72rem 0.9rem;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.68rem 0.9rem;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--bg-ivory);
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE MINI-LABS & CASE DIAGNOSTIC SIMULATOR
+       ========================================================================== */
+    .lab-box {
+      background: linear-gradient(135deg, #ffffff 0%, var(--teal-50) 100%);
+      border: 2px solid var(--teal-700);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.45rem;
+      margin-top: 1.15rem;
+    }
+
+    .choice-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .choice-btn {
+      padding: 0.46rem 0.88rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--indigo-800);
+      background: var(--indigo-50);
+    }
+
+    .choice-btn.is-correct {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--rose-600);
+      border-color: var(--rose-600);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       6. 3D FLIP FLASHCARDS (32 CARDS)
+       ========================================================================== */
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 1.2rem auto;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 280px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #ffffff;
+      border: 2.5px solid var(--indigo-800);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, var(--teal-50) 0%, #ffffff 100%);
+      border-color: var(--teal-700);
+    }
+
+    /* ==========================================================================
+       7. PRACTICE EXAM (25 MULTIPLE-CHOICE QUESTIONS & QUESTION PALETTE)
+       ========================================================================== */
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.75rem;
+    }
+
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--slate-700);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .q-dot:hover {
+      border-color: var(--indigo-800);
+    }
+
+    .q-dot.dot-correct {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .q-dot.dot-incorrect {
+      background: var(--rose-600);
+      border-color: var(--rose-600);
+      color: #ffffff;
+    }
+
+    .exam-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      margin-top: 0.48rem;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .exam-option:hover:not(:disabled) {
+      border-color: var(--indigo-800);
+      background: var(--indigo-50);
+    }
+
+    .exam-option.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-100);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .exam-option.incorrect {
+      border-color: var(--rose-600);
+      background: var(--rose-100);
+      color: #881337;
+    }
+
+    /* Search Drawer & Reset Toast */
+    #globalSearchPanel {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--indigo-800);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .search-hit-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.52rem 0;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .search-hit-row:last-child {
+      border-bottom: none;
+    }
+
+    #resetConfirmBar {
+      display: none;
+      background: var(--rose-50);
+      border: 1.5px solid var(--rose-600);
+      color: var(--rose-700);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.15rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .header-inner { padding: 0.75rem 0.95rem 0.6rem; }
+      .main-container { padding: 1.15rem 0.95rem 3.5rem; }
+      .card { padding: 1.05rem; }
+      .editorial-hero { padding: 1.15rem; }
+      .flashcard { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER BAR
+       ======================================================================== -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="course-brand">
+          <h1>FINALS REVIEWER — NSTP LTS</h1>
+          <p>Week 9: Nature &amp; Characteristics of Reading &bull; Week 10: Difficulties in Reading</p>
+        </div>
+
+        <div class="header-toolbar">
+          <!-- Live Global Search -->
+          <div class="search-container">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="globalSearchInput" placeholder="Search concepts, types, indicators, myths..." aria-label="Search reviewer" />
+            <button class="search-clear-btn" id="searchClearBtn" onclick="clearGlobalSearch()" title="Clear search">&times;</button>
+          </div>
+
+          <!-- Self-Test Mode Toggle Switch -->
+          <label class="selftest-switch" title="Blur key definitions, explanations, examples, and evidence-informed corrections">
+            <input type="checkbox" id="selfTestToggle" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span>Self-Test Mode</span>
+          </label>
+
+          <!-- Overall Mastery Progress Bar -->
+          <div class="mastery-pill" title="Tracks Mastered Flashcards (32), Case Diagnostics (5), and Practice Exam Score (25)">
+            <span><strong>Mastery:</strong> <span id="masteryPctText">0%</span></span>
+            <div class="mastery-track">
+              <div class="mastery-fill" id="masteryFillBar"></div>
+            </div>
+            <button class="reset-mini-btn" onclick="showResetPrompt()" title="Reset all saved progress">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Study Modules">
+        <button class="tab-btn active" data-tab="tab-week9">
+          &#128214; Week 9: Nature &amp; Characteristics <span class="tab-count">7 Nature • 8 Features</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-week10">
+          &#129513; Week 10: Difficulties in Reading <span class="tab-count" id="caseTabBadge">0/5 Cases</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-flashcards">
+          &#127183; Flashcards <span class="tab-count" id="fcTabBadge">0/32</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-exam">
+          &#127942; Practice Exam <span class="tab-count" id="examTabBadge">0/25</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="main-container">
+    <!-- Non-blocking Reset Progress Confirmation Bar -->
+    <div id="resetConfirmBar">
+      <span>Reset all saved mastery progress (Flashcards, Case Diagnostics, and Practice Exam score)?</span>
+      <div style="display: flex; gap: 0.45rem;">
+        <button class="btn btn-sm" style="background: var(--rose-600); color: #ffffff;" onclick="confirmResetAllProgress()">Yes, Reset All</button>
+        <button class="btn btn-outline btn-sm" onclick="hideResetPrompt()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Self-Test Active Banner -->
+    <div class="selftest-banner">
+      <span>&#128065; <strong>Self-Test Mode Active:</strong> Definitions, explanations, examples, and evidence-informed corrections are blurred. Click or hover over any blurred block to peek.</span>
+      <button class="btn btn-amber btn-sm" onclick="disableSelfTest()">Reveal All</button>
+    </div>
+
+    <!-- Global Search Results Drawer -->
+    <div id="globalSearchPanel"></div>
+
+    <!-- ======================================================================
+         TAB 1: WEEK 9 — NATURE & CHARACTERISTICS OF READING
+         ====================================================================== -->
+    <section id="tab-week9" class="tab-panel active">
+      <div class="editorial-hero">
+        <span class="kicker">NSTP Literacy Training Service • Week 9</span>
+        <h2>Nature and Characteristics of Reading</h2>
+        <p>Foundational principles of how readers construct meaning, interact with texts, apply reading components, and comprehend across four cognitive levels.</p>
+      </div>
+
+      <!-- 1. Overview & Definition of Reading -->
+      <div class="section-divider">
+        <h3>1. Overview &amp; Definition of Reading</h3>
+        <span class="badge badge-indigo">Foundational Concept</span>
+      </div>
+
+      <div class="card top-indigo searchable-card" style="margin-bottom: 1.2rem;">
+        <div class="card-head">
+          <div class="card-title">Importance of Reading</div>
+          <span class="badge badge-teal">Core Language Skill</span>
+        </div>
+        <p class="recall-target" style="font-size: 0.94rem; color: var(--slate-700);">
+          Reading is one of the most important language skills because it enables individuals to <strong>acquire knowledge</strong>, <strong>develop critical thinking</strong>, <strong>understand different perspectives</strong>, and <strong>communicate effectively</strong>. Through reading, learners access information, literature, culture, history, science, and other fields of knowledge.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card top-rose searchable-card">
+          <div class="card-head">
+            <div class="card-title">&#10060; What Reading Is NOT</div>
+            <span class="badge badge-rose">Surface Misconception</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.94rem; color: var(--slate-700);">
+            Reading is <strong>NOT</strong> simply recognizing letters, pronouncing words, or reading sentences aloud.
+          </p>
+        </div>
+
+        <div class="card top-teal searchable-card">
+          <div class="card-head">
+            <div class="card-title">&#9989; What Reading Truly Is</div>
+            <span class="badge badge-emerald">Complex Meaning-Making</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.94rem; color: var(--slate-700);">
+            It is a <strong>complex process</strong> in which readers <strong>interact with written language</strong>, <strong>use prior knowledge</strong>, <strong>construct meaning</strong>, <strong>draw inferences</strong>, and <strong>evaluate the information</strong> presented in a text.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. The Nature of Reading (7 Core Concepts) -->
+      <div class="section-divider">
+        <h3>2. The Nature of Reading (7 Core Concepts)</h3>
+        <span class="badge badge-indigo">7 Core Principles</span>
+      </div>
+      <div class="grid-3" id="natureGrid"></div>
+
+      <!-- 3. Characteristics of Reading (8 Distinctive Features) -->
+      <div class="section-divider">
+        <h3>3. Characteristics of Reading (8 Distinctive Features)</h3>
+        <span class="badge badge-teal">8 Distinctive Features</span>
+      </div>
+      <div class="grid-4" id="characteristicsGrid"></div>
+
+      <!-- 4. The Six Major Components of Reading -->
+      <div class="section-divider">
+        <h3>4. The Six Major Components of Reading</h3>
+        <span class="badge badge-indigo">6 Core Components</span>
+      </div>
+
+      <div class="grid-3" id="componentsCardsGrid"></div>
+
+      <div class="card searchable-card" style="margin-bottom: 1.35rem;">
+        <div class="card-head">
+          <div class="card-title">Quick Reference Table: The Six Major Components of Reading</div>
+          <span class="badge badge-teal">Summary Matrix</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 210px;">Component</th>
+                <th>Meaning</th>
+                <th>Classroom / Practical Example</th>
+              </tr>
+            </thead>
+            <tbody id="componentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. Levels of Reading Comprehension (4 Levels) + Interactive Classifier Mini-Lab -->
+      <div class="section-divider">
+        <h3>5. Levels of Reading Comprehension (4 Levels)</h3>
+        <span class="badge badge-teal">Literal &rarr; Inferential &rarr; Critical &rarr; Creative</span>
+      </div>
+
+      <div class="grid-2" id="comprehensionLevelsGrid"></div>
+
+      <!-- Interactive Mini-Lab: Classify the Guide Question -->
+      <div class="lab-box">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-teal" style="margin-bottom: 0.25rem;">Interactive Mini-Lab • 8 Questions</span>
+            <div class="card-title">&#129514; Classify the Guide Question (Comprehension Level Lab)</div>
+          </div>
+          <div style="font-weight: 800; color: var(--teal-800); font-size: 0.92rem;">
+            Lab Score: <span id="compLabScore">0</span> / 8
+          </div>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 0.85rem;">
+          Read each classroom reading guide question below and select whether it assesses <strong>Literal</strong>, <strong>Inferential</strong>, <strong>Critical</strong>, or <strong>Creative</strong> comprehension:
+        </p>
+        <div class="grid-2" id="compLabGrid" style="margin-bottom: 0;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: WEEK 10 — DIFFICULTIES IN READING
+         ====================================================================== -->
+    <section id="tab-week10" class="tab-panel">
+      <div class="editorial-hero">
+        <span class="kicker">NSTP Literacy Training Service • Week 10</span>
+        <h2>Difficulties in Reading: Diagnostic Types, Factors &amp; Evidence-Informed Practice</h2>
+        <p>Identifying observable reading challenges, understanding contributing factors in Philippine classrooms, and replacing common reading myths with evidence-informed instruction.</p>
+      </div>
+
+      <!-- 1. Overview & Distinguishing Three Related Concepts -->
+      <div class="section-divider">
+        <h3>1. Overview &amp; Distinguishing Three Related Concepts</h3>
+        <span class="badge badge-indigo">Diagnostic Precision</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card top-indigo searchable-card">
+          <div class="card-head">
+            <div class="card-title">Definition of Difficulties in Reading</div>
+            <span class="badge badge-indigo">Core Definition</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.93rem; color: var(--slate-700);">
+            Challenges that learners experience in one or more components of reading, including <strong>recognizing written words</strong>, <strong>connecting letters and sounds</strong>, <strong>reading accurately and fluently</strong>, <strong>understanding vocabulary</strong>, and <strong>constructing meaning from a text</strong>.
+          </p>
+        </div>
+
+        <div class="card top-teal searchable-card">
+          <div class="card-head">
+            <div class="card-title">Variation &amp; Support Needs</div>
+            <span class="badge badge-teal">Targeted Intervention</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.93rem; color: var(--slate-700);">
+            Difficulties vary in <strong>nature, severity, duration, and underlying cause</strong>. Some learners need explicit instruction in foundational reading skills, while others need support with language comprehension, background knowledge, or reading strategies.
+          </p>
+        </div>
+      </div>
+
+      <!-- Three-Column Comparison Panel -->
+      <div class="grid-3">
+        <div class="card top-amber searchable-card">
+          <div class="card-head">
+            <div class="card-title">1. Reading Difficulty</div>
+            <span class="badge badge-amber">Broad Term</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.92rem; color: var(--slate-700);">
+            A <strong>broad term</strong> for challenges in learning or performing reading tasks.
+          </p>
+        </div>
+
+        <div class="card top-rose searchable-card">
+          <div class="card-head">
+            <div class="card-title">2. Reading Disability or Disorder</div>
+            <span class="badge badge-rose">Professional Assessment</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.92rem; color: var(--slate-700);">
+            A condition requiring <strong>appropriate professional assessment</strong>; <strong>dyslexia</strong> is one recognized form of persistent difficulty involving word reading, decoding, and spelling.
+          </p>
+        </div>
+
+        <div class="card top-indigo searchable-card">
+          <div class="card-head">
+            <div class="card-title">3. Reading Underachievement</div>
+            <span class="badge badge-indigo">Performance Gap</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.92rem; color: var(--slate-700);">
+            Reading performance <strong>below the expected level</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Five Major Types of Reading Difficulties (A-E) -->
+      <div class="section-divider">
+        <h3>2. Five Major Types of Reading Difficulties (Types A–E)</h3>
+        <span class="badge badge-rose">Diagnostic Profiles</span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.42rem; margin-bottom: 1rem;" id="difficultyFilterBar">
+        <button class="btn btn-outline btn-sm active-filter" data-diff="ALL" onclick="filterDifficultyTypes('ALL')">All Types (A–E)</button>
+        <button class="btn btn-outline btn-sm" data-diff="A" onclick="filterDifficultyTypes('A')">A. Word Recognition &amp; Decoding</button>
+        <button class="btn btn-outline btn-sm" data-diff="B" onclick="filterDifficultyTypes('B')">B. Reading Fluency</button>
+        <button class="btn btn-outline btn-sm" data-diff="C" onclick="filterDifficultyTypes('C')">C. Reading Comprehension</button>
+        <button class="btn btn-outline btn-sm" data-diff="D" onclick="filterDifficultyTypes('D')">D. Vocabulary &amp; Language</button>
+        <button class="btn btn-outline btn-sm" data-diff="E" onclick="filterDifficultyTypes('E')">E. Higher-Order Reading</button>
+      </div>
+
+      <div class="grid-2" id="difficultyTypesGrid"></div>
+
+      <!-- 3. Interactive NSTP LTS Case Diagnostic Simulator -->
+      <div class="lab-box">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-indigo" style="margin-bottom: 0.25rem;">Interactive NSTP LTS Tutor Lab • 5 Cases</span>
+            <div class="card-title">&#129658; NSTP LTS Case Diagnostic Simulator</div>
+          </div>
+          <div style="font-weight: 800; color: var(--indigo-950); font-size: 0.92rem;">
+            Cases Diagnosed: <span id="caseCompletedCount">0</span> / 5
+          </div>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 0.85rem;">
+          Observe each learner profile from an NSTP Literacy Training Service session and identify the <strong>primary type of reading difficulty (A–E)</strong>:
+        </p>
+        <div class="grid-2" id="caseSimulatorGrid" style="margin-bottom: 0;"></div>
+      </div>
+
+      <!-- 4. Six Factors That May Contribute to Reading Difficulties -->
+      <div class="section-divider">
+        <h3>3. Six Factors That May Contribute to Reading Difficulties</h3>
+        <span class="badge badge-teal">Multifactorial Roots</span>
+      </div>
+      <div class="grid-3" id="contributingFactorsGrid"></div>
+
+      <!-- 5. Common Misconceptions vs. Evidence-Informed Understanding -->
+      <div class="section-divider">
+        <h3>4. Common Misconceptions vs. Evidence-Informed Understanding</h3>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <button class="btn btn-amber btn-sm" id="mythChallengeBtn" onclick="toggleMythChallenge()">
+            &#128161; Enable Myth-Buster Challenge Mode
+          </button>
+        </div>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 0.85rem;">
+        Examine six widespread myths about struggling readers alongside evidence-informed classroom understanding. Turn on <strong>Myth-Buster Challenge Mode</strong> to hide the evidence-informed explanation and test your own reasoning first!
+      </p>
+      <div class="grid-2" id="misconceptionsGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: FLASHCARDS (32 3D FLIP CARDS)
+         ====================================================================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="editorial-hero">
+        <span class="kicker">Active Recall Deck • 32 Cards</span>
+        <h2>Interactive 3D Flip Flashcards</h2>
+        <p>Click the card or press <strong>Space / Enter</strong> to flip. Use <strong>Left / Right Arrow keys</strong> to navigate, filter by topic, and mark cards mastered to update your overall mastery progress.</p>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; margin-bottom: 0.85rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;" id="fcCategoryFilters">
+            <button class="btn btn-outline btn-sm active-filter" data-fccat="ALL" onclick="filterFlashcards('ALL')">All (32)</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Week 9: Nature & Characteristics" onclick="filterFlashcards('Week 9: Nature & Characteristics')">Week 9: Nature &amp; Features</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Week 9: Components & Levels" onclick="filterFlashcards('Week 9: Components & Levels')">Week 9: Components &amp; Levels</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Week 10: Distinctions & Types" onclick="filterFlashcards('Week 10: Distinctions & Types')">Week 10: Distinctions &amp; Types A–E</button>
+            <button class="btn btn-outline btn-sm" data-fccat="Week 10: Factors & Misconceptions" onclick="filterFlashcards('Week 10: Factors & Misconceptions')">Week 10: Factors &amp; Myths</button>
+          </div>
+
+          <div style="display: flex; gap: 0.45rem;">
+            <button class="btn btn-indigo btn-sm" onclick="shuffleFlashcards()">&#128256; Shuffle</button>
+            <button class="btn btn-outline btn-sm" onclick="clearFlashcardMastery()">&#8634; Unmark All</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--indigo-950);">
+          <span id="fcPositionText">Card 1 of 32</span> &nbsp;&bull;&nbsp; <span id="fcMasteredText">0 of 32 Mastered</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl" onclick="flipFlashcard()">
+            <div class="flashcard-face" id="fcFrontFace"></div>
+            <div class="flashcard-face flashcard-back" id="fcBackFace"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-top: 0.85rem;">
+          <button class="btn btn-outline" onclick="prevFlashcard()">&larr; Previous</button>
+          <button class="btn btn-indigo" onclick="flipFlashcard()">Flip Card (Space)</button>
+          <button class="btn btn-teal" id="fcMasterBtn" onclick="toggleCurrentCardMastered()">&#10003; Mark as Mastered</button>
+          <button class="btn btn-outline" onclick="nextFlashcard()">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: PRACTICE EXAM (25 MULTIPLE-CHOICE QUESTIONS)
+         ====================================================================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="editorial-hero">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem;">
+          <div>
+            <span class="kicker">Comprehensive Assessment • 25 Questions</span>
+            <h2>NSTP LTS Practice Exam (Week 9 &amp; Week 10)</h2>
+            <p>Covers definitions, 7 nature concepts, 8 characteristics, 6 components, 4 comprehension levels, 3 distinctions, 5 difficulty types, 6 contributing factors, and 6 misconceptions.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
+            <div style="background: var(--indigo-950); color: #ffffff; padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 800; font-size: 0.9rem;">
+              Score: <span id="examScoreText">0</span> / 25 (<span id="examAnsweredText">0</span> answered)
+            </div>
+            <button class="btn btn-indigo btn-sm" onclick="retakeAndShuffleExam()">&#128256; Retake &amp; Shuffle Quiz</button>
+          </div>
+        </div>
+
+        <!-- Topic Breakdown & Question Status Palette -->
+        <div style="margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.84rem; font-weight: 700; color: var(--slate-700);">
+            <span>Topic Breakdown: <strong id="w9ScoreTag" style="color: var(--indigo-800);">Week 9: 0/12</strong> &nbsp;|&nbsp; <strong id="w10ScoreTag" style="color: var(--teal-700);">Week 10: 0/13</strong></span>
+            <span>Click any number below to jump to a question:</span>
+          </div>
+          <div class="q-palette" id="questionPalette"></div>
+        </div>
+      </div>
+
+      <div id="examSummaryCard" class="card" style="display: none; border: 2px solid var(--emerald-600); background: var(--emerald-50); margin-bottom: 1.35rem;"></div>
+      <div id="examQuestionsGrid" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT: DATA STORES, INTERACTIVE LABS, LOCALSTORAGE & EXAM ENGINE
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       0. SAFE LOCALSTORAGE PERSISTENCE HELPER
+       ------------------------------------------------------------------------ */
+    const STORAGE_KEY = 'nstp_lts_finals_reviewer_v1';
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { /* Fallback if storage restricted */ }
+      return {
+        masteredFcIds: [],
+        completedCases: {},
+        examOrder: null,
+        examAnswers: new Array(25).fill(null)
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredFcIds: Array.from(masteredFcSet),
+          completedCases: completedCasesMap,
+          examOrder: activeExam.map(q => q.id),
+          examAnswers: userExamAnswers
+        }));
+      } catch (e) { /* Ignore storage quota/sandbox errors */ }
+    }
+
+    const savedState = loadSavedState();
+
+    /* ------------------------------------------------------------------------
+       1. WEEK 9 DATA & RENDERERS
+       ------------------------------------------------------------------------ */
+    const natureOfReadingData = [
+      {
+        num: 1,
+        title: '1. Reading is a process of constructing meaning',
+        desc: 'Involves understanding and interpreting ideas communicated through written language. Readers do not merely identify words; they connect words, sentences, and paragraphs to form a coherent understanding of the text.'
+      },
+      {
+        num: 2,
+        title: '2. Reading is an active process',
+        desc: 'Readers actively participate in understanding a text—asking questions, predicting what may happen, identifying important information, clarifying confusing ideas, and checking whether interpretations make sense.'
+      },
+      {
+        num: 3,
+        title: '3. Reading is an interactive process',
+        desc: 'Involves interaction between the reader and the text. Readers use information presented in the text while drawing on their vocabulary, background knowledge, experiences, and expectations.'
+      },
+      {
+        num: 4,
+        title: '4. Reading is a cognitive process',
+        desc: 'Requires mental activities such as attention, memory, recognition, reasoning, inference, and evaluation.'
+      },
+      {
+        num: 5,
+        title: '5. Reading is a linguistic process',
+        desc: 'Depends on knowledge of language, including vocabulary, grammar, sentence structure, and discourse organization.'
+      },
+      {
+        num: 6,
+        title: '6. Reading is a purposeful process',
+        desc: 'People read for different reasons, and their specific purposes influence how they approach a text.'
+      },
+      {
+        num: 7,
+        title: '7. Reading is influenced by social and cultural contexts',
+        desc: 'Takes place within particular cultural, social, and educational environments. Readers\' language backgrounds, experiences, interests, and familiarity with a topic shape how they interpret a text.'
+      }
+    ];
+
+    const characteristicsOfReadingData = [
+      {
+        num: 1,
+        title: '1. Involves decoding and comprehension',
+        desc: 'Decoding is identifying written words, while comprehension is understanding their meaning. Effective reading requires both; accurate word recognition alone does not guarantee understanding.'
+      },
+      {
+        num: 2,
+        title: '2. Interactive',
+        desc: 'The reader and the text work together in constructing meaning; readers interpret written information using linguistic knowledge and prior experience.'
+      },
+      {
+        num: 3,
+        title: '3. Goal-oriented',
+        desc: 'Readers adjust their strategies according to their purpose (e.g., locating facts, learning a concept, enjoying a story, or evaluating an argument).'
+      },
+      {
+        num: 4,
+        title: '4. Operates at different levels of understanding',
+        desc: 'Readers may identify explicit details, infer unstated ideas, evaluate arguments, or synthesize information from multiple sources.'
+      },
+      {
+        num: 5,
+        title: '5. Strategic and self-monitoring',
+        desc: 'Readers use strategies such as rereading, using context clues, asking questions, and summarizing. They also notice when comprehension breaks down and take steps to fix it.'
+      },
+      {
+        num: 6,
+        title: '6. Varies according to text type and difficulty',
+        desc: 'Readers approach stories, textbooks, instructions, news articles, and academic research differently. Text complexity, organization, vocabulary, and genre influence comprehension.'
+      },
+      {
+        num: 7,
+        title: '7. Develops through practice and instruction',
+        desc: 'Reading proficiency grows as learners strengthen word recognition, fluency, vocabulary, background knowledge, and comprehension strategies. Effective instruction helps learners become independent readers.'
+      },
+      {
+        num: 8,
+        title: '8. Can be social and collaborative',
+        desc: 'Although reading can be done individually, discussion, peer interaction, and collaborative interpretation deepen understanding by exposing readers to diverse perspectives.'
+      }
+    ];
+
+    const sixComponentsData = [
+      {
+        num: 1,
+        name: 'Decoding',
+        meaning: 'Recognizing written words accurately',
+        example: "Reading the word 'environment' accurately"
+      },
+      {
+        num: 2,
+        name: 'Fluency',
+        meaning: 'Reading with appropriate accuracy, pace, and expression',
+        example: 'Reading a paragraph smoothly without halting'
+      },
+      {
+        num: 3,
+        name: 'Vocabulary',
+        meaning: 'Understanding word meanings',
+        example: "Knowing what the word 'conservation' means"
+      },
+      {
+        num: 4,
+        name: 'Background knowledge',
+        meaning: 'Using existing knowledge to understand new information',
+        example: 'Connecting a passage about typhoons with prior knowledge of weather'
+      },
+      {
+        num: 5,
+        name: 'Comprehension',
+        meaning: 'Constructing meaning from a text',
+        example: 'Explaining the main idea of a paragraph'
+      },
+      {
+        num: 6,
+        name: 'Critical reading',
+        meaning: 'Examining claims, evidence, purpose, and reliability',
+        example: 'Checking whether an online article supports its claims with credible evidence'
+      }
+    ];
+
+    const comprehensionLevelsData = [
+      {
+        num: 1,
+        level: '1. Literal Comprehension',
+        tag: 'Explicit Facts',
+        def: 'Understanding information explicitly stated in the text.',
+        questions: ['"Who are the main characters?"', '"Where did the story take place?"']
+      },
+      {
+        num: 2,
+        level: '2. Inferential Comprehension',
+        tag: 'Reading Between the Lines',
+        def: 'Drawing conclusions from clues and information that are not directly stated.',
+        questions: ['"Why might the character have made that decision?"']
+      },
+      {
+        num: 3,
+        level: '3. Critical Comprehension',
+        tag: 'Judging Credibility & Logic',
+        def: 'Judging the credibility, logic, relevance, or effectiveness of the information presented.',
+        questions: ['"Is the author\'s argument convincing?"', '"What evidence supports your judgment?"']
+      },
+      {
+        num: 4,
+        level: '4. Creative Comprehension',
+        tag: 'Personal & Imaginative Application',
+        def: "Responding to a text's emotional, aesthetic, or imaginative qualities and developing new ideas from what has been read.",
+        questions: ['"What lesson did you find meaningful, and how might you apply it in a different situation?"']
+      }
+    ];
+
+    function renderWeek9Sections() {
+      document.getElementById('natureGrid').innerHTML = natureOfReadingData.map(item => `
+        <div class="card top-indigo searchable-card">
+          <div class="card-head">
+            <div class="card-title">${item.title}</div>
+            <span class="badge badge-indigo">Nature #${item.num}</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.91rem; color: var(--slate-700);">${item.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('characteristicsGrid').innerHTML = characteristicsOfReadingData.map(item => `
+        <div class="card top-teal searchable-card">
+          <div class="card-head">
+            <div class="card-title">${item.title}</div>
+            <span class="badge badge-teal">Feature #${item.num}</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.89rem; color: var(--slate-700);">${item.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('componentsCardsGrid').innerHTML = sixComponentsData.map(c => `
+        <div class="card top-indigo searchable-card">
+          <div class="card-head">
+            <div class="card-title">${c.num}. ${c.name}</div>
+            <span class="badge badge-indigo">Component</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.91rem; color: var(--slate-700); margin-bottom: 0.55rem;">
+            <strong>Meaning:</strong> ${c.meaning}
+          </p>
+          <div class="serif-quote recall-target" style="margin: 0; font-size: 0.88rem;">
+            <strong>Example:</strong> ${c.example}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('componentsTableBody').innerHTML = sixComponentsData.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td class="recall-target">${c.meaning}</td>
+          <td class="recall-target">${c.example}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('comprehensionLevelsGrid').innerHTML = comprehensionLevelsData.map(lvl => `
+        <div class="card top-teal searchable-card">
+          <div class="card-head">
+            <div class="card-title">${lvl.level}</div>
+            <span class="badge badge-teal">${lvl.tag}</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.92rem; color: var(--slate-700); margin-bottom: 0.65rem;">${lvl.def}</p>
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 0.65rem 0.85rem;">
+            <strong style="font-size: 0.8rem; text-transform: uppercase; color: var(--indigo-950);">Sample Guide Questions:</strong>
+            <ul class="recall-target" style="font-size: 0.89rem; padding-left: 1.15rem; margin-top: 0.3rem; font-family: var(--font-serif);">
+              ${lvl.questions.map(q => `<li>${q}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       2. WEEK 9 INTERACTIVE COMPREHENSION LEVEL CLASSIFIER MINI-LAB (8 ITEMS)
+       ------------------------------------------------------------------------ */
+    const compLabQuestions = [
+      {
+        q: '"Who are the main characters?" and "Where did the story take place?"',
+        ans: 'Literal',
+        why: 'These ask for explicit facts directly stated in the text (Literal Comprehension).'
+      },
+      {
+        q: '"Why might the character have made that decision?"',
+        ans: 'Inferential',
+        why: 'The motive is not directly stated, so the reader draws conclusions from textual clues (Inferential Comprehension).'
+      },
+      {
+        q: '"Is the author\'s argument convincing? What evidence supports your judgment?"',
+        ans: 'Critical',
+        why: 'This evaluates credibility, logic, and supporting evidence (Critical Comprehension).'
+      },
+      {
+        q: '"What lesson did you find meaningful, and how might you apply it in a different situation?"',
+        ans: 'Creative',
+        why: 'This prompts emotional/aesthetic reflection and generating new real-world applications (Creative Comprehension).'
+      },
+      {
+        q: 'NSTP Passage Q5: "According to the community health brochure, what exact time does the barangay vaccination drive begin?"',
+        ans: 'Literal',
+        why: 'Locating a specific time stated in the brochure requires Literal Comprehension.'
+      },
+      {
+        q: 'NSTP Passage Q6: "Based on the flood warning bulletin and the blocked canal described in paragraph 2, what will likely happen to the low-lying street if heavy rain continues?"',
+        ans: 'Inferential',
+        why: 'Predicting an unstated outcome using clues in the passage demonstrates Inferential Comprehension.'
+      },
+      {
+        q: 'NSTP Passage Q7: "Does the online post about miracle herbal cures cite verified medical studies, or does it rely on unsupported claims?"',
+        ans: 'Critical',
+        why: 'Checking source reliability and detecting unsupported claims requires Critical Comprehension.'
+      },
+      {
+        q: 'NSTP Passage Q8: "Inspired by the story of youth volunteers cleaning the river, design a 3-step clean-up campaign slogan and action plan for your own barangay."',
+        ans: 'Creative',
+        why: 'Producing original ideas and extending the text into new creative action is Creative Comprehension.'
+      }
+    ];
+
+    const compLabSelections = new Array(compLabQuestions.length).fill(null);
+
+    function renderCompLab() {
+      const grid = document.getElementById('compLabGrid');
+      const levels = ['Literal', 'Inferential', 'Critical', 'Creative'];
+      let score = 0;
+
+      grid.innerHTML = compLabQuestions.map((item, idx) => {
+        const picked = compLabSelections[idx];
+        if (picked === item.ans) score++;
+
+        const btns = levels.map(lvl => {
+          let cls = 'choice-btn';
+          if (picked !== null) {
+            if (lvl === item.ans) cls += ' is-correct';
+            else if (lvl === picked) cls += ' is-wrong';
+          }
+          return `<button class="${cls}" ${picked !== null ? 'disabled' : ''} onclick="answerCompLab(${idx}, '${lvl}')">${lvl}</button>`;
+        }).join('');
+
+        const fb = picked !== null ? `
+          <div style="margin-top: 0.55rem; font-size: 0.84rem; color: ${picked === item.ans ? 'var(--emerald-700)' : 'var(--rose-700)'};">
+            <strong>${picked === item.ans ? '&#10003; Correct!' : '&#10007; Incorrect.'}</strong> ${item.why}
+          </div>
+        ` : '';
+
+        return `
+          <div class="card" style="padding: 1rem;">
+            <div style="font-size: 0.76rem; font-weight: 800; color: var(--teal-700); text-transform: uppercase;">Prompt #${idx + 1}</div>
+            <div class="serif-quote" style="margin: 0.4rem 0; font-size: 0.91rem;">${item.q}</div>
+            <div class="choice-pill-row">${btns}</div>
+            ${fb}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('compLabScore').textContent = score;
+    }
+
+    function answerCompLab(idx, lvl) {
+      if (compLabSelections[idx] !== null) return;
+      compLabSelections[idx] = lvl;
+      renderCompLab();
+    }
+
+    /* ------------------------------------------------------------------------
+       3. WEEK 10 DATA: 5 DIFFICULTY TYPES (A-E), 6 FACTORS & 6 MISCONCEPTIONS
+       ------------------------------------------------------------------------ */
+    const difficultyTypesData = [
+      {
+        code: 'A',
+        title: 'A. Word Recognition & Decoding Difficulties',
+        core: 'Struggling to identify written words or translate letters and letter patterns into recognizable words.',
+        indicators: [
+          'Difficulty sounding out unfamiliar words',
+          'Frequent substitutions, omissions, or misread words',
+          'Difficulty recognizing familiar words automatically',
+          'Guessing a word from its first letter or a picture rather than reading it'
+        ],
+        example: "A student reads 'makabuluhan' as 'makabuhuhan' or cannot independently decode an unfamiliar multisyllabic word."
+      },
+      {
+        code: 'B',
+        title: 'B. Reading Fluency Difficulties',
+        core: 'Fluency requires accuracy, appropriate speed, and prosody (expression, phrasing, intonation). Decoding words laboriously impairs comprehension.',
+        indicators: [
+          'Word-by-word reading',
+          'Frequent pauses and repeated attempts',
+          'Difficulty grouping words into meaningful phrases',
+          'Inappropriate expression or punctuation pauses'
+        ],
+        example: 'A student reads a news article accurately but so slowly that they forget the beginning of a sentence by the time they reach the end.'
+      },
+      {
+        code: 'C',
+        title: 'C. Reading Comprehension Difficulties',
+        core: 'Struggling to construct meaning from a text even when able to pronounce many of its words.',
+        indicators: [
+          'Difficulty identifying main idea & supporting details',
+          'Inability to explain cause-and-effect relationships',
+          'Difficulty making inferences or predictions',
+          'Trouble summarizing, comparing, or evaluating',
+          'Difficulty distinguishing facts from opinions'
+        ],
+        example: 'After reading a news report, a student repeats individual sentences but cannot explain the central issue or why the event occurred.'
+      },
+      {
+        code: 'D',
+        title: 'D. Vocabulary & Language Comprehension Difficulties',
+        core: 'Reading a word aloud without understanding its meaning; struggling with complex syntax, figurative language, or academic terms.',
+        indicators: [
+          'Limited understanding of unfamiliar words',
+          'Confusion about pronoun references or sentence relationships',
+          'Difficulty interpreting idioms, metaphors, and context clues',
+          'Difficulty understanding technical/academic texts'
+        ],
+        example: "A learner reads “Naging sanhi ng pagbaha ang baradong daluyan” but cannot explain the meaning of 'sanhi' or the relationship between the two events."
+      },
+      {
+        code: 'E',
+        title: 'E. Difficulties in Higher-Order Reading',
+        core: 'Understanding explicit facts but struggling to interpret deeper meaning, integrate ideas, evaluate evidence, or critically analyze text.',
+        indicators: [
+          "Difficulty identifying the author's purpose",
+          'Weak ability to infer unstated information',
+          'Difficulty evaluating source credibility',
+          'Trouble detecting bias, assumptions, or unsupported claims'
+        ],
+        example: 'A student reads a social media post and accepts its claim without checking evidence or distinguishing opinion from verified facts.'
+      }
+    ];
+
+    function filterDifficultyTypes(code) {
+      document.querySelectorAll('#difficultyFilterBar button').forEach(btn => {
+        btn.classList.toggle('active-filter', btn.dataset.diff === code);
+      });
+
+      const list = code === 'ALL' ? difficultyTypesData : difficultyTypesData.filter(d => d.code === code);
+      document.getElementById('difficultyTypesGrid').innerHTML = list.map(d => `
+        <div class="card top-rose searchable-card">
+          <div class="card-head">
+            <div class="card-title">${d.title}</div>
+            <span class="badge badge-rose">Type ${d.code}</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.92rem; color: var(--slate-800); margin-bottom: 0.65rem;">
+            <strong>Core Description:</strong> ${d.core}
+          </p>
+          <div style="background: var(--bg-subtle); border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 0.65rem;">
+            <strong style="font-size: 0.8rem; text-transform: uppercase; color: var(--indigo-950);">Observable Indicators:</strong>
+            <ul class="recall-target" style="font-size: 0.88rem; padding-left: 1.15rem; margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.2rem;">
+              ${d.indicators.map(ind => `<li>${ind}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="serif-quote recall-target" style="margin: 0; font-size: 0.88rem;">
+            <strong>Concrete Example:</strong> ${d.example}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       4. WEEK 10 INTERACTIVE NSTP LTS CASE DIAGNOSTIC SIMULATOR (5 CASES)
+       ------------------------------------------------------------------------ */
+    const nstpCasesData = [
+      {
+        id: 'case1',
+        title: 'Case 1: Marco (Grade 4 Community Tutorial)',
+        profile: 'During guided reading, Marco substitutes letters in multisyllabic Filipino words (reading "kapaligiran" as "kapagiliran") and often guesses unfamiliar words using only the first letter or picture clues.',
+        factor: 'Cognitive & language-related factor (phonological processing & word recognition)',
+        correctType: 'A',
+        explanation: 'Type A (Word Recognition & Decoding Difficulties): Marco exhibits letter substitutions and guesses words from initial letters/pictures instead of decoding letter-sound patterns. NSTP LTS Response: Provide explicit phonics, syllable-chunking, and guided word-recognition practice.'
+      },
+      {
+        id: 'case2',
+        title: 'Case 2: Bea (Grade 5 After-School Reading Session)',
+        profile: 'Bea pronounces almost every word accurately, but reads word-by-word with long pauses, ignores punctuation, and reads so slowly that she forgets the start of a sentence before reaching the period.',
+        factor: 'Instructional factor (insufficient guided fluency practice)',
+        correctType: 'B',
+        explanation: 'Type B (Reading Fluency Difficulties): Laborious word-by-word reading without prosody or phrasing overloads working memory and impairs comprehension. NSTP LTS Response: Use paired reading, phrase-cued texts, and repeated reading for prosody and pacing.'
+      },
+      {
+        id: 'case3',
+        title: 'Case 3: Carlo (Grade 6 Civic Literacy Circle)',
+        profile: 'Carlo reads a short article about coastal clean-ups smoothly aloud. However, when asked to summarize the main idea or explain the cause-and-effect relationship in the report, he can only repeat isolated sentences.',
+        factor: 'Cognitive & instructional factor (integrating ideas across sentences)',
+        correctType: 'C',
+        explanation: 'Type C (Reading Comprehension Difficulties): Carlo decodes accurately but struggles to construct overall meaning, identify the main idea, and explain cause-and-effect. NSTP LTS Response: Teach graphic organizers, summarizing strategies, and self-monitoring questions.'
+      },
+      {
+        id: 'case4',
+        title: 'Case 4: Liza (Multilingual Learner in Filipino/English)',
+        profile: 'Liza reads aloud “Naging sanhi ng pagbaha ang baradong daluyan” clearly, yet cannot define "sanhi" or "daluyan" and gets confused by pronoun references across sentences because her home language differs from the text.',
+        factor: 'Linguistic & sociocultural factor (multilingual classroom vocabulary & syntax)',
+        correctType: 'D',
+        explanation: 'Type D (Vocabulary & Language Comprehension Difficulties): Liza can pronounce the words aloud without understanding word meanings, syntax, or context clues. NSTP LTS Response: Pre-teach key vocabulary, bridge home language concepts, and practice context-clue strategies.'
+      },
+      {
+        id: 'case5',
+        title: 'Case 5: Jomar (Youth Media Literacy Workshop)',
+        profile: 'Jomar accurately recalls all literal facts stated in a viral social media post, but immediately accepts its exaggerated health claim as true without checking source credibility or separating opinion from verified evidence.',
+        factor: 'Instructional & environmental factor (limited exposure to critical evaluation tasks)',
+        correctType: 'E',
+        explanation: 'Type E (Difficulties in Higher-Order Reading): Jomar understands explicit facts but struggles to evaluate source credibility, detect bias, and verify evidence. NSTP LTS Response: Model critical questioning, fact-vs.-opinion sorting, and source verification.'
+      }
+    ];
+
+    const completedCasesMap = savedState.completedCases || {};
+
+    function renderCaseSimulator() {
+      const grid = document.getElementById('caseSimulatorGrid');
+      const choices = [
+        { code: 'A', label: 'A. Decoding' },
+        { code: 'B', label: 'B. Fluency' },
+        { code: 'C', label: 'C. Comprehension' },
+        { code: 'D', label: 'D. Vocabulary/Language' },
+        { code: 'E', label: 'E. Higher-Order' }
+      ];
+
+      grid.innerHTML = nstpCasesData.map(c => {
+        const picked = completedCasesMap[c.id] || null;
+        const btns = choices.map(ch => {
+          let cls = 'choice-btn';
+          if (picked !== null) {
+            if (ch.code === c.correctType) cls += ' is-correct';
+            else if (ch.code === picked) cls += ' is-wrong';
+          }
+          return `<button class="${cls}" ${picked !== null ? 'disabled' : ''} onclick="diagnoseCase('${c.id}', '${ch.code}')">${ch.label}</button>`;
+        }).join('');
+
+        const feedback = picked !== null ? `
+          <div style="margin-top: 0.65rem; padding: 0.65rem 0.8rem; background: #ffffff; border-left: 4px solid ${picked === c.correctType ? 'var(--emerald-600)' : 'var(--rose-600)'}; border-radius: 6px; font-size: 0.85rem;">
+            <strong>${picked === c.correctType ? '&#10003; Accurate Diagnosis!' : '&#10007; Review Diagnosis:'}</strong> ${c.explanation}
+          </div>
+        ` : '';
+
+        return `
+          <div class="card" style="padding: 1.05rem;">
+            <div class="card-head">
+              <div class="card-title" style="font-size: 0.98rem;">${c.title}</div>
+              <span class="badge badge-teal">${c.factor.split(' (')[0]}</span>
+            </div>
+            <p class="serif-quote" style="font-size: 0.9rem; margin: 0.45rem 0;">${c.profile}</p>
+            <div class="choice-pill-row">${btns}</div>
+            ${feedback}
+          </div>
+        `;
+      }).join('');
+
+      updateMasteryProgress();
+    }
+
+    function diagnoseCase(caseId, code) {
+      if (completedCasesMap[caseId]) return;
+      completedCasesMap[caseId] = code;
+      saveState();
+      renderCaseSimulator();
+    }
+
+    /* ------------------------------------------------------------------------
+       5. SIX CONTRIBUTING FACTORS & SIX MISCONCEPTIONS
+       ------------------------------------------------------------------------ */
+    const contributingFactorsData = [
+      {
+        num: 1,
+        title: '1. Cognitive and language-related factors',
+        desc: 'Involves phonological processing, word recognition, working memory demands, vocabulary knowledge, oral language comprehension, or the ability to integrate information across sentences.'
+      },
+      {
+        num: 2,
+        title: '2. Instructional factors',
+        desc: 'Limited opportunities for explicit instruction, insufficient guided practice, texts that are too difficult, and delayed identification of learning needs can hinder reading development.'
+      },
+      {
+        num: 3,
+        title: '3. Linguistic and sociocultural factors',
+        desc: "Learners may encounter unfamiliar vocabulary, different language structures, or limited experience with the language of instruction. In multilingual Philippine classrooms, the relationship among the learner's home language, Filipino, and English requires careful consideration."
+      },
+      {
+        num: 4,
+        title: '4. Emotional and motivational factors',
+        desc: 'Fear of making mistakes, embarrassment when reading aloud, repeated failure, low confidence, or anxiety can reduce participation and willingness to practice.'
+      },
+      {
+        num: 5,
+        title: '5. Environmental and access-related factors',
+        desc: 'Limited access to suitable reading materials, inconsistent learning opportunities, frequent absences, insufficient time for supported practice, or difficulty accessing learning support can affect progress.'
+      },
+      {
+        num: 6,
+        title: '6. Sensory, developmental, or other learning needs',
+        desc: 'Vision or hearing difficulties and other developmental or learning conditions may affect access to instruction. These require appropriate screening or professional assessment rather than assumptions by the classroom teacher.'
+      }
+    ];
+
+    const misconceptionsData = [
+      {
+        num: 1,
+        myth: 'A learner who reads slowly is unintelligent.',
+        truth: 'Reading speed does not determine intelligence.'
+      },
+      {
+        num: 2,
+        myth: 'All struggling readers have dyslexia.',
+        truth: 'Reading difficulties have different possible causes and require careful assessment.'
+      },
+      {
+        num: 3,
+        myth: 'If a student can pronounce words, the student understands the text.',
+        truth: 'Word recognition and language comprehension are related but distinct skills.'
+      },
+      {
+        num: 4,
+        myth: 'Giving more reading assignments automatically solves reading difficulties.',
+        truth: 'Learners often need explicit instruction, guided practice, feedback, and suitable texts.'
+      },
+      {
+        num: 5,
+        myth: 'Students who struggle should always be given easier texts.',
+        truth: 'Appropriate scaffolding is important, but learners also need supported opportunities to engage with grade-level ideas and challenging texts.'
+      },
+      {
+        num: 6,
+        myth: 'One reading strategy works for every learner.',
+        truth: "Effective instruction depends on the learner's assessed needs and progress."
+      }
+    ];
+
+    let mythChallengeEnabled = false;
+
+    function toggleMythChallenge() {
+      mythChallengeEnabled = !mythChallengeEnabled;
+      const btn = document.getElementById('mythChallengeBtn');
+      btn.innerHTML = mythChallengeEnabled
+        ? '&#128065; Disable Myth-Buster Challenge Mode'
+        : '&#128161; Enable Myth-Buster Challenge Mode';
+      renderMisconceptions();
+    }
+
+    function renderFactorsAndMisconceptions() {
+      document.getElementById('contributingFactorsGrid').innerHTML = contributingFactorsData.map(f => `
+        <div class="card top-indigo searchable-card">
+          <div class="card-head">
+            <div class="card-title">${f.title}</div>
+            <span class="badge badge-indigo">Factor #${f.num}</span>
+          </div>
+          <p class="recall-target" style="font-size: 0.9rem; color: var(--slate-700);">${f.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('misconceptionsGrid').innerHTML = misconceptionsData.map(m => `
+        <div class="card searchable-card" style="display: flex; flex-direction: column; gap: 0.7rem;">
+          <div style="background: var(--rose-50); border-left: 4px solid var(--rose-600); padding: 0.7rem 0.9rem; border-radius: 8px;">
+            <span class="badge badge-rose" style="margin-bottom: 0.25rem;">Common Misconception #${m.num}</span>
+            <div style="font-weight: 700; color: var(--rose-700); font-size: 0.94rem;">&ldquo;${m.myth}&rdquo;</div>
+          </div>
+          <div style="background: var(--emerald-50); border-left: 4px solid var(--emerald-600); padding: 0.7rem 0.9rem; border-radius: 8px;">
+            <span class="badge badge-emerald" style="margin-bottom: 0.25rem;">Evidence-Informed Understanding</span>
+            <div class="recall-target ${mythChallengeEnabled ? 'myth-hidden' : ''}" onclick="this.classList.add('revealed')" style="font-weight: 700; color: var(--slate-900); font-size: 0.94rem;">
+              ${m.truth}
+            </div>
+            ${mythChallengeEnabled ? '<div style="font-size: 0.75rem; color: var(--teal-700); margin-top: 0.25rem;">(Click blurred box to reveal evidence-informed response)</div>' : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       6. 32 INTERACTIVE 3D FLIP FLASHCARDS
+       ------------------------------------------------------------------------ */
+    const allFlashcards = [
+      // Week 9: Nature & Characteristics (10)
+      { id: 1, cat: 'Week 9: Nature & Characteristics', q: 'What Reading Truly Is (vs. What It Is NOT)', a: 'Reading is NOT simply recognizing letters, pronouncing words, or reading sentences aloud. It is a complex process in which readers interact with written language, use prior knowledge, construct meaning, draw inferences, and evaluate information.' },
+      { id: 2, cat: 'Week 9: Nature & Characteristics', q: 'Importance of Reading', a: 'Enables individuals to acquire knowledge, develop critical thinking, understand different perspectives, and communicate effectively—providing access to information, literature, culture, history, science, and other fields.' },
+      { id: 3, cat: 'Week 9: Nature & Characteristics', q: 'Nature 1 & 2: Constructing Meaning & Active Process', a: 'Constructing meaning: Connecting words, sentences, and paragraphs for coherent understanding. Active process: Asking questions, predicting, identifying key info, clarifying confusion, and checking interpretations.' },
+      { id: 4, cat: 'Week 9: Nature & Characteristics', q: 'Nature 3 & 4: Interactive & Cognitive Process', a: 'Interactive: Reader and text interact using vocabulary, background knowledge, experiences, and expectations. Cognitive: Requires attention, memory, recognition, reasoning, inference, and evaluation.' },
+      { id: 5, cat: 'Week 9: Nature & Characteristics', q: 'Nature 5, 6 & 7: Linguistic, Purposeful & Social/Cultural', a: 'Linguistic: Uses vocabulary, grammar, syntax, and discourse organization. Purposeful: Reading purpose guides strategy. Social/Cultural: Shaped by cultural, social, educational environments, language backgrounds, and topic familiarity.' },
+      { id: 6, cat: 'Week 9: Nature & Characteristics', q: 'Characteristic 1: Involves Decoding and Comprehension', a: 'Decoding is identifying written words; comprehension is understanding their meaning. Effective reading requires both—accurate word recognition alone does not guarantee understanding.' },
+      { id: 7, cat: 'Week 9: Nature & Characteristics', q: 'Characteristic 2 & 3: Interactive & Goal-Oriented', a: 'Interactive: Reader and text work together using linguistic knowledge and prior experience. Goal-oriented: Strategies adjust by purpose (locating facts, learning a concept, enjoying a story, evaluating an argument).' },
+      { id: 8, cat: 'Week 9: Nature & Characteristics', q: 'Characteristic 4 & 5: Different Levels & Strategic/Self-Monitoring', a: 'Different levels: Explicit details, unstated inferences, argument evaluation, multi-source synthesis. Strategic/self-monitoring: Rereading, context clues, questioning, summarizing, and fixing comprehension breakdowns.' },
+      { id: 9, cat: 'Week 9: Nature & Characteristics', q: 'Characteristic 6 & 7: Varies by Text Type & Develops via Practice/Instruction', a: 'Varies by text complexity, organization, vocabulary, and genre. Proficiency grows by strengthening word recognition, fluency, vocabulary, background knowledge, and comprehension strategies through effective instruction.' },
+      { id: 10, cat: 'Week 9: Nature & Characteristics', q: 'Characteristic 8: Can Be Social and Collaborative', a: 'Discussion, peer interaction, and collaborative interpretation deepen understanding by exposing readers to diverse perspectives.' },
+
+      // Week 9: Components & Levels (6)
+      { id: 11, cat: 'Week 9: Components & Levels', q: 'Component 1 & 2: Decoding vs. Fluency', a: 'Decoding: Recognizing written words accurately (e.g., reading \'environment\' accurately). Fluency: Reading with appropriate accuracy, pace, and expression (e.g., reading a paragraph smoothly without halting).' },
+      { id: 12, cat: 'Week 9: Components & Levels', q: 'Component 3 & 4: Vocabulary vs. Background Knowledge', a: 'Vocabulary: Understanding word meanings (e.g., knowing what \'conservation\' means). Background knowledge: Using existing knowledge to understand new info (e.g., connecting a typhoon passage with weather knowledge).' },
+      { id: 13, cat: 'Week 9: Components & Levels', q: 'Component 5 & 6: Comprehension vs. Critical Reading', a: 'Comprehension: Constructing meaning from a text (e.g., explaining a paragraph\'s main idea). Critical reading: Examining claims, evidence, purpose, and reliability (e.g., checking online article evidence).' },
+      { id: 14, cat: 'Week 9: Components & Levels', q: 'Level 1 & 2: Literal vs. Inferential Comprehension', a: 'Literal: Understanding information explicitly stated ("Who are the main characters?"). Inferential: Drawing conclusions from unstated clues ("Why might the character have made that decision?").' },
+      { id: 15, cat: 'Week 9: Components & Levels', q: 'Level 3: Critical Comprehension', a: 'Judging the credibility, logic, relevance, or effectiveness of information presented (e.g., "Is the author\'s argument convincing? What evidence supports your judgment?").' },
+      { id: 16, cat: 'Week 9: Components & Levels', q: 'Level 4: Creative Comprehension', a: 'Responding to a text\'s emotional, aesthetic, or imaginative qualities and developing new ideas (e.g., "What lesson did you find meaningful, and how might you apply it in a different situation?").' },
+
+      // Week 10: Distinctions & Types A-E (8)
+      { id: 17, cat: 'Week 10: Distinctions & Types', q: 'Definition of Difficulties in Reading', a: 'Challenges learners experience in recognizing written words, connecting letters and sounds, reading accurately and fluently, understanding vocabulary, and constructing meaning from a text.' },
+      { id: 18, cat: 'Week 10: Distinctions & Types', q: 'Distinction: Reading Difficulty vs. Disability vs. Underachievement', a: 'Reading Difficulty: Broad term for reading challenges. Reading Disability/Disorder: Condition requiring professional assessment (e.g., dyslexia involving persistent word reading, decoding, and spelling difficulty). Reading Underachievement: Reading performance below expected level.' },
+      { id: 19, cat: 'Week 10: Distinctions & Types', q: 'Type A: Word Recognition & Decoding Difficulties', a: 'Struggling to translate letters/patterns into words; substitutions, omissions, guessing from first letter/picture (e.g., reading \'makabuluhan\' as \'makabuhuhan\').' },
+      { id: 20, cat: 'Week 10: Distinctions & Types', q: 'Type B: Reading Fluency Difficulties', a: 'Lacking accuracy, appropriate speed, and prosody (expression, phrasing, intonation); word-by-word reading so slow that the reader forgets the beginning of the sentence by the end.' },
+      { id: 21, cat: 'Week 10: Distinctions & Types', q: 'Type C: Reading Comprehension Difficulties', a: 'Struggling to construct meaning despite pronouncing words; difficulty with main idea, cause-and-effect, inferences, summarizing, and fact vs. opinion.' },
+      { id: 22, cat: 'Week 10: Distinctions & Types', q: 'Type D: Vocabulary & Language Comprehension Difficulties', a: 'Reading aloud without knowing word meanings; struggling with syntax, pronouns, idioms, or academic terms (e.g., reading “Naging sanhi ng pagbaha ang baradong daluyan” without knowing \'sanhi\').' },
+      { id: 23, cat: 'Week 10: Distinctions & Types', q: 'Type E: Difficulties in Higher-Order Reading', a: 'Understanding explicit facts but struggling to identify author\'s purpose, infer unstated ideas, evaluate source credibility, or detect bias/unsupported claims (e.g., believing an unverified social media post).' },
+      { id: 24, cat: 'Week 10: Distinctions & Types', q: 'Three Elements Required for Reading Fluency', a: '1) Accuracy, 2) Appropriate speed, and 3) Prosody (expression, phrasing, and intonation).' },
+
+      // Week 10: Factors & Misconceptions (8)
+      { id: 25, cat: 'Week 10: Factors & Misconceptions', q: 'Factor 1 & 2: Cognitive/Language vs. Instructional Factors', a: 'Cognitive/Language: Phonological processing, word recognition, working memory, vocabulary, oral comprehension. Instructional: Limited explicit instruction, insufficient guided practice, overly difficult texts, delayed identification.' },
+      { id: 26, cat: 'Week 10: Factors & Misconceptions', q: 'Factor 3: Linguistic and Sociocultural Factors', a: 'Unfamiliar vocabulary, different language structures, or limited experience with the language of instruction; in multilingual Philippine classrooms, balancing home language, Filipino, and English.' },
+      { id: 27, cat: 'Week 10: Factors & Misconceptions', q: 'Factor 4 & 5: Emotional/Motivational vs. Environmental/Access Factors', a: 'Emotional/Motivational: Fear of mistakes, embarrassment reading aloud, low confidence, anxiety. Environmental/Access: Limited reading materials, absences, insufficient supported practice time.' },
+      { id: 28, cat: 'Week 10: Factors & Misconceptions', q: 'Factor 6: Sensory, Developmental, or Other Learning Needs', a: 'Vision or hearing difficulties and developmental/learning conditions affecting instruction access—requiring appropriate screening or professional assessment rather than teacher assumptions.' },
+      { id: 29, cat: 'Week 10: Factors & Misconceptions', q: 'Misconceptions 1 & 2: Slow Reading & Dyslexia', a: 'Myth 1: Slow readers are unintelligent -> Truth: Reading speed does not determine intelligence. Myth 2: All struggling readers have dyslexia -> Truth: Reading difficulties have different causes and require careful assessment.' },
+      { id: 30, cat: 'Week 10: Factors & Misconceptions', q: 'Misconception 3: Word Pronunciation Equals Comprehension', a: 'Myth: If a student can pronounce words, they understand the text. Evidence-Informed Truth: Word recognition and language comprehension are related but distinct skills.' },
+      { id: 31, cat: 'Week 10: Factors & Misconceptions', q: 'Misconception 4: More Reading Assignments Solve Difficulties', a: 'Myth: Giving more reading assignments automatically solves difficulties. Evidence-Informed Truth: Learners often need explicit instruction, guided practice, feedback, and suitable texts.' },
+      { id: 32, cat: 'Week 10: Factors & Misconceptions', q: 'Misconceptions 5 & 6: Easier Texts Only & One-Size-Fits-All Strategy', a: 'Myth 5: Always give easier texts -> Truth: Scaffolding is vital, but learners also need supported access to grade-level/challenging texts. Myth 6: One strategy works for all -> Truth: Instruction depends on assessed needs and progress.' }
+    ];
+
+    let fcDeck = [...allFlashcards];
+    let fcIndex = 0;
+    const masteredFcSet = new Set(savedState.masteredFcIds || []);
+
+    function filterFlashcards(cat) {
+      document.querySelectorAll('#fcCategoryFilters button').forEach(btn => {
+        btn.classList.toggle('active-filter', btn.dataset.fccat === cat);
+      });
+      fcDeck = cat === 'ALL' ? [...allFlashcards] : allFlashcards.filter(c => c.cat === cat);
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      const fcEl = document.getElementById('flashcardEl');
+      fcEl.classList.remove('flipped');
+
+      const isMastered = masteredFcSet.has(card.id);
+      document.getElementById('fcPositionText').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fcMasteredText').textContent = `${masteredFcSet.size} of 32 Mastered`;
+      document.getElementById('fcMasterBtn').innerHTML = isMastered ? '&#10003; Mastered (Click to Unmark)' : '&#10003; Mark as Mastered';
+
+      document.getElementById('fcFrontFace').innerHTML = `
+        <span class="badge badge-indigo" style="margin-bottom: 0.8rem;">${card.cat}</span>
+        <div style="font-size: 1.24rem; font-weight: 800; color: var(--indigo-950); line-height: 1.35;">${card.q}</div>
+        <span style="font-size: 0.8rem; color: var(--slate-500); margin-top: 1.1rem;">(Click card or press Space / Enter to flip)</span>
+      `;
+
+      document.getElementById('fcBackFace').innerHTML = `
+        <span class="badge badge-teal" style="margin-bottom: 0.75rem;">Reviewer Explanation</span>
+        <div style="font-size: 1.01rem; color: var(--slate-800); line-height: 1.6;">${card.a}</div>
+      `;
+    }
+
+    function flipFlashcard() {
+      document.getElementById('flashcardEl').classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function toggleCurrentCardMastered() {
+      const id = fcDeck[fcIndex].id;
+      if (masteredFcSet.has(id)) masteredFcSet.delete(id);
+      else masteredFcSet.add(id);
+      saveState();
+      renderFlashcard();
+      updateMasteryProgress();
+    }
+
+    function clearFlashcardMastery() {
+      masteredFcSet.clear();
+      saveState();
+      renderFlashcard();
+      updateMasteryProgress();
+    }
+
+    // Keyboard shortcuts on Flashcards tab
+    document.addEventListener('keydown', function (e) {
+      const isFcActive = document.getElementById('tab-flashcards').classList.contains('active');
+      const isInputFocused = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+      if (!isFcActive || isInputFocused) return;
+
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        nextFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        prevFlashcard();
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       7. PRACTICE EXAM (25 MULTIPLE-CHOICE QUESTIONS)
+       ------------------------------------------------------------------------ */
+    const baseExamQuestions = [
+      // Week 9 Questions (12 items)
+      {
+        id: 1, week: 'Week 9', topic: 'Definition of Reading',
+        q: 'Which statement best describes what reading truly is according to Week 9?',
+        opts: [
+          'Simply recognizing letters, pronouncing words, and reading sentences aloud',
+          'A complex process in which readers interact with written language, use prior knowledge, construct meaning, draw inferences, and evaluate information',
+          'Memorizing every word in a textbook without questioning the author',
+          'Reading as rapidly as possible regardless of comprehension'
+        ],
+        ans: 1,
+        exp: 'Reading is NOT merely recognizing letters or reading aloud; it is a complex process of interacting with written language, using prior knowledge, constructing meaning, drawing inferences, and evaluating information.'
+      },
+      {
+        id: 2, week: 'Week 9', topic: 'Nature of Reading',
+        q: 'When readers ask questions, predict what may happen, clarify confusing ideas, and check whether their interpretations make sense, which nature of reading is demonstrated?',
+        opts: [
+          'Reading is a passive mechanical process',
+          'Reading is an active process',
+          'Reading is purely phonetic transcription',
+          'Reading is an isolated memorization task'
+        ],
+        ans: 1,
+        exp: 'Reading is an active process in which readers actively participate by questioning, predicting, identifying key information, clarifying confusion, and checking interpretations.'
+      },
+      {
+        id: 3, week: 'Week 9', topic: 'Nature of Reading',
+        q: 'Which core concept explains that readers\' language backgrounds, experiences, interests, and familiarity with a topic shape how they interpret a text?',
+        opts: [
+          'Reading is a linguistic process',
+          'Reading is influenced by social and cultural contexts',
+          'Reading is a cognitive process',
+          'Reading is decoding'
+        ],
+        ans: 1,
+        exp: 'Reading takes place within cultural, social, and educational environments, and readers\' backgrounds, experiences, and familiarity shape interpretation.'
+      },
+      {
+        id: 4, week: 'Week 9', topic: 'Characteristics of Reading',
+        q: 'Why does effective reading require both decoding and comprehension?',
+        opts: [
+          'Because accurate word recognition alone does not guarantee understanding of meaning',
+          'Because decoding and comprehension mean the exact same thing',
+          'Because comprehension must happen before seeing any written words',
+          'Because decoding is only needed in science textbooks'
+        ],
+        ans: 0,
+        exp: 'Decoding is identifying written words while comprehension is understanding their meaning; accurate word recognition alone does not guarantee understanding.'
+      },
+      {
+        id: 5, week: 'Week 9', topic: 'Characteristics of Reading',
+        q: 'Rereading a confusing paragraph, using context clues, asking questions, and summarizing when understanding breaks down illustrate which characteristic of reading?',
+        opts: [
+          'Goal-oriented',
+          'Strategic and self-monitoring',
+          'Varies according to text type',
+          'Social and collaborative'
+        ],
+        ans: 1,
+        exp: 'Strategic and self-monitoring readers notice when comprehension breaks down and apply strategies like rereading, context clues, questioning, and summarizing.'
+      },
+      {
+        id: 6, week: 'Week 9', topic: 'Characteristics of Reading',
+        q: 'How does reading function as a social and collaborative activity?',
+        opts: [
+          'By replacing all individual reading with silent tests',
+          'Through discussion, peer interaction, and collaborative interpretation that deepen understanding by exposing readers to diverse perspectives',
+          'By ensuring every reader reaches the exact same opinion without discussion',
+          'By avoiding peer interaction during literacy sessions'
+        ],
+        ans: 1,
+        exp: 'Discussion, peer interaction, and collaborative interpretation deepen understanding by exposing readers to diverse perspectives.'
+      },
+      {
+        id: 7, week: 'Week 9', topic: 'Six Components of Reading',
+        q: 'Which of the six major components of reading is defined as "Reading with appropriate accuracy, pace, and expression"?',
+        opts: ['Decoding', 'Fluency', 'Vocabulary', 'Critical reading'],
+        ans: 1,
+        exp: 'Fluency is reading with appropriate accuracy, pace, and expression (e.g., reading a paragraph smoothly without halting).'
+      },
+      {
+        id: 8, week: 'Week 9', topic: 'Six Components of Reading',
+        q: 'Connecting a passage about typhoons with one\'s prior knowledge of weather is a practical example of which reading component?',
+        opts: ['Decoding', 'Background knowledge', 'Fluency', 'Critical reading'],
+        ans: 1,
+        exp: 'Background knowledge involves using existing knowledge to understand new information.'
+      },
+      {
+        id: 9, week: 'Week 9', topic: 'Six Components of Reading',
+        q: 'Checking whether an online article supports its claims with credible evidence exemplifies which reading component?',
+        opts: ['Decoding', 'Vocabulary', 'Fluency', 'Critical reading'],
+        ans: 3,
+        exp: 'Critical reading examines claims, evidence, purpose, and reliability.'
+      },
+      {
+        id: 10, week: 'Week 9', topic: 'Levels of Comprehension',
+        q: 'Asking "Who are the main characters?" and "Where did the story take place?" assesses which level of reading comprehension?',
+        opts: ['Literal Comprehension', 'Inferential Comprehension', 'Critical Comprehension', 'Creative Comprehension'],
+        ans: 0,
+        exp: 'Literal Comprehension focuses on understanding information explicitly stated in the text.'
+      },
+      {
+        id: 11, week: 'Week 9', topic: 'Levels of Comprehension',
+        q: 'Which level of comprehension involves drawing conclusions from clues and information that are NOT directly stated (e.g., "Why might the character have made that decision?")?',
+        opts: ['Literal Comprehension', 'Inferential Comprehension', 'Critical Comprehension', 'Creative Comprehension'],
+        ans: 1,
+        exp: 'Inferential Comprehension involves drawing conclusions from unstated clues in the text.'
+      },
+      {
+        id: 12, week: 'Week 9', topic: 'Levels of Comprehension',
+        q: 'Responding to a text\'s emotional, aesthetic, or imaginative qualities and developing new ideas from what has been read defines:',
+        opts: ['Literal Comprehension', 'Inferential Comprehension', 'Critical Comprehension', 'Creative Comprehension'],
+        ans: 3,
+        exp: 'Creative Comprehension involves responding to emotional, aesthetic, or imaginative qualities and generating new applications or ideas.'
+      },
+
+      // Week 10 Questions (13 items)
+      {
+        id: 13, week: 'Week 10', topic: 'Key Distinctions',
+        q: 'Which term refers specifically to a condition requiring appropriate professional assessment, with dyslexia being one recognized persistent form involving word reading, decoding, and spelling?',
+        opts: [
+          'Reading Difficulty',
+          'Reading Disability or Disorder in Reading',
+          'Reading Underachievement',
+          'Literal Comprehension'
+        ],
+        ans: 1,
+        exp: 'Reading Disability or Disorder in Reading requires appropriate professional assessment; dyslexia is a recognized persistent form involving word reading, decoding, and spelling.'
+      },
+      {
+        id: 14, week: 'Week 10', topic: 'Key Distinctions',
+        q: 'What is the distinction between "Reading Difficulty" and "Reading Underachievement"?',
+        opts: [
+          'Reading Difficulty is a broad term for challenges in learning or performing reading tasks; Reading Underachievement is reading performance below the expected level',
+          'Reading Difficulty only applies to adults; Reading Underachievement only applies to preschoolers',
+          'Both terms mean a diagnosed neurological disorder',
+          'Reading Underachievement means reading faster than grade level'
+        ],
+        ans: 0,
+        exp: 'Reading Difficulty is a broad term for challenges in reading tasks, whereas Reading Underachievement refers specifically to reading performance below the expected level.'
+      },
+      {
+        id: 15, week: 'Week 10', topic: 'Types of Reading Difficulties',
+        q: 'A student reads "makabuluhan" as "makabuhuhan" and guesses unfamiliar words from their first letter or a picture rather than sounding them out. Which type of difficulty is this?',
+        opts: [
+          'A. Word Recognition & Decoding Difficulties',
+          'B. Reading Fluency Difficulties',
+          'C. Reading Comprehension Difficulties',
+          'E. Difficulties in Higher-Order Reading'
+        ],
+        ans: 0,
+        exp: 'Substitutions, omissions, difficulty sounding out unfamiliar words, and guessing from first letters or pictures are indicators of Type A: Word Recognition & Decoding Difficulties.'
+      },
+      {
+        id: 16, week: 'Week 10', topic: 'Types of Reading Difficulties',
+        q: 'A student reads a news article accurately word-by-word, but so slowly and with so many pauses that they forget the beginning of a sentence by the time they reach the end. Which type is illustrated?',
+        opts: [
+          'A. Word Recognition & Decoding Difficulties',
+          'B. Reading Fluency Difficulties',
+          'D. Vocabulary & Language Comprehension Difficulties',
+          'E. Difficulties in Higher-Order Reading'
+        ],
+        ans: 1,
+        exp: 'Type B: Reading Fluency Difficulties occur when laborious word-by-word reading lacking speed and prosody impairs comprehension.'
+      },
+      {
+        id: 17, week: 'Week 10', topic: 'Types of Reading Difficulties',
+        q: 'After reading a news report, a student repeats individual sentences aloud but cannot explain the central issue, main idea, or why the event occurred. Which type of difficulty is shown?',
+        opts: [
+          'A. Word Recognition & Decoding Difficulties',
+          'B. Reading Fluency Difficulties',
+          'C. Reading Comprehension Difficulties',
+          'D. Vocabulary & Language Comprehension Difficulties'
+        ],
+        ans: 2,
+        exp: 'Type C: Reading Comprehension Difficulties involve struggling to construct meaning, identify main ideas, or explain cause-and-effect even when able to pronounce words.'
+      },
+      {
+        id: 18, week: 'Week 10', topic: 'Types of Reading Difficulties',
+        q: 'A learner reads “Naging sanhi ng pagbaha ang baradong daluyan” aloud without error, but cannot explain the meaning of "sanhi" or the relationship between the two events. This illustrates:',
+        opts: [
+          'A. Word Recognition & Decoding Difficulties',
+          'B. Reading Fluency Difficulties',
+          'D. Vocabulary & Language Comprehension Difficulties',
+          'E. Difficulties in Higher-Order Reading'
+        ],
+        ans: 2,
+        exp: 'Type D: Vocabulary & Language Comprehension Difficulties occur when a learner reads words aloud without understanding word meanings, syntax, or sentence relationships.'
+      },
+      {
+        id: 19, week: 'Week 10', topic: 'Types of Reading Difficulties',
+        q: 'A student understands explicit facts in a social media post, but accepts its claim immediately without checking evidence or distinguishing opinion from verified facts. Which type is this?',
+        opts: [
+          'A. Word Recognition & Decoding Difficulties',
+          'B. Reading Fluency Difficulties',
+          'D. Vocabulary & Language Comprehension Difficulties',
+          'E. Difficulties in Higher-Order Reading'
+        ],
+        ans: 3,
+        exp: 'Type E: Difficulties in Higher-Order Reading involve trouble evaluating source credibility, detecting bias/unsupported claims, and critically analyzing text.'
+      },
+      {
+        id: 20, week: 'Week 10', topic: 'Contributing Factors',
+        q: 'In multilingual Philippine classrooms, considering the relationship among the learner\'s home language, Filipino, and English falls under which contributing factor?',
+        opts: [
+          'Cognitive and language-related factors',
+          'Linguistic and sociocultural factors',
+          'Emotional and motivational factors',
+          'Sensory and developmental factors'
+        ],
+        ans: 1,
+        exp: 'Linguistic and sociocultural factors address unfamiliar vocabulary, language structures, and the relationship among a learner\'s home language, Filipino, and English.'
+      },
+      {
+        id: 21, week: 'Week 10', topic: 'Contributing Factors',
+        q: 'Fear of making mistakes, embarrassment when reading aloud, repeated failure, low confidence, and anxiety belong to which category of contributing factors?',
+        opts: [
+          'Instructional factors',
+          'Environmental and access-related factors',
+          'Emotional and motivational factors',
+          'Sensory and developmental factors'
+        ],
+        ans: 2,
+        exp: 'Emotional and motivational factors include fear of mistakes, embarrassment when reading aloud, low confidence, and anxiety.'
+      },
+      {
+        id: 22, week: 'Week 10', topic: 'Contributing Factors',
+        q: 'How should a teacher or NSTP LTS volunteer respond when vision or hearing difficulties are suspected in a struggling reader?',
+        opts: [
+          'Assume the learner is lazy and assign extra homework',
+          'Recommend appropriate screening or professional assessment rather than making classroom assumptions',
+          'Immediately diagnose the learner with dyslexia',
+          'Excuse the learner from all reading activities permanently'
+        ],
+        ans: 1,
+        exp: 'Sensory, developmental, or other learning needs require appropriate screening or professional assessment rather than assumptions by the classroom teacher.'
+      },
+      {
+        id: 23, week: 'Week 10', topic: 'Common Misconceptions',
+        q: 'What is the evidence-informed understanding that corrects the misconception "If a student can pronounce words, the student understands the text"?',
+        opts: [
+          'Reading speed determines overall intelligence',
+          'Word recognition and language comprehension are related but distinct skills',
+          'Pronunciation automatically guarantees critical analysis',
+          'Only dyslexic learners struggle with pronunciation'
+        ],
+        ans: 1,
+        exp: 'Word recognition (decoding) and language comprehension are related but distinct skills; a student can pronounce words without understanding their meaning.'
+      },
+      {
+        id: 24, week: 'Week 10', topic: 'Common Misconceptions',
+        q: 'Why is the belief "Students who struggle should always be given easier texts" considered a misconception?',
+        opts: [
+          'Because scaffolding should never be used in reading instruction',
+          'Because while appropriate scaffolding is important, learners also need supported opportunities to engage with grade-level ideas and challenging texts',
+          'Because struggling readers should only read college-level journals',
+          'Because text difficulty has no effect on reading'
+        ],
+        ans: 1,
+        exp: 'Appropriate scaffolding is important, but learners also need supported opportunities to engage with grade-level ideas and challenging texts.'
+      },
+      {
+        id: 25, week: 'Week 10', topic: 'Common Misconceptions',
+        q: 'Which evidence-informed principle refutes the misconception "One reading strategy works for every learner"?',
+        opts: [
+          'Giving more reading assignments automatically solves all difficulties',
+          'Effective instruction depends on the learner\'s assessed needs and progress',
+          'All struggling readers share the exact same underlying cause',
+          'Reading speed is the only metric that matters'
+        ],
+        ans: 1,
+        exp: 'Effective instruction depends on the learner\'s assessed needs and progress rather than relying on a single strategy for every learner.'
+      }
+    ];
+
+    function restoreExamFromState() {
+      if (Array.isArray(savedState.examOrder) && savedState.examOrder.length === baseExamQuestions.length) {
+        const mapped = savedState.examOrder.map(id => baseExamQuestions.find(q => q.id === id)).filter(Boolean);
+        if (mapped.length === baseExamQuestions.length) return mapped;
+      }
+      return [...baseExamQuestions];
+    }
+
+    let activeExam = restoreExamFromState();
+    let userExamAnswers = Array.isArray(savedState.examAnswers) && savedState.examAnswers.length === activeExam.length
+      ? [...savedState.examAnswers]
+      : new Array(activeExam.length).fill(null);
+
+    function renderExam() {
+      const grid = document.getElementById('examQuestionsGrid');
+      const palette = document.getElementById('questionPalette');
+
+      palette.innerHTML = activeExam.map((item, idx) => {
+        const chosen = userExamAnswers[idx];
+        let dotCls = 'q-dot';
+        if (chosen !== null) {
+          dotCls += chosen === item.ans ? ' dot-correct' : ' dot-incorrect';
+        }
+        return `<button class="${dotCls}" onclick="scrollToExamQuestion(${idx})" title="Jump to Question ${idx + 1}">${idx + 1}</button>`;
+      }).join('');
+
+      grid.innerHTML = activeExam.map((item, qIdx) => {
+        const chosen = userExamAnswers[qIdx];
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'exam-option';
+          if (chosen !== null) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === chosen) cls += ' incorrect';
+          }
+          return `
+            <button class="${cls}" ${chosen !== null ? 'disabled' : ''} onclick="selectExamOption(${qIdx}, ${oIdx})">
+              <strong>${String.fromCharCode(65 + oIdx)}.</strong>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const expHtml = chosen !== null ? `
+          <div style="margin-top: 0.65rem; padding: 0.65rem 0.85rem; background: var(--bg-subtle); border-left: 4px solid ${chosen === item.ans ? 'var(--emerald-600)' : 'var(--rose-600)'}; border-radius: 6px; font-size: 0.86rem;">
+            <strong>${chosen === item.ans ? '&#10003; Correct!' : '&#10007; Incorrect.'}</strong> ${item.exp}
+          </div>
+        ` : '';
+
+        return `
+          <div class="card" id="exam-q-${qIdx}">
+            <div class="card-head">
+              <span class="badge ${item.week === 'Week 9' ? 'badge-indigo' : 'badge-teal'}">Q${qIdx + 1} • ${item.week}</span>
+              <span class="badge badge-amber">${item.topic}</span>
+            </div>
+            <div style="font-weight: 700; color: var(--indigo-950); margin-bottom: 0.45rem;">${item.q}</div>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateExamStats();
+    }
+
+    function scrollToExamQuestion(idx) {
+      const el = document.getElementById(`exam-q-${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function selectExamOption(qIdx, oIdx) {
+      if (userExamAnswers[qIdx] !== null) return;
+      userExamAnswers[qIdx] = oIdx;
+      saveState();
+      renderExam();
+      updateMasteryProgress();
+    }
+
+    function updateExamStats() {
+      let totalScore = 0;
+      let answeredCount = 0;
+      let w9Correct = 0;
+      let w10Correct = 0;
+
+      activeExam.forEach((q, idx) => {
+        const chosen = userExamAnswers[idx];
+        if (chosen !== null) {
+          answeredCount++;
+          if (chosen === q.ans) {
+            totalScore++;
+            if (q.week === 'Week 9') w9Correct++;
+            else w10Correct++;
+          }
+        }
+      });
+
+      document.getElementById('examScoreText').textContent = totalScore;
+      document.getElementById('examAnsweredText').textContent = answeredCount;
+      document.getElementById('examTabBadge').textContent = `${totalScore}/25`;
+      document.getElementById('w9ScoreTag').textContent = `Week 9: ${w9Correct}/12`;
+      document.getElementById('w10ScoreTag').textContent = `Week 10: ${w10Correct}/13`;
+
+      const summaryCard = document.getElementById('examSummaryCard');
+      if (answeredCount === activeExam.length) {
+        const pct = Math.round((totalScore / activeExam.length) * 100);
+        let msg = 'Excellent Mastery! You have mastered both Week 9 and Week 10 concepts for the NSTP LTS Finals.';
+        if (pct < 60) msg = 'Keep Practicing! Review the 32 Flashcards and Self-Test Mode before retaking.';
+        else if (pct < 85) msg = 'Great Job! Review any missed explanations above to hit 100%.';
+
+        summaryCard.style.display = 'block';
+        summaryCard.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem;">
+            <div>
+              <h3 style="color: var(--indigo-950); font-size: 1.18rem;">Practice Exam Complete — Final Score: ${totalScore} / 25 (${pct}%)</h3>
+              <p style="font-size: 0.91rem; color: var(--slate-700); margin-top: 0.2rem;">${msg}</p>
+            </div>
+            <button class="btn btn-teal" onclick="retakeAndShuffleExam()">Retake &amp; Shuffle Quiz</button>
+          </div>
+        `;
+      } else {
+        summaryCard.style.display = 'none';
+      }
+    }
+
+    function retakeAndShuffleExam() {
+      activeExam = [...baseExamQuestions];
+      for (let i = activeExam.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeExam[i], activeExam[j]] = [activeExam[j], activeExam[i]];
+      }
+      userExamAnswers = new Array(activeExam.length).fill(null);
+      saveState();
+      renderExam();
+      updateMasteryProgress();
+    }
+
+    /* ------------------------------------------------------------------------
+       8. OVERALL MASTERY PROGRESS, RESET BAR, NAVIGATION, SELF-TEST & SEARCH
+       ------------------------------------------------------------------------ */
+    function updateMasteryProgress() {
+      const fcPoints = masteredFcSet.size; // max 32
+      const casePoints = Object.keys(completedCasesMap).length; // max 5
+      const examPoints = activeExam.reduce((acc, q, i) => acc + (userExamAnswers[i] === q.ans ? 1 : 0), 0); // max 25
+
+      const totalEarned = fcPoints + casePoints + examPoints;
+      const totalMax = 32 + 5 + 25; // 62
+      const pct = Math.round((totalEarned / totalMax) * 100);
+
+      document.getElementById('masteryPctText').textContent = `${pct}%`;
+      document.getElementById('masteryFillBar').style.width = `${pct}%`;
+      document.getElementById('fcTabBadge').textContent = `${fcPoints}/32`;
+      document.getElementById('caseTabBadge').textContent = `${casePoints}/5 Cases`;
+      document.getElementById('caseCompletedCount').textContent = casePoints;
+    }
+
+    function showResetPrompt() {
+      document.getElementById('resetConfirmBar').style.display = 'flex';
+    }
+
+    function hideResetPrompt() {
+      document.getElementById('resetConfirmBar').style.display = 'none';
+    }
+
+    function confirmResetAllProgress() {
+      masteredFcSet.clear();
+      Object.keys(completedCasesMap).forEach(k => delete completedCasesMap[k]);
+      activeExam = [...baseExamQuestions];
+      userExamAnswers = new Array(activeExam.length).fill(null);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      hideResetPrompt();
+      renderFlashcard();
+      renderCaseSimulator();
+      renderExam();
+      updateMasteryProgress();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Self-Test Mode Toggle
+    const selfTestToggle = document.getElementById('selfTestToggle');
+    selfTestToggle.addEventListener('change', function () {
+      document.body.classList.toggle('selftest-active', this.checked);
+      if (!this.checked) {
+        document.querySelectorAll('.recall-target.peeked').forEach(el => el.classList.remove('peeked'));
+      }
+    });
+
+    function disableSelfTest() {
+      selfTestToggle.checked = false;
+      document.body.classList.remove('selftest-active');
+      document.querySelectorAll('.recall-target.peeked').forEach(el => el.classList.remove('peeked'));
+    }
+
+    document.addEventListener('click', function (e) {
+      const target = e.target.closest('.recall-target');
+      if (target && document.body.classList.contains('selftest-active')) {
+        target.classList.toggle('peeked');
+      }
+    });
+
+    // Global Live Search
+    const globalSearchInput = document.getElementById('globalSearchInput');
+    const searchClearBtn = document.getElementById('searchClearBtn');
+
+    globalSearchInput.addEventListener('input', function () {
+      const raw = this.value;
+      const q = raw.trim().toLowerCase();
+      const panel = document.getElementById('globalSearchPanel');
+      searchClearBtn.style.display = q ? 'block' : 'none';
+
+      document.querySelectorAll('.searchable-card').forEach(card => {
+        if (!q) {
+          card.style.display = '';
+        } else {
+          card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+        }
+      });
+
+      if (!q) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      const tabLabels = {
+        'tab-week9': 'Week 9: Nature & Characteristics',
+        'tab-week10': 'Week 10: Difficulties in Reading',
+        'tab-flashcards': 'Flashcards (32 Cards)',
+        'tab-exam': 'Practice Exam (25 Questions)'
+      };
+
+      const hits = [];
+      document.querySelectorAll('.tab-panel').forEach(sec => {
+        const txt = sec.textContent;
+        const idx = txt.toLowerCase().indexOf(q);
+        if (idx !== -1) {
+          const snippet = txt.slice(Math.max(0, idx - 40), Math.min(txt.length, idx + q.length + 65)).replace(/\s+/g, ' ').trim();
+          hits.push({ tabId: sec.id, label: tabLabels[sec.id], snippet });
+        }
+      });
+
+      panel.style.display = 'block';
+      if (hits.length === 0) {
+        panel.innerHTML = `<div style="font-size: 0.9rem; color: var(--slate-600);">No matches found for "<strong>${raw}</strong>". <button class="btn btn-outline btn-sm" style="margin-left:0.5rem;" onclick="clearGlobalSearch()">Clear Search</button></div>`;
+      } else {
+        panel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <strong style="font-size: 0.9rem; color: var(--indigo-950);">Search Results for "${raw}" (${hits.length} tab${hits.length > 1 ? 's' : ''} matched):</strong>
+            <button class="btn btn-outline btn-sm" onclick="clearGlobalSearch()">Clear</button>
+          </div>
+          ${hits.map(h => `
+            <div class="search-hit-row">
+              <div style="font-size: 0.85rem;">
+                <span class="badge badge-indigo">${h.label}</span>
+                <span style="color: var(--slate-600); margin-left: 0.4rem;">&hellip;${h.snippet}&hellip;</span>
+              </div>
+              <button class="btn btn-indigo btn-sm" onclick="switchTab('${h.tabId}')">Open Tab</button>
+            </div>
+          `).join('')}
+        `;
+      }
+    });
+
+    function clearGlobalSearch() {
+      globalSearchInput.value = '';
+      searchClearBtn.style.display = 'none';
+      document.getElementById('globalSearchPanel').style.display = 'none';
+      document.querySelectorAll('.searchable-card').forEach(card => {
+        card.style.display = '';
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       9. INITIALIZE ALL MODULES ON LOAD
+       ------------------------------------------------------------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWeek9Sections();
+      renderCompLab();
+      filterDifficultyTypes('ALL');
+      renderCaseSimulator();
+      renderFactorsAndMisconceptions();
+      renderFlashcard();
+      renderExam();
+      updateMasteryProgress();
+    });
+  </script>
+</body>
+</html>
